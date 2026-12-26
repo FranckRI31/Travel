@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Test piéton — Meyzieu</title>
+ <title>Perth — Jeudi 5 Septembre</title>
  <style>
  :root {
  --bg: #000000;
@@ -4287,6 +4287,43 @@
   #jv .jv-routenote{font-size:10.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (prefers-reduced-motion:reduce){#jv .jv-tiles path.leg-walk,#jv .jv-tiles path.leg-dash{animation:none!important}}
 
+
+  #jv .jv-tiles path:is(.jv-ribbon,.jv-ribbon-casing,.jv-ribbon-done){stroke-linecap:round;stroke-linejoin:round}
+  #jv .jv-tiles path.jv-ribbon-casing{stroke:color-mix(in srgb,var(--mc) 55%,#000);stroke-width:calc(13px * var(--rk,1))}
+  #jv .jv-tiles path.jv-ribbon{stroke:color-mix(in srgb,var(--mc) 70%,#5aa9ff);stroke-width:calc(9px * var(--rk,1))}
+  #jv .jv-tiles path.jv-ribbon-done{stroke:#9aa3b2;stroke-width:calc(8px * var(--rk,1));opacity:.85}
+  #jv .jv-tiles path.jv-dirarrow{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #jv .jv-sheet.nav-compact>:not(.jv-compact):not(.jv-actions):not(.jv-rainalert):not(.jv-optrow):not(.jv-optmini){display:none}
+  #jv .jv-sheet button.jv-compact{display:block;width:100%;border:0;background:transparent;padding:0 0 6px;text-align:left;color:var(--text)}
+  #jv .jv-compact small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  #jv .jv-compact span{display:flex;align-items:baseline;gap:10px}
+  #jv .jv-compact b{font-size:24px;font-variant-numeric:tabular-nums}
+  #jv .jv-compact em{font-style:normal;font-size:13px;font-weight:700} #jv .jv-compact i{margin-left:auto;font-style:normal;color:var(--text-muted)}
+  #jv .jv-sheet button.jv-reduce{width:100%;min-height:30px;border:0;background:transparent;font-size:12px;font-weight:700;color:var(--text-muted)}
+  #jv .jv-rainalert{margin-bottom:8px;padding:7px 10px;border-radius:10px;background:#1f5fbf;color:#fff;font-size:13px;font-weight:700}
+  #jv .jv-rainalert[hidden]{display:none}
+  #jv .jv-destmark{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#b00020;color:#fff;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);font-size:13px;white-space:nowrap;pointer-events:none}
+  #jv .jv-destmark[hidden]{display:none}
+  #jv .jv-destmark i{display:inline-block;font-style:normal}
+
+  #jv .jv-here-important{margin-top:6px;padding:6px 9px;border-radius:9px;border:1.5px solid #f5b23b;font-size:13px;font-weight:700}
+  #jv .jv-here-more p{margin:0 0 6px} #jv .jv-here-more button{width:100%;min-height:36px;margin-bottom:6px}
+
+  /* vue d'ensemble hors navigation : même affinage */
+  #jv .jv-tiles:not(.is-navigation-active) path.leg-walk{stroke-width:calc(9px * var(--rk,1))}
+  #jv .jv-tiles:not(.is-navigation-active) path.leg-casing{stroke-width:calc(15px * var(--rk,1))}
+  #jv .jv-tiles:not(.is-navigation-active) path.leg-ride{stroke-width:calc(10px * var(--rk,1))}
+  #jv .jv-tiles:not(.is-navigation-active) path.halo{stroke-width:calc(12px * var(--rk,1))}
+
+  #jv .jv-optrow{display:flex;gap:6px;overflow-x:auto;margin:6px 0 8px}
+  #jv .jv-sheet .jv-optrow button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:99px;border:2px solid #0b46c4;background:transparent;color:var(--text);font-size:13px;font-weight:800;white-space:nowrap}
+  #jv .jv-sheet .jv-optrow button[aria-pressed="true"]{background:#0b46c4;color:#fff}
+  #jv .jv-optrow i{display:flex;gap:1px} #jv .jv-optrow svg{width:17px;height:17px}
+  #jv .jv-sheet button.jv-optmini{display:block;margin:0 0 8px;min-height:32px;padding:2px 12px;border-radius:99px;border:2px solid #0b46c4;background:transparent;color:var(--text);font-size:12px;font-weight:800}
+  #jv .jv-tiles .jv-altbubble{pointer-events:all;cursor:pointer}
+  #jv .jv-tiles .jv-altbubble rect{fill:#fff;stroke:#4b5563;stroke-width:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+  #jv .jv-tiles .jv-altbubble text{fill:#111;font:800 12.5px system-ui,sans-serif;text-anchor:middle}
+
   /* V215 : commandes et étiquettes alignées au bord droit dans Navigation */
   #jv .jv-side{margin-left:auto;margin-right:-6px;align-items:flex-end;text-align:right;}
   #jv .jv-zoomctl{right:0;align-items:flex-end;}
@@ -4313,8 +4350,8 @@
 <body>
  <header class="sticky-header" aria-label="Navigation et suivi">
  <div class="top-date-strip tabular" id="top-date-strip">
- <span id="top-header-date">Samedi 26 décembre 2026</span>
- <span class="top-date-right"><span class="top-date-city" id="top-header-city">Meyzieu • Europe/Paris</span><button type="button" class="net-pill" id="net-pill" aria-label="État du réseau et du cache hors ligne"><span class="net-pill-dot" aria-hidden="true"></span><span id="net-pill-text">En ligne</span></button></span>
+ <span id="top-header-date">Jeudi 5 septembre 2026</span>
+ <span class="top-date-right"><span class="top-date-city" id="top-header-city">Perth • Australia/Perth</span><button type="button" class="net-pill" id="net-pill" aria-label="État du réseau et du cache hors ligne"><span class="net-pill-dot" aria-hidden="true"></span><span id="net-pill-text">En ligne</span></button></span>
  </div>
  
  <div class="progress-row">
@@ -4810,125 +4847,871 @@
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
 <script id="roadbook-config-json" type="application/json">
 {
-  "dayId": "meyzieu-test-pieton-2026-12-26",
-  "isoDate": "2026-12-26",
-  "dateLabel": "Samedi 26 décembre",
-  "cityLabel": "Meyzieu",
-  "timezone": "Europe/Paris",
-  "hotelName": "Départ — 19 rue Maryse Hilsz",
-  "navigation": {
-    "app": ""
-  },
-  "map": {
-    "cartoKey": "",
-    "tileUrls": [
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
-    ],
-    "subdomains": [
-      "a",
-      "b",
-      "c"
-    ],
-    "lightStyle": true,
-    "zoomMin": 0.75,
-    "zoomMinOverview": 0.3,
-    "zoomMinHike": 0.3,
-    "zoomMax": 16,
-    "zoomStepFactor": 1.3,
-    "hideStepLinkInZoomMode": true,
-    "zoomDetailBgColor": "#0f172a",
-    "zoomDetailBorderColor": "#7dd3fc",
-    "zoomDetailTextColor": "#ffffff",
-    "trackingCompletedStepColor": "#64748b",
-    "trackingCompletedStepTextColor": "#f8fafc",
-    "trackingCompletedRouteColor": "#64748b",
-    "trackingHideRouteToCompletedStep": true
-  },
-  "transit": {},
-  "hotelServices": [
-    "Wi-Fi",
-    "Réception 8h–17h",
-    "Bagagerie",
-    "Climatisation",
-    "Cour intérieure"
-  ],
-  "airportCoords": {},
-  "flights": [],
-  "steps": [
-    {
-      "id": "step-home",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Départ du test"
-      },
-      "order": 1,
-      "title": "Départ — 19 rue Maryse Hilsz",
-      "subtitle": "Départ à pied depuis ta position",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Point de départ du circuit de test GPS à pied.",
-      "notes": "Coordonnées géographiques de l’adresse fournies pour ce test."
-    },
-    {
-      "id": "step-1",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Point de passage extérieur"
-      },
-      "order": 2,
-      "title": "Rue Jean Mermoz",
-      "subtitle": "Premier point piéton — à proximité",
-      "visitDurationMin": 2,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.782602,
-      "lng": 4.999278,
-      "summary": "Premier point de passage du circuit, dans les rues proches du départ.",
-      "notes": "Point de test placé sur la rue Jean Mermoz."
-    },
-    {
-      "id": "step-2",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Point de passage extérieur"
-      },
-      "order": 3,
-      "title": "Impasse des Calabres",
-      "subtitle": "Deuxième point piéton",
-      "visitDurationMin": 2,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.783108,
-      "lng": 5.000583,
-      "summary": "Deuxième point de passage pour tester le suivi de position et le changement de direction.",
-      "notes": "Point de test placé au centre de l’impasse des Calabres."
-    },
-    {
-      "id": "step-3",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Point de passage extérieur"
-      },
-      "order": 4,
-      "title": "Rue Gabriel Voisin",
-      "subtitle": "Troisième point piéton — fin du test",
-      "visitDurationMin": 2,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.784808,
-      "lng": 5.000421,
-      "summary": "Dernier point du petit circuit de test GPS à pied.",
-      "notes": "Point de test placé sur la rue Gabriel Voisin."
-    }
-  ],
-  "tracks": []
+ "dayId": "perth-2026-09-05",
+ "isoDate": "2026-09-05",
+ "dateLabel": "Jeudi 5 septembre",
+ "cityLabel": "Perth",
+ "timezone": "Australia/Perth",
+ "hotelName": "Pensione Hotel Perth",
+ "navigation": {
+   "app": ""
+ },
+ "map": {
+ "cartoKey": "",
+ "tileUrls": [
+ "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+ "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+ "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+ ],
+ "subdomains": [
+ "a",
+ "b",
+ "c"
+ ],
+ "lightStyle": true,
+ "zoomMin": 0.75,
+ "zoomMinOverview": 0.3,
+ "zoomMinHike": 0.3,
+ "zoomMax": 16,
+ "zoomStepFactor": 1.3,
+ "hideStepLinkInZoomMode": true,
+ "zoomDetailBgColor": "#0f172a",
+ "zoomDetailBorderColor": "#7dd3fc",
+ "zoomDetailTextColor": "#ffffff",
+ "trackingCompletedStepColor": "#64748b",
+ "trackingCompletedStepTextColor": "#f8fafc",
+ "trackingCompletedRouteColor": "#64748b",
+ "trackingHideRouteToCompletedStep": true
+ },
+ "transit": {
+ "waitFactor": 0.5
+ },
+ "hotelServices": [
+ "Wi-Fi",
+ "Réception 8h–17h",
+ "Bagagerie",
+ "Climatisation",
+ "Cour intérieure"
+ ],
+ "airportCoords": {
+ "LYS": {
+ "code": "LYS",
+ "name": "Lyon-Saint-Exupéry",
+ "lat": 45.7256,
+ "lng": 5.0811
+ },
+ "DXB": {
+ "code": "DXB",
+ "name": "Dubaï International",
+ "lat": 25.2532,
+ "lng": 55.3657
+ },
+ "PER": {
+ "code": "PER",
+ "name": "Perth Airport",
+ "lat": -31.9403,
+ "lng": 115.9672
+ }
+ },
+ "flights": [
+ {
+ "id": "flight-lys-per-2026-12-12",
+ "title": "Lyon → Dubaï → Perth (12–13 déc. 2026)",
+ "legs": [
+ {
+ "airline": "Emirates",
+ "flightNumber": "EK 82",
+ "from": "Lyon (LYS)",
+ "depTerminal": "T1",
+ "to": "Dubaï (DXB)",
+ "arrTerminal": "T3",
+ "depDate": "2026-12-12",
+ "depTime": "13:55",
+ "depTz": "Europe/Paris",
+ "arrDate": "2026-12-13",
+ "arrTime": "00:15",
+ "arrTz": "Asia/Dubai",
+ "layoverInfo": "Escale de 2h46 à Dubaï (DXB) Terminal 3 : correspondance en zone internationale vers le vol long-courrier Emirates EK 420 à destination de Perth (PER).",
+ "documents": [
+ {
+ "label": "Billet électronique Emirates (PDF)",
+ "url": "docs/Billet_Emirates_EK82_EK420.pdf"
+ },
+ {
+ "label": "Plan Terminal 3 DXB",
+ "url": "https://www.dubaiairports.ae/before-you-fly/to-from-the-airport/terminal-3"
+ }
+ ]
+ },
+ {
+ "airline": "Emirates",
+ "flightNumber": "EK 420",
+ "from": "Dubaï (DXB)",
+ "depTerminal": "T3",
+ "to": "Perth (PER)",
+ "arrTerminal": "T1",
+ "depDate": "2026-12-13",
+ "depTime": "03:01",
+ "depTz": "Asia/Dubai",
+ "arrDate": "2026-12-13",
+ "arrTime": "17:45",
+ "arrTz": "Australia/Perth"
+ }
+ ]
+ }
+ ],
+ "steps": [
+ {
+ "id": "step-1",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Accès continu"
+ },
+ "order": 1,
+ "title": "Pensione Hotel Perth",
+ "subtitle": "Départ matinal — Northbridge",
+ "visitDurationMin": 0,
+ "isHotel": true,
+ "countsAsStep": false,
+ "lat": -31.9467,
+ "lng": 115.8602,
+ "summary": "Départ depuis Pensione Hotel Perth au nord de Northbridge pour rejoindre le cœur historique et les berges de la Swan River.",
+ "notes": "Cheminement matinal calme vers le sud-est.",
+ "documents": [
+ {
+ "label": "Réservation Pensione Hotel Perth",
+ "url": "docs/Reservation_Pensione_Hotel_Perth.pdf"
+ }
+ ]
+ },
+ {
+ "id": "step-2",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Jardins ouverts 24h/24"
+ },
+ "order": 2,
+ "title": "Stirling Gardens & Supreme Court Gardens",
+ "subtitle": "Jardins du centre et l'Old Court House",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9564,
+ "lng": 115.8628,
+ "summary": "Espaces verts historiques entre St Georges Terrace et la rivière, bordés par l'ancien palais de justice (1836).",
+ "info": "L'Old Court House (1836) est l'un des plus anciens bâtiments publics conservés d'Australie-Occidentale.",
+ "important": "Traverser prudemment St Georges Terrace et les abords de la rivière.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-3",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Esplanade & quais ouverts 24h/24"
+ },
+ "order": 3,
+ "title": "Elizabeth Quay & Barrack Street Jetty",
+ "subtitle": "Bassin fluvial et abords de l'embarcadère historique",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9587,
+ "lng": 115.8576,
+ "summary": "Aménagement riverain ouvrant le centre de Perth sur la Swan River.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-4",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Promenade ouverte 24h/24"
+ },
+ "order": 4,
+ "title": "Mounts Bay Road Riverfront",
+ "subtitle": "Promenade longeant la Swan River vers l'ouest",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9612,
+ "lng": 115.8458,
+ "summary": "Cheminement au bord de l'eau en contrebas des pentes calcaires de Kings Park.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-5",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Belvédère ouvert 24h/24"
+ },
+ "order": 5,
+ "title": "Kings Park — Fraser Avenue Lookout",
+ "subtitle": "Belvédère surplombant la Swan River et Perth",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9602,
+ "lng": 115.8387,
+ "summary": "Point de vue panoramique sur la ville, la Swan et la Canning River.",
+ "info": "Vue dégagée sur le front de Perth et la confluence avec la Canning River.",
+ "important": "Rester sur les chemins balisés et prévoir de l'eau.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-6",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Mémorial ouvert 24h/24"
+ },
+ "order": 6,
+ "title": "State War Memorial & Flame of Remembrance",
+ "subtitle": "Esplanade commémorative et panorama",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9616,
+ "lng": 115.8342,
+ "summary": "Monument extérieur solennel doté d'une flamme perpétuelle.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-7",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Jardin botanique ouvert 24h/24"
+ },
+ "order": 7,
+ "title": "Western Australian Botanic Garden",
+ "subtitle": "Collections végétales endémiques d'Australie-Occidentale",
+ "visitDurationMin": 30,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9619,
+ "lng": 115.8266,
+ "summary": "Jardin dédié à la flore locale : eucalyptus, banksias et espèces de bush.",
+ "subSteps": [
+ {
+ "id": "step-7-sub-1",
+ "title": "Boucle de la flore endémique (exemple)",
+ "distanceKm": 0.9,
+ "durationMin": 25,
+ "difficulty": "Facile",
+ "description": "Petite boucle sur sentier aménagé.",
+ "gpx": "<?xml version='1.0' encoding='UTF-8' standalone='no'?><gpx xmlns='http://www.topografix.com/GPX/1/1' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' creator='Sports Tracker' version='1.1' xsi:schemaLocation='http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd'><metadata><name>2101</name><author><name>franckrichoilley</name></author></metadata><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>Begin</name><desc>Auto-generated</desc><type>Begin</type></wpt><wpt lat='-31.963157' lon='115.829250'><ele>9.32</ele><name>Church</name><type>Building</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962421' lon='115.828150'><ele>9.17</ele><name>Waypoint 1</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962682' lon='115.828260'><ele>9.2</ele><name>Waypoint 2</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962792' lon='115.828660'><ele>9.77</ele><name>Waypoint 3</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962922' lon='115.828900'><ele>9.75</ele><name>Waypoint 4</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963069' lon='115.829100'><ele>9.56</ele><name>Waypoint 5</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963157' lon='115.829240'><ele>9.32</ele><name>Waypoint 6</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.961982' lon='115.829860'><ele>9.5</ele><name>Cliffs</name><type>Cliff</type></wpt><wpt lat='-31.963155' lon='115.829240'><ele>9.32</ele><name>Waypoint 7</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963232' lon='115.829190'><ele>9.16</ele><name>Waypoint 8</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963322' lon='115.829040'><ele>8.9</ele><name>Waypoint 9</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963358' lon='115.828820'><ele>8.42</ele><name>Waypoint 10</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>End</name><desc>Auto-generated</desc><type>End</type></wpt><rte><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963066' lon='115.829100'><ele>9.57</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962682' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.961982' lon='115.829860'><ele>9.5</ele></rtept><rtept lat='-31.963155' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963156' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963232' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963322' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept></rte></gpx>"
+ },
+ {
+ "id": "step-7-sub-2",
+ "title": "Sentier du belvédère (exemple)",
+ "distanceKm": 2.8,
+ "durationMin": 55,
+ "difficulty": "Difficile",
+ "description": "Montée plus soutenue avec vue sur la rivière.",
+ "gpx": "<?xml version='1.0' encoding='UTF-8'?><gpx version='1.1' creator='exemple' xmlns='http://www.topografix.com/GPX/1/1'><trk><name>Sentier belvedere (exemple)</name><trkseg><trkpt lat='-31.961900' lon='115.832642'><ele>28.0</ele></trkpt><trkpt lat='-31.961658' lon='115.832618'><ele>28.2</ele></trkpt><trkpt lat='-31.961418' lon='115.832545'><ele>27.9</ele></trkpt><trkpt lat='-31.961182' lon='115.832425'><ele>28.7</ele></trkpt><trkpt lat='-31.960952' lon='115.832257'><ele>28.3</ele></trkpt><trkpt lat='-31.960729' lon='115.832044'><ele>29.2</ele></trkpt><trkpt lat='-31.960516' lon='115.831787'><ele>29.1</ele></trkpt><trkpt lat='-31.960314' lon='115.831488'><ele>29.5</ele></trkpt><trkpt lat='-31.960125' lon='115.831150'><ele>29.8</ele></trkpt><trkpt lat='-31.959950' lon='115.830776'><ele>29.7</ele></trkpt><trkpt lat='-31.959791' lon='115.830367'><ele>30.3</ele></trkpt><trkpt lat='-31.959648' lon='115.829929'><ele>29.7</ele></trkpt><trkpt lat='-31.959524' lon='115.829463'><ele>29.8</ele></trkpt><trkpt lat='-31.959419' lon='115.828975'><ele>28.8</ele></trkpt><trkpt lat='-31.959334' lon='115.828467'><ele>28.4</ele></trkpt><trkpt lat='-31.959270' lon='115.827945'><ele>28.1</ele></trkpt><trkpt lat='-31.959226' lon='115.827411'><ele>28.5</ele></trkpt><trkpt lat='-31.959205' lon='115.826871'><ele>32.8</ele></trkpt><trkpt lat='-31.959205' lon='115.826329'><ele>38.4</ele></trkpt><trkpt lat='-31.959226' lon='115.825789'><ele>45.5</ele></trkpt><trkpt lat='-31.959270' lon='115.825255'><ele>50.0</ele></trkpt><trkpt lat='-31.959334' lon='115.824733'><ele>52.0</ele></trkpt><trkpt lat='-31.959419' lon='115.824225'><ele>52.3</ele></trkpt><trkpt lat='-31.959524' lon='115.823737'><ele>52.5</ele></trkpt><trkpt lat='-31.959648' lon='115.823271'><ele>53.8</ele></trkpt><trkpt lat='-31.959791' lon='115.822833'><ele>54.2</ele></trkpt><trkpt lat='-31.959950' lon='115.822424'><ele>56.0</ele></trkpt><trkpt lat='-31.960125' lon='115.822050'><ele>56.7</ele></trkpt><trkpt lat='-31.960314' lon='115.821712'><ele>58.1</ele></trkpt><trkpt lat='-31.960516' lon='115.821413'><ele>59.0</ele></trkpt><trkpt lat='-31.960729' lon='115.821156'><ele>59.4</ele></trkpt><trkpt lat='-31.960952' lon='115.820943'><ele>60.2</ele></trkpt><trkpt lat='-31.961182' lon='115.820775'><ele>59.7</ele></trkpt><trkpt lat='-31.961418' lon='115.820655'><ele>60.5</ele></trkpt><trkpt lat='-31.961658' lon='115.820582'><ele>60.4</ele></trkpt><trkpt lat='-31.961900' lon='115.820558'><ele>61.1</ele></trkpt><trkpt lat='-31.962142' lon='115.820582'><ele>61.5</ele></trkpt><trkpt lat='-31.962382' lon='115.820655'><ele>61.6</ele></trkpt><trkpt lat='-31.962618' lon='115.820775'><ele>62.2</ele></trkpt><trkpt lat='-31.962848' lon='115.820943'><ele>61.5</ele></trkpt><trkpt lat='-31.963071' lon='115.821156'><ele>60.8</ele></trkpt><trkpt lat='-31.963284' lon='115.821413'><ele>57.8</ele></trkpt><trkpt lat='-31.963486' lon='115.821712'><ele>55.1</ele></trkpt><trkpt lat='-31.963675' lon='115.822050'><ele>52.0</ele></trkpt><trkpt lat='-31.963850' lon='115.822424'><ele>49.4</ele></trkpt><trkpt lat='-31.964009' lon='115.822833'><ele>48.4</ele></trkpt><trkpt lat='-31.964152' lon='115.823271'><ele>47.6</ele></trkpt><trkpt lat='-31.964276' lon='115.823737'><ele>47.6</ele></trkpt><trkpt lat='-31.964381' lon='115.824225'><ele>45.9</ele></trkpt><trkpt lat='-31.964466' lon='115.824733'><ele>44.6</ele></trkpt><trkpt lat='-31.964530' lon='115.825255'><ele>42.6</ele></trkpt><trkpt lat='-31.964574' lon='115.825789'><ele>40.3</ele></trkpt><trkpt lat='-31.964595' lon='115.826329'><ele>38.7</ele></trkpt><trkpt lat='-31.964595' lon='115.826871'><ele>36.3</ele></trkpt><trkpt lat='-31.964574' lon='115.827411'><ele>35.5</ele></trkpt><trkpt lat='-31.964530' lon='115.827945'><ele>34.1</ele></trkpt><trkpt lat='-31.964466' lon='115.828467'><ele>34.1</ele></trkpt><trkpt lat='-31.964381' lon='115.828975'><ele>33.9</ele></trkpt><trkpt lat='-31.964276' lon='115.829463'><ele>33.6</ele></trkpt><trkpt lat='-31.964152' lon='115.829929'><ele>33.6</ele></trkpt><trkpt lat='-31.964009' lon='115.830367'><ele>32.6</ele></trkpt><trkpt lat='-31.963850' lon='115.830776'><ele>32.6</ele></trkpt><trkpt lat='-31.963675' lon='115.831150'><ele>31.4</ele></trkpt><trkpt lat='-31.963486' lon='115.831488'><ele>31.1</ele></trkpt><trkpt lat='-31.963284' lon='115.831787'><ele>30.3</ele></trkpt><trkpt lat='-31.963071' lon='115.832044'><ele>29.6</ele></trkpt><trkpt lat='-31.962848' lon='115.832257'><ele>29.4</ele></trkpt><trkpt lat='-31.962618' lon='115.832425'><ele>28.4</ele></trkpt><trkpt lat='-31.962382' lon='115.832545'><ele>28.6</ele></trkpt><trkpt lat='-31.962142' lon='115.832618'><ele>27.8</ele></trkpt><trkpt lat='-31.961900' lon='115.832642'><ele>28.1</ele></trkpt></trkseg></trk></gpx>",
+ "info": "Prévoir de l'eau et des chaussures fermées (exemple).",
+ "documents": [
+ {
+ "label": "Carte du sentier (exemple)",
+ "url": "docs/Sentier_Belvedere.pdf"
+ }
+ ]
+ }
+ ],
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-8",
+ "openingHours": {
+ "alwaysOpen": false,
+ "openMin": 540,
+ "closeMin": 1020,
+ "label": "Passerelle 09h00–17h00"
+ },
+ "order": 8,
+ "title": "Lotterywest Federation Walkway",
+ "subtitle": "Passerelle suspendue au niveau de la canopée",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9609,
+ "lng": 115.8229,
+ "summary": "Passerelle légère permettant d'observer la canopée de Kings Park.",
+ "info": "Structure en verre et acier légère à hauteur des cimes.",
+ "important": "Accès soumis aux horaires de la passerelle (09h00–17h00) et à la météo.",
+ "fare": "Gratuit",
+ "documents": [
+ {
+ "label": "Carte des sentiers Kings Park (PDF)",
+ "url": "docs/Kings_Park_Walks_Map.pdf"
+ }
+ ]
+ },
+ {
+ "id": "step-9",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Extérieurs & rues ouverts"
+ },
+ "order": 9,
+ "title": "Subiaco — Rokeby Road & Architecture",
+ "subtitle": "Façades historiques et ruelles calmes",
+ "visitDurationMin": 25,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9469,
+ "lng": 115.8256,
+ "summary": "Quartier historique marqué par ses bâtiments fédération et victoriens.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-10",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 10,
+ "title": "Theatre Gardens & Subiaco Oval Legacy",
+ "subtitle": "Parc de quartier sur l'ancien site du stade",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9445,
+ "lng": 115.8299,
+ "summary": "Espace vert paysager aménagé sur l'ancienne emprise de Subiaco Oval.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-11",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Quartier & rues ouverts"
+ },
+ "order": 11,
+ "title": "West Leederville — Rues & Cottages",
+ "subtitle": "Quartier résidentiel paisible et arbres matures",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9412,
+ "lng": 115.8398,
+ "summary": "Transition calme entre Subiaco et West Perth.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-12",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Abords & rues ouverts"
+ },
+ "order": 12,
+ "title": "Harbour Town / West Perth Heritage Edge",
+ "subtitle": "Lisière ferroviaire et abords ouest du centre",
+ "visitDurationMin": 10,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9455,
+ "lng": 115.8476,
+ "summary": "Passage vers Northbridge le long des abords ouest.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-13",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Square ouvert 24h/24"
+ },
+ "order": 13,
+ "title": "Russell Square — Northbridge",
+ "subtitle": "Square historique et grands figuiers",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9452,
+ "lng": 115.8559,
+ "summary": "Place arborée traditionnelle de Northbridge.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-14",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 14,
+ "title": "Hyde Park — Rive Sud & Allées",
+ "subtitle": "Lacs urbains et grands arbres centenaires",
+ "visitDurationMin": 25,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9382,
+ "lng": 115.8612,
+ "summary": "Parc autour de deux plans d'eau bordés de grands arbres.",
+ "info": "Créé à la fin du XIXe siècle autour de deux bassins.",
+ "important": "Ne pas nourrir les oiseaux d'eau avec du pain.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-15",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 15,
+ "title": "Hyde Park — Boucle des Lacs",
+ "subtitle": "Promenade tranquille autour du bassin nord",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9356,
+ "lng": 115.8604,
+ "summary": "Tour des lacs dans un cadre naturel paisible.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-16",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Façades & rues ouverts"
+ },
+ "order": 16,
+ "title": "Beaufort Street — Façades & Ruelles",
+ "subtitle": "Patrimoine de quartier et rues transversales",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9368,
+ "lng": 115.8705,
+ "summary": "Façades anciennes et rues calmes adjacentes.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-17",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 17,
+ "title": "Forrest Park & Highgate Heritage",
+ "subtitle": "Espace vert de quartier et maisons anciennes",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9408,
+ "lng": 115.8722,
+ "summary": "Square calme entouré de maisons à véranda à Highgate.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-18",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Ruelles & façades ouverts"
+ },
+ "order": 18,
+ "title": "Lake Street & Brisbane Street Heritage",
+ "subtitle": "Ruelles historiques et maisons à véranda de Northbridge",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9438,
+ "lng": 115.8606,
+ "summary": "Ruelles anciennes de Northbridge.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-19",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Rues ouvertes"
+ },
+ "order": 19,
+ "title": "Northbridge — Rues Calmes du Nord",
+ "subtitle": "Approche finale vers Pensione Hotel Perth",
+ "visitDurationMin": 10,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9456,
+ "lng": 115.8598,
+ "summary": "Dernière courte transition à pied vers l'hôtel.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-20",
+ "order": 20,
+ "title": "Pensione Hotel Perth",
+ "subtitle": "Retour à l'hôtel — fin de journée à Northbridge",
+ "visitDurationMin": 0,
+ "isHotel": true,
+ "countsAsStep": false,
+ "lat": -31.9467,
+ "lng": 115.8602,
+ "summary": "Arrivée finale à Pensione Hotel Perth."
+ }
+ ],
+ "tracks": [
+ {
+ "id": "track-1",
+ "fromStepId": "step-1",
+ "toStepId": "step-2",
+ "mode": "walk",
+ "distanceKm": 1.6,
+ "durationMin": 23,
+ "description": "Marche vers Stirling Gardens.",
+ "navApp": "osmand",
+ "via": [
+   { "lat": -31.9487, "lng": 115.8583, "label": "William Street / James Street" },
+   { "lat": -31.9524, "lng": 115.8589, "label": "Forrest Place" }
+ ]
+ },
+ {
+ "id": "track-2",
+ "fromStepId": "step-2",
+ "toStepId": "step-3",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 24,
+ "description": "Marche vers Elizabeth Quay."
+ },
+ {
+ "id": "track-3",
+ "fromStepId": "step-3",
+ "toStepId": "step-4",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 26,
+ "description": "Promenade le long de Mounts Bay Road."
+ },
+ {
+ "id": "track-4",
+ "fromStepId": "step-4",
+ "toStepId": "step-5",
+ "mode": "bus",
+ "distanceKm": 2.2,
+ "durationMin": 32,
+ "busLine": "Ligne 935 / 27",
+ "description": "Liaison multimodale vers Kings Park.",
+ "documents": [
+ {
+ "label": "Timetable bus 935 / 27 (exemple)",
+ "url": "docs/Timetable_Bus_935_27.pdf"
+ }
+ ],
+ "options": [
+ {
+ "id": "t4-bus",
+ "label": "Option 1 • Marche + Bus 935/27",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche jusqu'à Mounts Bay Rd after Mill St",
+ "distanceKm": 0.3,
+ "durationMin": 4,
+ "coords": {
+ "lat": -31.9612,
+ "lng": 115.8458
+ }
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 935 / 27",
+ "frequency": [
+ { "from": "06:00", "to": "09:00", "headwayMin": 10 },
+ { "from": "09:00", "to": "15:30", "headwayMin": 15 },
+ { "from": "15:30", "to": "18:30", "headwayMin": 10 },
+ { "from": "18:30", "to": "23:00", "headwayMin": 30 }
+ ],
+ "direction": "vers Kings Park / Fraser Ave",
+ "distanceKm": 1.7,
+ "durationMin": 25,
+ "boardStop": "Mounts Bay Rd after Mill St",
+ "intermediateStops": [
+ "Malcolm St at Harvest Tce",
+ "Kings Park Rd at Bellevue Tce"
+ ],
+ "intermediateCoords": [
+   { "lat": -31.9535178, "lng": 115.8456906 },
+   null
+ ],
+ "alightStop": "Fraser Ave after Kings Park Rd",
+ "alightCoords": {
+ "lat": -31.9604,
+ "lng": 115.8394
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche jusqu'à Fraser Avenue Lookout",
+ "distanceKm": 0.2,
+ "durationMin": 3
+ }
+ ]
+ },
+ {
+ "id": "t4-walk-park",
+ "label": "Option 2 • 100 % Marche",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Montée à pied par les sentiers",
+ "distanceKm": 1.9,
+ "durationMin": 36
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-5",
+ "fromStepId": "step-5",
+ "toStepId": "step-6",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 18,
+ "description": "Marche jusqu'au State War Memorial."
+ },
+ {
+ "id": "track-6",
+ "fromStepId": "step-6",
+ "toStepId": "step-7",
+ "mode": "walk",
+ "distanceKm": 1.3,
+ "durationMin": 27,
+ "description": "Marche jusqu'au jardin botanique."
+ },
+ {
+ "id": "track-7",
+ "fromStepId": "step-7",
+ "toStepId": "step-8",
+ "mode": "walk",
+ "distanceKm": 0.8,
+ "durationMin": 20,
+ "description": "Marche vers la passerelle de la canopée."
+ },
+ {
+ "id": "track-8",
+ "fromStepId": "step-8",
+ "toStepId": "step-9",
+ "mode": "bus",
+ "distanceKm": 3.1,
+ "durationMin": 37,
+ "busLine": "Ligne 24 / 25",
+ "description": "Trajet vers Subiaco.",
+ "documents": [
+ {
+ "label": "Timetable bus 24 / 25 (exemple)",
+ "url": "docs/Timetable_Bus_24_25.pdf"
+ }
+ ],
+ "options": [
+ {
+ "id": "t8-bus",
+ "label": "Option 1 • Marche + Bus 24/25",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche vers Kings Park Rd",
+ "distanceKm": 0.4,
+ "durationMin": 6
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 24 / 25",
+ "frequency": [
+ { "from": "06:00", "to": "09:00", "headwayMin": 10 },
+ { "from": "09:00", "to": "15:30", "headwayMin": 15 },
+ { "from": "15:30", "to": "18:30", "headwayMin": 10 },
+ { "from": "18:30", "to": "23:00", "headwayMin": 30 }
+ ],
+ "direction": "vers Subiaco / Rokeby Rd",
+ "distanceKm": 2.3,
+ "durationMin": 26,
+ "boardStop": "Kings Park Rd before Thomas St",
+ "intermediateStops": [
+ "Thomas St at Nicholson Rd"
+ ],
+ "alightStop": "Rokeby Rd at Barker Rd",
+ "alightCoords": {
+ "lat": -31.9475,
+ "lng": 115.8258
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche vers Rokeby Rd",
+ "distanceKm": 0.4,
+ "durationMin": 5
+ }
+ ]
+ },
+ {
+ "id": "t8-walk",
+ "label": "Option 2 • Marche par Thomas St",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche par Thomas St",
+ "distanceKm": 2.8,
+ "durationMin": 42
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-9",
+ "fromStepId": "step-9",
+ "toStepId": "step-10",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 23,
+ "description": "Marche vers Theatre Gardens."
+ },
+ {
+ "id": "track-10",
+ "fromStepId": "step-10",
+ "toStepId": "step-11",
+ "mode": "walk",
+ "distanceKm": 1.4,
+ "durationMin": 30,
+ "description": "Marche vers West Leederville."
+ },
+ {
+ "id": "track-11",
+ "fromStepId": "step-11",
+ "toStepId": "step-12",
+ "mode": "walk",
+ "distanceKm": 1.2,
+ "durationMin": 27,
+ "description": "Marche vers West Perth."
+ },
+ {
+ "id": "track-12",
+ "fromStepId": "step-12",
+ "toStepId": "step-13",
+ "mode": "walk",
+ "distanceKm": 1.3,
+ "durationMin": 30,
+ "description": "Marche vers Russell Square."
+ },
+ {
+ "id": "track-13",
+ "fromStepId": "step-13",
+ "toStepId": "step-14",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 33,
+ "description": "Trajet vers Hyde Park.",
+ "options": [
+ {
+ "id": "t13-direct",
+ "label": "Option 1 • Marche directe",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche directe vers Hyde Park",
+ "distanceKm": 1.5,
+ "durationMin": 33
+ }
+ ]
+ },
+ {
+ "id": "t13-bus",
+ "label": "Option 2 • Marche + Bus 960",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche vers William St",
+ "distanceKm": 0.3,
+ "durationMin": 4
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 960",
+ "frequency": [
+ { "from": "06:00", "to": "19:00", "headwayMin": 8 },
+ { "from": "19:00", "to": "23:30", "headwayMin": 20 }
+ ],
+ "direction": "vers North Perth",
+ "distanceKm": 1.1,
+ "durationMin": 12,
+ "boardStop": "William St after Francis St",
+ "intermediateStops": [
+ "William St after Brisbane St"
+ ],
+ "alightStop": "William St before Glendower St",
+ "alightCoords": {
+ "lat": -31.939,
+ "lng": 115.8608
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche vers Hyde Park",
+ "distanceKm": 0.2,
+ "durationMin": 3
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-14",
+ "fromStepId": "step-14",
+ "toStepId": "step-15",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 23,
+ "description": "Boucle des lacs."
+ },
+ {
+ "id": "track-15",
+ "fromStepId": "step-15",
+ "toStepId": "step-16",
+ "mode": "walk",
+ "distanceKm": 1.4,
+ "durationMin": 30,
+ "description": "Marche vers Beaufort Street."
+ },
+ {
+ "id": "track-16",
+ "fromStepId": "step-16",
+ "toStepId": "step-17",
+ "mode": "walk",
+ "distanceKm": 1.0,
+ "durationMin": 24,
+ "description": "Marche vers Forrest Park."
+ },
+ {
+ "id": "track-17",
+ "fromStepId": "step-17",
+ "toStepId": "step-18",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 30,
+ "description": "Marche vers Lake Street & Brisbane Street."
+ },
+ {
+ "id": "track-18",
+ "fromStepId": "step-18",
+ "toStepId": "step-19",
+ "mode": "walk",
+ "distanceKm": 0.6,
+ "durationMin": 20,
+ "description": "Marche au nord de Northbridge."
+ },
+ {
+ "id": "track-19",
+ "fromStepId": "step-19",
+ "toStepId": "step-20",
+ "mode": "walk",
+ "distanceKm": 0.5,
+ "durationMin": 13,
+ "description": "Retour à Pensione Hotel Perth."
+ }
+ ]
 }
-</script>
+ </script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -7180,6 +7963,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  speed: Number.isFinite(pos.coords.speed) ? pos.coords.speed : null,
  heading: Number.isFinite(pos.coords.heading) && pos.coords.heading >= 0 ? pos.coords.heading : null
  };
+ if (typeof jvCheckMove === "function") jvCheckMove();
  if (typeof jvMap !== "undefined" && document.body.classList.contains("jv-on") && !jvMap.user) {
    if (typeof jvIsNavigationActive === "function" && jvIsNavigationActive()) jvUpdateNavigationCamera();
    else { const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng); jvMap.x = wp[0]; jvMap.y = wp[1]; jvSchedule(); }
@@ -14743,6 +15527,7 @@ let overviewSat = false;
     const steps = ROADBOOK_CONFIG.steps;
     const onRoad = entry.type === "track";
     const track = onRoad ? entry.item : (ROADBOOK_CONFIG.tracks || []).find((t) => t.fromStepId === entry.id);
+    const atStep = state.trackingActive && !onRoad;
     const here = onRoad ? steps.find((s) => s.id === entry.item.toStepId) : entry.item;
     const target = track ? steps.find((s) => s.id === track.toStepId) : entry.item;
     const at = track ? jvArrival(track) : map.get(target.id);
@@ -14790,19 +15575,19 @@ let overviewSat = false;
         <div class="jv-wx">${w ? `<strong>${w.tempC}°</strong><span>☂ ${w.precipProb}%</span>` : "<span>météo —</span>"}</div>
       </header>
       <div class="jv-segs jv-glass" aria-label="Étape ${hereIdx + 1} sur ${steps.length}">${segs}</div>
-      <div class="jv-progress-glass jv-glass" aria-label="Progression de la journée">
-        <div class="jv-progress-label"><span>Journée</span><b>${Math.max(0, Math.min(100, Math.round(steps.filter((s) => isStepCompleted(s.id)).length / Math.max(1, steps.length) * 100)))} %</b></div>
-        <div class="jv-progress-track"><i style="width:${Math.max(0, Math.min(100, Math.round(steps.filter((s) => isStepCompleted(s.id)).length / Math.max(1, steps.length) * 100)))}%"></i></div>
-      </div>
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
           <div class="jv-zoomctl"><button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
       <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
-      <section class="jv-sheet jv-glass${jvDetailsOpen ? " details-open" : ""}">
+      <section class="jv-sheet jv-glass${jvDetailsOpen ? " details-open" : ""}${onRoad && state.trackingActive && !jvNavFull && !(opt && opt.legs.some(jvHasStops)) ? " nav-compact" : ""}">
+        <div id="jv-rainalert" class="jv-rainalert" role="status" data-eta="${at != null ? Math.max(0, Math.round(at - now)) : 0}" hidden></div>
+        ${onRoad && state.trackingActive && !(opt && opt.legs.some(jvHasStops)) ? (jvNavFull
+          ? '<button type="button" class="jv-reduce" data-jv="navfull">Réduire ▾</button>'
+          : `<button type="button" class="jv-compact" data-jv="navfull" aria-label="Afficher le détail"><small>${jvH(target.title)}</small><span><b id="jv-remain">—</b><em>Arrivée ${at != null ? jvClock(at) : "--"}</em><em class="${delay > 0 ? "is-late" : ""}">${delay ? formatMinutes(Math.abs(delay)) + (delay > 0 ? " de retard" : " d’avance") : "À l’heure"}</em><i>▴</i></span></button>`) : ""}
         ${bad.length || late ? `<button class="jv-warn" data-jv="more">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Rattraper le retard ?"}</button>` : ""}
-        <div class="jv-next-card">
+        ${atStep ? jvHereCardHtml(here, map.get(here.id)) : `<div class="jv-next-card">
           <div class="jv-next-heading"><span>${onRoad ? "PROCHAINE ÉTAPE" : "PROCHAIN ARRÊT"}</span><b>${onRoad ? "↗" : "●"}</b></div>
           <h2 data-jv="open-step" data-id="${jvH(target.id)}">${jvH(target.title)}</h2>
           <div class="jv-next-meta">
@@ -14812,17 +15597,18 @@ let overviewSat = false;
             <span>Arrivée ${at != null ? jvClock(at) : "--"}</span>
           </div>
           ${jvWxAlertsHtml(target, map.get(target.id))}
-        </div>
-        <button type="button" class="jv-details-toggle" data-jv="details" aria-expanded="${jvDetailsOpen ? "true" : "false"}"><span>${jvDetailsOpen ? "Masquer les détails" : "Détails du trajet"}</span><b>${jvDetailsOpen ? "−" : "+"}</b></button>
-        <div class="jv-extra-panel">
-          <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}${chips}</div>
+        </div>`}
+        ${jvOptionRowHtml(track, opt, at, onRoad && state.trackingActive && !jvWaitMove && !jvOptOpen && !jvNavFull)}
+        <button type="button" class="jv-details-toggle" data-jv="details" aria-expanded="${jvDetailsOpen ? "true" : "false"}"><span>${jvDetailsOpen ? "Masquer les détails" : atStep ? "Infos de l’étape" : "Détails du trajet"}</span><b>${jvDetailsOpen ? "−" : "+"}</b></button>
+        <div class="jv-extra-panel">${atStep ? jvHereMoreHtml(here) : `
+          <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}</div>
           ${opt ? jvBusHtml(track, opt, onRoad) : ""}
           <div class="jv-live-metrics"><span>GPS <b class="jv-gps-quality ${jvGpsQualityLabel().level}" title="${jvGpsQualityLabel().detail}">${jvGpsQualityLabel().text}</b></span><span>Parcouru <b>${jvGpsDistanceM >= 1000 ? (jvGpsDistanceM / 1000).toFixed(1) + " km" : Math.round(jvGpsDistanceM) + " m"}</b></span><span>Écart au tracé <b>${jvDeviationM === null ? "—" : jvDeviationM < 35 ? "sur le tracé" : jvDeviationM + " m"}</b></span><span>Cap <b>${jvHeading == null ? "—" : Math.round(jvHeading) + "°"}</b></span></div>
-        </div>
+        `}</div>
         <div class="jv-actions">
           ${!state.trackingActive ? '<button class="jv-start" data-jv="start">Démarrer la journée</button>'
             : `<label class="jv-slide"><span>${onRoad ? "Arrivé" : "Je repars"} ››</span><input type="range" min="0" max="100" value="0" aria-label="${onRoad ? "Je suis arrivé" : "Je repars"}"></label>`}
-          ${url ? `<a class="jv-go" data-nav-app="${jvH(legs[0] && legs[0].navApp || "")}" href="${jvH(url)}" target="_blank" rel="noopener noreferrer" aria-label="Y aller">➤</a>` : ""}
+          ${url && !atStep ? `<a class="jv-go" data-nav-app="${jvH(legs[0] && legs[0].navApp || "")}" href="${jvH(url)}" target="_blank" rel="noopener noreferrer" aria-label="Y aller">➤</a>` : ""}
         </div>
       </section>
     </div>`;
@@ -15097,6 +15883,9 @@ let overviewSat = false;
 
   // ----- Vue de la carte -----
   const jvMap = { node: null, key: "", user: false, z: 16, x: 0.5, y: 0.5, W: 0, H: 0, data: null, frame: 0 };
+  // Après « Je repars » : vue de tout le trajet tant qu'aucun mouvement n'est détecté.
+  let jvWaitMove = null; // { anchor, hits }
+  let jvOptOpen = false; // pastilles d'options dépliées pendant la marche
   let jvFollowHeading = false, jvHeading = null, jvHeadingUnwrapped = null, jvOrientationListening = false, jvLongPressTimer = null, jvLongPressStart = null;
   let jvGpsDistanceM = 0;
   let jvLastNavFix = null, jvNavSpeed = null;
@@ -15341,7 +16130,30 @@ let overviewSat = false;
     if (v < 30) return 15.35;
     return 14.8;
   }
+  // Mouvement réel : déplacement net, ou vitesse confirmée par deux positions.
+  function jvCheckMove() {
+    if (!jvWaitMove) return;
+    if (!jvIsNavigationActive()) { jvWaitMove = null; return; }
+    const p = gpsCurrentPos, acc = p && Number.isFinite(p.accuracy) ? p.accuracy : 99;
+    if (!jvGpsFresh() || acc > 40) return;
+    if (!jvWaitMove.anchor) { jvWaitMove.anchor = { lat: p.lat, lng: p.lng }; jvRefreshRoute(); return; }
+    const moved = haversineDistanceMeters(jvWaitMove.anchor.lat, jvWaitMove.anchor.lng, p.lat, p.lng);
+    jvWaitMove.hits = p.speed > 0.8 && moved > 4 ? jvWaitMove.hits + 1 : 0;
+    if (moved > Math.max(12, acc * 1.2) || jvWaitMove.hits >= 2) jvStartFollow();
+  }
+  function jvStartFollow() {
+    jvWaitMove = null;
+    jvOptOpen = false;
+    if (!jvDragging) jvRender();
+    jvMap.user = false;
+    jvLastCameraFix = null;
+    jvStartZoomHoldUntil = Date.now() + 6000;
+    if (jvGpsFresh()) { const w = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng); jvMap.x = w[0]; jvMap.y = w[1]; }
+    jvMap.z = jvZMax();
+    jvSchedule();
+  }
   function jvUpdateNavigationCamera() {
+    if (jvWaitMove) { jvSchedule(); return; }
     if (!jvGpsFresh() || !gpsCurrentPos || jvMap.user) return;
     const now = gpsCurrentPos.timestamp || Date.now();
     let speed = Number.isFinite(gpsCurrentPos.speed) && gpsCurrentPos.speed >= 0 ? gpsCurrentPos.speed : null;
@@ -15412,6 +16224,8 @@ let overviewSat = false;
     if (activeId && activeId !== jvActualTrailTrackId) { jvActualTrailTrackId = activeId; jvActualTrail = []; jvDeviationM = null; }
     if (jvGpsFresh()) jvRecordActualPosition();
     jvMap.user = false;
+    jvRoutePos = null;
+    if (jvNavFull) { jvNavFull = false; jvRender(); }
     jvLastCameraFix = null;
     jvLastNavFix = null;
     jvNavSpeed = 0;
@@ -15431,7 +16245,12 @@ let overviewSat = false;
     }
     jvFollowHeading = true;
     jvStartHeading(true);
-    if (!jvGpsFresh()) jvNavCenter();
+    // Vue d'ensemble d'abord ; le zoom maximum attend le premier mouvement.
+    if (jvIsNavigationActive()) {
+      jvWaitMove = { anchor: jvGpsFresh() ? { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng } : null, hits: 0 };
+      jvOptOpen = false;
+      jvRender();
+    }
     jvRoot.scrollTop = 0;
     jvSchedule();
   }
@@ -15553,7 +16372,7 @@ let overviewSat = false;
   // En guidage, ancre GPS façon GPS routier : au centre horizontal et
   // dans le tiers inférieur de la zone réellement visible (sans toucher le bord).
   const jvFocusY = () => {
-    const sheet = jvIsNavigationActive() && !jvAll && document.querySelector("#jv .jv-sheet");
+    const sheet = jvIsNavigationActive() && !jvAll && !jvWaitMove && document.querySelector("#jv .jv-sheet");
     const slot = sheet && document.getElementById("jv-bg");
     if (slot) {
       // Position réelle du bloc infos, avec un dégagement d'environ 90 px.
@@ -15563,8 +16382,237 @@ let overviewSat = false;
     const inset = jvInset();
     const top = inset.top, bottom = jvMap.H - inset.bottom;
     const usable = Math.max(100, bottom - top);
-    return jvIsNavigationActive() ? top + usable * 0.70 : top + usable * 0.50;
+    return jvIsNavigationActive() && !jvWaitMove ? top + usable * 0.70 : top + usable * 0.50;
   };
+
+  function jvAtStep() {
+    if (!state.trackingActive || jvAll) return false;
+    const entry = getNextSequenceEntry();
+    return Boolean(entry && entry.type === "step");
+  }
+  // ----- Aides de navigation : distance restante, repère d'arrivée, flèches, pluie -----
+  let jvNavFull = false;
+  const jvFmtDist = (m) => m >= 1000 ? (m / 1000).toFixed(1).replace(".", ",") + " km" : Math.max(0, Math.round(m / 10) * 10) + " m";
+  // Position atteinte sur le tracé (unités monde). Sur un aller-retour, on privilégie la continuité.
+  let jvRoutePos = null; // { key, at }
+  function jvRouteProgress(d) {
+    const line = d.lines.filter((l) => !l.done).flatMap((l) => l.world);
+    if (line.length < 2) return null;
+    const lat = (jvValid(d.target) ? d.target : d.here).lat;
+    const mpw = 40075016.686 * Math.cos(lat * Math.PI / 180) / 256;
+    const key = d.track ? d.track.id : "";
+    const prev = jvRoutePos && jvRoutePos.key === key ? jvRoutePos.at : 0;
+    const q = jvGpsFresh() ? jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng) : null;
+    const found = [];
+    let total = 0;
+    for (let i = 1; i < line.length; i++) {
+      const [ax, ay] = line[i - 1], dx = line[i][0] - ax, dy = line[i][1] - ay, len = Math.hypot(dx, dy);
+      if (q) {
+        const k = len ? Math.max(0, Math.min(1, ((q[0] - ax) * dx + (q[1] - ay) * dy) / (len * len))) : 0;
+        found.push({ off: Math.hypot(q[0] - ax - dx * k, q[1] - ay - dy * k), at: total + len * k });
+      }
+      total += len;
+    }
+    let at = prev, off = 0;
+    if (found.length) {
+      const near = Math.min(...found.map((c) => c.off));
+      const best = found.filter((c) => c.off <= near + 12 / mpw).reduce((a, c) => Math.abs(c.at - prev) < Math.abs(a.at - prev) ? c : a);
+      off = best.off;
+      // Loin du tracé (plus de 50 m), la partie grisée ne bouge pas.
+      if (best.off * mpw <= 50) { at = best.at; jvRoutePos = { key, at }; }
+    }
+    return { at, total, off, mpw };
+  }
+  // Ruban façon GPS : parcouru en gris, à venir bordé, chevrons fins à l'intérieur.
+  function jvRibbonSvg(d, xy, W, H) {
+    const pr = jvRouteProgress(d);
+    let done = "", casing = "", fill = "", arrows = "", cum = 0, next = 48;
+    const path = (pts) => "M" + pts.map((w) => xy(w).join(" ")).join(" L");
+    d.lines.filter((l) => !l.done).forEach((l) => {
+      const len = l.world.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - l.world[i][0], p[1] - l.world[i][1]), 0);
+      const passed = pr ? pr.at - cum : 0;
+      cum += len;
+      let ahead = l.world;
+      if (passed >= len) { done += `<path class="jv-ribbon-done" d="${path(l.world)}"/>`; return; }
+      if (passed > 0) { const c = jvCut(l.world, passed / len); done += `<path class="jv-ribbon-done" d="${path(c.head)}"/>`; ahead = c.tail; }
+      const a = `data-mode="${l.mode}" d="${path(ahead)}"`;
+      casing += `<path class="jv-ribbon-casing" ${a}/>`;
+      fill += `<path class="jv-ribbon" ${a}/>`;
+      const pts = ahead.map(xy);
+      for (let i = 1; i < pts.length; i++) {
+        const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay, seg = Math.hypot(dx, dy);
+        if (!seg) continue;
+        const ang = (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1);
+        for (; next <= seg; next += 96) {
+          const x = ax + dx * next / seg, y = ay + dy * next / seg;
+          if (x > -10 && y > -10 && x < W + 10 && y < H + 10) arrows += `<path class="jv-dirarrow" d="M-2 -3 L1.5 0 L-2 3" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang})"/>`;
+        }
+        next -= seg;
+      }
+    });
+    return done + casing + fill + arrows;
+  }
+  function jvRemainingM(d) {
+    const pr = jvRouteProgress(d);
+    return pr ? (pr.total - pr.at + pr.off) * pr.mpw : null;
+  }
+  // Pastille au bord de l'écran quand l'arrivée n'est pas visible.
+  function jvUpdateDestMark(d, remaining) {
+    const slot = jvMap.node.parentElement;
+    let el = slot.querySelector(".jv-destmark");
+    const sheet = document.querySelector("#jv .jv-sheet"), segs = document.querySelector("#jv .jv-segs");
+    const hide = () => { if (el) el.hidden = true; };
+    if (!jvIsNavigationActive() || jvAll || !jvValid(d.target) || !sheet) return hide();
+    const box = slot.getBoundingClientRect(), s = jvScale(), w = jvWorld(d.target.lat, d.target.lng), f = jvFocusY();
+    let dx = (w[0] - jvMap.x) * s, dy = (w[1] - jvMap.y) * s;
+    if (jvRotating()) {
+      const a = -jvHeading * Math.PI / 180;
+      [dx, dy] = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
+    }
+    const x = jvMap.W / 2 + dx, y = f + dy;
+    const top = segs ? segs.getBoundingClientRect().bottom - box.top : 110, bottom = sheet.getBoundingClientRect().top - box.top;
+    if (x > 10 && x < jvMap.W - 10 && y > top && y < bottom) return hide();
+    if (!el) {
+      el = document.createElement("div"); el.className = "jv-destmark";
+      el.innerHTML = "<i>➤</i><b></b>";
+      slot.append(el);
+    }
+    // Intersection de la direction « position → arrivée » avec la zone libre.
+    const ox = jvMap.W / 2, oy = Math.min(f, bottom - 50), vx = x - ox, vy = y - oy;
+    const k = Math.min(1, ...[vx > 0 ? (jvMap.W - 105 - ox) / vx : vx < 0 ? (55 - ox) / vx : 1, vy > 0 ? (bottom - 40 - oy) / vy : vy < 0 ? (top + 90 - oy) / vy : 1]);
+    el.hidden = false;
+    el.style.left = ox + vx * k + "px"; el.style.top = oy + vy * k + "px";
+    el.firstChild.style.transform = `rotate(${Math.atan2(vy, vx) * 180 / Math.PI}deg)`;
+    el.lastChild.textContent = remaining == null ? "Arrivée" : (d.exact ? "" : "≈ ") + jvFmtDist(remaining);
+  }
+  // Pluie par quart d'heure (Open-Meteo), gardée pour les coupures réseau.
+  const JV_RAIN15_KEY = "roadbook-jv-rain15";
+  let jvRain15 = null, jvRain15Asked = 0;
+  try { jvRain15 = JSON.parse(localStorage.getItem(JV_RAIN15_KEY)); } catch (e) {}
+  function jvLoadRain15(p) {
+    if (navigator.onLine === false || Date.now() - jvRain15Asked < 120000) return;
+    if (jvRain15 && Date.now() - jvRain15.at < 600000 && haversineDistanceMeters(p.lat, p.lng, jvRain15.lat, jvRain15.lng) < 2000) return;
+    jvRain15Asked = Date.now();
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(3)}&longitude=${p.lng.toFixed(3)}&minutely_15=precipitation&forecast_minutely_15=12&timeformat=unixtime`)
+      .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+      .then((j) => {
+        jvRain15 = { at: Date.now(), lat: p.lat, lng: p.lng, t: j.minutely_15.time, mm: j.minutely_15.precipitation };
+        try { localStorage.setItem(JV_RAIN15_KEY, JSON.stringify(jvRain15)); } catch (e) {}
+        jvSchedule();
+      }).catch(() => {});
+  }
+  // Message seulement si la pluie change quelque chose ; arriveMin = null sur place.
+  function jvRainMessage(p, arriveMin) {
+    const r = jvRain15;
+    if (!r || !r.t || Date.now() - r.at > 7200000 || haversineDistanceMeters(p.lat, p.lng, r.lat, r.lng) > 5000) return "";
+    const now = Date.now() / 1000;
+    // Chaque valeur est le cumul du quart d'heure qui se termine à l'heure indiquée.
+    const slots = r.t.map((end, i) => ({ start: end - 900, end, wet: r.mm[i] >= 0.2 })).filter((x) => x.end > now);
+    if (!slots.length) return "";
+    const min = (t) => Math.max(1, Math.round((t - now) / 60));
+    if (slots[0].wet) {
+      const dry = slots.find((x) => !x.wet);
+      return dry && min(dry.start) <= 45 ? `🌧 Il pleut · accalmie dans ${min(dry.start)} min` : "";
+    }
+    const rain = slots.find((x) => x.wet);
+    if (!rain) return "";
+    const m = min(rain.start);
+    if (arriveMin == null) return m <= 30 ? `🌧 Pluie dans ${m} min` : "";
+    return m < arriveMin ? `🌧 Pluie dans ${m} min, arrivée dans ${arriveMin} min` : "";
+  }
+  function jvUpdateNavInfo(d) {
+    const nav = jvIsNavigationActive();
+    const remaining = nav && !jvAll ? jvRemainingM(d) : null;
+    const el = document.getElementById("jv-remain");
+    if (el) el.textContent = remaining == null ? "—" : (d.exact ? "" : "≈ ") + jvFmtDist(remaining);
+    jvUpdateDestMark(d, remaining);
+    const alertEl = document.getElementById("jv-rainalert");
+    if (!alertEl) return;
+    const p = jvGpsFresh() ? gpsCurrentPos : jvValid(d.here) ? d.here : null;
+    let msg = "";
+    if (state.trackingActive && p) {
+      jvLoadRain15(p);
+      let arrive = null;
+      if (nav) {
+        arrive = Number(alertEl.dataset.eta) || 0; // même heure d'arrivée que celle affichée
+      }
+      msg = jvRainMessage(p, arrive);
+    }
+    if (alertEl.textContent !== msg) { alertEl.textContent = msg; alertEl.hidden = !msg; }
+  }
+
+  // Sur place : le bloc du bas décrit l'étape, pas la suivante.
+  function jvHereCardHtml(step, atMin) {
+    const sch = getStepOpeningSchedule(step), visit = getStepVisitDurationMin(step);
+    const chips = [];
+    if (!step.isHotel && sch.closedToday) chips.push("⛔ Fermé aujourd’hui");
+    else if (!step.isHotel && sch.label) chips.push((sch.alwaysOpen ? "" : "🕒 ") + sch.label);
+    if (visit > 0) chips.push("⏱ Visite " + formatMinutes(visit));
+    if (step.fare) chips.push(/^gratuit$/i.test(step.fare.trim()) ? "Gratuit" : "Tarif : " + step.fare);
+    return `<div class="jv-next-card">
+      <div class="jv-next-heading"><span>VOUS ÊTES ICI</span><b>●</b></div>
+      <h2 data-jv="more">${jvH(step.title)}</h2>
+      <div class="jv-next-meta">${chips.map((c) => `<span>${jvH(c)}</span>`).join("")}</div>
+      ${step.important ? `<div class="jv-here-important">⚠️ ${jvH(step.important)}</div>` : ""}
+      ${jvWxAlertsHtml(step, atMin)}
+    </div>`;
+  }
+  function jvHereMoreHtml(step) {
+    const text = [step.subtitle, step.info, step.summary, step.notes].filter(Boolean).map((t) => `<p>${jvH(t)}</p>`).join("");
+    return `<div class="jv-here-more">${text}${renderReferenceDocumentsHtml(step.documents)}<button type="button" data-jv="more">Fiche complète ↓</button></div>`;
+  }
+
+  function jvOptionMinutes(track) {
+    state.selectedTrackOptions = state.selectedTrackOptions || {};
+    const had = Object.prototype.hasOwnProperty.call(state.selectedTrackOptions, track.id), saved = state.selectedTrackOptions[track.id];
+    const out = new Map();
+    const i = getSeqIndexByTypeAndId("track", track.id);
+    try {
+      track.options.forEach((o) => {
+        state.selectedTrackOptions[track.id] = o.id;
+        out.set(o.id, Math.round(getEffectiveTrackDurationAndDistance(track, i, trackStartClockCache.get(track.id)).totalMin));
+      });
+    } finally {
+      if (had) state.selectedTrackOptions[track.id] = saved; else delete state.selectedTrackOptions[track.id];
+    }
+    return out;
+  }
+  function jvOptionRowHtml(track, opt, at, small) {
+    if (!track || !opt || !Array.isArray(track.options) || track.options.length < 2) return "";
+    if (small) return `<button type="button" class="jv-optmini" data-jv="optopen">⇄ ${track.options.length} options</button>`;
+    const mins = jvOptionMinutes(track);
+    return `<div class="jv-optrow" role="group" aria-label="Choix de l’itinéraire">${track.options.map((raw) => {
+      const eta = at != null ? jvClock(at + mins.get(raw.id) - mins.get(opt.id)) : "";
+      return `<button type="button" data-jv="option" data-id="${jvH(track.id)}" data-opt="${jvH(raw.id)}" aria-pressed="${raw.id === opt.id}" aria-label="${jvH(raw.label || "Option")}"><i>${summarizeTrackOption(raw).legs.map((l) => modeIconSvg(l.mode)).join("")}</i><span>${mins.get(raw.id)} min${eta ? " · " + eta : ""}</span></button>`;
+    }).join("")}</div>`;
+  }
+  // Bulle cliquable sur l'itinéraire non choisi (vue d'ensemble).
+  function jvAltBubblesSvg(d, xy) {
+    if (jvAll || !d.track || !Array.isArray(d.track.options) || d.track.options.length < 2) return "";
+    const mins = jvOptionMinutes(d.track), active = getActiveTrackOption(d.track).id;
+    const used = d.lines.flatMap((l) => l.world.map(xy));
+    return d.track.options.filter((o) => o.id !== active).map((o) => {
+      const line = d.others.filter((l) => l.opt === o.id).flatMap((l) => l.world);
+      if (line.length < 2) return "";
+      // Point le plus éloigné de l'itinéraire choisi, pour ne pas le masquer.
+      const spots = [0.5, 0.3, 0.7, 0.4, 0.6, 0.2, 0.8].map((t) => xy(jvCut(line, t).p));
+      const gap = (p) => used.length ? Math.min(...used.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))) : 0;
+      const m = spots.reduce((a, p) => gap(p) > gap(a) + 4 ? p : a);
+      const diff = mins.get(o.id) - mins.get(active);
+      const mode = summarizeTrackOption(o).legs.map((l) => jvMode(l)).find((x) => x !== "walk") || "walk";
+      const icon = { walk: "🚶", bike: "🚲", bus: "🚌", tram: "🚊", metro: "🚇", train: "🚆", boat: "⛴", car: "🚗", taxi: "🚕" }[mode] || "↗";
+      const text = icon + " " + (diff ? Math.abs(diff) + (diff < 0 ? " min de moins" : " min de plus") : "même durée");
+      const w = text.length * 7.4 + 18;
+      return `<g class="jv-altbubble" data-jv-opt-marker="${jvH(o.id)}" data-track="${jvH(d.track.id)}" transform="translate(${m[0].toFixed(1)} ${m[1].toFixed(1)})"><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16"/><text y="4.5">${jvH(text)}</text></g>`;
+    }).join("");
+  }
+  function jvChooseOption(trackId, optId) {
+    const before = computeUnpacedRemainingTotalMin();
+    state.selectedTrackOptions = state.selectedTrackOptions || {};
+    state.selectedTrackOptions[trackId] = optId;
+    jvOptOpen = false; jvRoutePos = null;
+    rebaseInitialTotal(before); saveState(); renderAll();
+  }
 
   function jvBuildData() {
     const slot = document.getElementById("jv-bg");
@@ -15579,7 +16627,7 @@ let overviewSat = false;
       const g = jvGeometry(seg);
       if (!g.exact && list === lines) exact = false;
       const world = g.line.map((p) => jvWorld(p[0], p[1]));
-      if (list !== lines) { list.push({ world }); return; }
+      if (list !== lines) { list.push({ world, opt: raw && raw.id }); return; }
       if (jvAll && isSeqEntryCompleted(getSeqIndexByTypeAndId("track", t.id))) { list.push({ world, done: true, exact: g.exact, stops: [] }); return; }
       const opt = getActiveTrackOption(t);
       jvSplit(seg, world).forEach((part, x, all) => {
@@ -15599,12 +16647,16 @@ let overviewSat = false;
       const active = getActiveTrackOption(track);
       (track.options && track.options.length ? track.options : [track]).forEach((raw) => add(!track.options || !track.options.length || raw.id === active.id ? lines : others, track, raw));
     }
+    // Arrivé à une étape : on n'affiche plus que celle-ci, jusqu'au « Je repars ».
+    if (jvAtStep() && jvValid(here)) return { track: undefined, here, target: here, lines: [], others: [], exact: true, steps, rides: [], approx: false, atStep: true };
     return { track, here, target, lines, others, exact, steps, rides, approx };
   }
 
   function jvFit() {
     const d = jvMap.data;
     let pts = d.lines.flatMap((l) => l.world);
+    if (jvWaitMove) pts = pts.concat(d.others.flatMap((l) => l.world));
+    if (jvWaitMove && jvGpsFresh()) pts.push(jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng));
     if (jvAll || !pts.length) pts = (jvAll ? d.steps : [d.here, d.target]).filter(jvValid).map((s) => jvWorld(s.lat, s.lng)).concat(pts);
     if (!pts.length) return;
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -15742,13 +16794,17 @@ let overviewSat = false;
     jvDrawTiles(node.children[0], Math.max(JV_Z_MIN, Math.min(tz, Math.max(12, tz - 3))));
     jvDrawTiles(node.children[1], tz);
     jvDrawRain();
+    // Trait plus fin à mesure qu'on dézoome (100 % au niveau 19, 45 % au plus loin).
+    node.style.setProperty("--rk", Math.max(0.45, Math.min(1, 1 - (19 - jvMap.z) * 0.12)).toFixed(2));
     const d = jvMap.data, s = jvScale(), ox = jvPad.x + jvMap.W / 2 - jvMap.x * s, oy = jvPad.t + jvFocusY() - jvMap.y * s;
     const xy = (w) => [+(ox + w[0] * s).toFixed(1), +(oy + w[1] * s).toFixed(1)];
     const stepXY = (p) => xy(jvWorld(p.lat, p.lng));
     const path = (l) => "M" + l.world.map((w) => xy(w).join(" ")).join(" L");
     let svg = d.others.map((l) => `<path class="alt" d="${path(l)}"/>`).join("");
     svg += d.lines.filter((l) => l.done).map((l) => `<path class="leg-done" d="${path(l)}"/>`).join("");
-    svg += d.lines.filter((l) => !l.done).map((l) => {
+    const ribbon = jvIsNavigationActive() && !jvAll;
+    if (ribbon) svg += jvRibbonSvg(d, xy, jvMap.W + 2 * jvPad.x, jvMap.H + jvPad.t + jvPad.b);
+    else svg += d.lines.filter((l) => !l.done).map((l) => {
       const r = l.exact ? "" : " rough", a = `data-mode="${l.mode}" d="${path(l)}"`;
       return l.mode === "walk" ? `<path class="halo" d="${path(l)}"/><path class="leg-walk${r}" ${a}/>`
         : `<path class="leg-casing" ${a}/><path class="leg-ride${r}" ${a}/><path class="leg-dash" ${a}/>`;
@@ -15766,17 +16822,19 @@ let overviewSat = false;
       const marks = jvStopsSvg(d, xy);
       svg += marks.dots + jvBadgesSvg(d, xy) + marks.labels;
       const origin = d.track && d.here.id === d.target.id ? d.steps.find((s) => s.id === d.track.fromStepId) : d.here;
-      if (jvValid(origin) && !jvGpsFresh()) { const p = stepXY(origin); svg += `<circle class="me" cx="${p[0]}" cy="${p[1]}" r="9"/><circle class="jv-step-hit" data-jv-step-marker="${jvH(origin.id)}" cx="${p[0]}" cy="${p[1]}" r="16"/>`; }
-      if (d.track && jvValid(d.target)) {
+      if (jvValid(origin) && !jvGpsFresh() && !d.atStep) { const p = stepXY(origin); svg += `<circle class="me" cx="${p[0]}" cy="${p[1]}" r="9"/><circle class="jv-step-hit" data-jv-step-marker="${jvH(origin.id)}" cx="${p[0]}" cy="${p[1]}" r="16"/>`; }
+      if ((d.track || d.atStep) && jvValid(d.target)) {
         const e = stepXY(d.target);
         svg += `<circle class="jv-step-hit" data-jv-step-marker="${jvH(d.target.id)}" cx="${e[0]}" cy="${e[1] - 20}" r="16"/>`;
         svg += `<circle class="wave" cx="${e[0]}" cy="${e[1]}" r="12"/><path class="pin" d="M${e[0]} ${e[1]} c-6 -10 -13 -15 -13 -23 a13 13 0 1 1 26 0 c0 8 -7 13 -13 23z"/><circle fill="#fff" cx="${e[0]}" cy="${e[1] - 23}" r="4.5"/>`;
       }
     }
-    if (jvIsNavigationActive() && jvActualTrailTrackId && jvActualTrail.length > 1) {
+    // La trace réelle (orange) ne sert que lorsqu'on s'écarte du tracé.
+    if (jvIsNavigationActive() && jvOffRouteAlert && jvActualTrailTrackId && jvActualTrail.length > 1) {
       const actualPath = "M" + jvActualTrail.map(q => stepXY(q).join(" ")).join(" L");
       svg += `<path class="jv-actual-trace" d="${actualPath}"/>`;
     }
+    if (!jvIsNavigationActive() || jvWaitMove) svg += jvAltBubblesSvg(d, xy);
     jvDeviationM = jvIsNavigationActive() ? jvMeasureDeviation(d, xy) : null;
     jvUpdateGpsStatus();
     jvUpdateOffRouteState(d);
@@ -15792,7 +16850,7 @@ let overviewSat = false;
       if (jvIsNavigationActive()) {
         const viewHeading = jvHeading !== null ? jvNormalizeHeading(jvHeading) : 0;
         const waiting = jvHeading === null;
-        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction${waiting ? " is-waiting" : ""}" transform="translate(${p[0]} ${p[1]}) rotate(${viewHeading}) scale(1.25)"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
+        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction${waiting ? " is-waiting" : ""}" transform="translate(${p[0]} ${p[1]}) rotate(${viewHeading}) scale(1.25)"><path class="gps-view-arrow" d="M0 -15 L-10 13 L0 8 L10 13 Z"/></g>`;
       } else svg += `<circle class="gps" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
     }
     node.children[3].setAttribute("width", jvMap.W + 2 * jvPad.x); node.children[3].setAttribute("height", jvMap.H + jvPad.t + jvPad.b);
@@ -15800,6 +16858,7 @@ let overviewSat = false;
     node.style.transformOrigin = `50% ${jvPad.t + jvFocusY()}px`;
     node.classList.toggle("is-navigation-active", jvIsNavigationActive());
     node.style.transform = jvRotating() ? `rotate(${-(Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading)}deg)` : "none";
+    jvUpdateNavInfo(d);
     const note = document.querySelector("#jv .jv-routenote");
     if (note) note.textContent = [
       d.approx && !jvAll ? "Arrêts placés approximativement" : "",
@@ -15858,7 +16917,7 @@ let overviewSat = false;
   }
   // Marge ajoutée autour de la carte pour que la rotation ne laisse aucun coin vide.
   const jvPad = { x: 0, t: 0, b: 0 };
-  const jvRotating = () => !jvMap.user && !jvAll && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null;
+  const jvRotating = () => !jvAll && !jvWaitMove && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null;
   function jvUpdatePad() {
     let x = 0, t = 0, b = 0;
     if (jvRotating()) {
@@ -15874,7 +16933,7 @@ let overviewSat = false;
   function jvRefreshRoute() {
     if (!document.getElementById("jv-bg")) return;
     jvMap.data = jvBuildData();
-    if (!jvMap.user) { if (jvIsNavigationActive() && !jvAll) jvNavCenter(); else jvFit(); }
+    if (!jvMap.user) { if (jvIsNavigationActive() && !jvAll && !jvWaitMove) jvNavCenter(); else jvFit(); }
     jvSchedule();
   }
 
@@ -15889,7 +16948,7 @@ let overviewSat = false;
     slot.replaceChildren(jvMap.node);
     jvMap.W = slot.clientWidth; jvMap.H = slot.clientHeight;
     const t = (ROADBOOK_CONFIG.tracks || []).find((x) => x.id === slot.dataset.track);
-    const key = [jvAll, slot.dataset.track, slot.dataset.here, t && getActiveTrackOption(t).id].join("|");
+    const key = [jvAll, jvAtStep(), slot.dataset.track, slot.dataset.here, t && getActiveTrackOption(t).id].join("|");
     if (key !== jvMap.key) { jvMap.key = key; jvMap.user = false; }
     jvRefreshRoute();
   }
@@ -15976,6 +17035,8 @@ let overviewSat = false;
     if (!jvPointers.size) jvDragging = false;
     const tap = jvTap; jvTap = null;
     if (e.type !== "pointerup" || !tap || tap.id !== e.pointerId || Date.now() - tap.t > 600 || jvView !== "jour" || jvFamilyOnly || !jvMap.node) return;
+    const bubble = [...jvMap.node.querySelectorAll("[data-jv-opt-marker]")].find((m) => { const r = m.getBoundingClientRect(); return e.clientX >= r.left - 6 && e.clientX <= r.right + 6 && e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6; });
+    if (bubble) { const t = bubble.dataset.track, o = bubble.dataset.jvOptMarker; setTimeout(() => jvChooseOption(t, o), 60); return; }
     const id = jvStepAt(e.clientX, e.clientY);
     // Différé : évite que le « click » du même toucher n'active un bouton de la bulle.
     if (id) setTimeout(() => { jvSelectedStepId = id; jvRender(); }, 60);
@@ -16130,13 +17191,12 @@ let overviewSat = false;
     const b = e.target.closest("[data-jv]"); if (!b) return;
     const a = b.dataset.jv, id = b.dataset.id;
     if (a === "start") { document.getElementById("tracking-toggle-btn").click(); if (jvIsNavigationActive()) jvActivateNavigationMode(); }
-    else if (a === "option") {
-      const before = computeUnpacedRemainingTotalMin();
-      state.selectedTrackOptions[id] = b.dataset.opt;
-      rebaseInitialTotal(before); saveState(); renderAll();
-    }
+    else if (a === "option") jvChooseOption(id, b.dataset.opt);
+    else if (a === "optopen") { jvOptOpen = true; jvRender(); }
     else if (a === "more") jvRoot.querySelector(".jv-screen").nextElementSibling.scrollIntoView({ behavior: "smooth" });
+    else if (a === "navfull") { jvNavFull = !jvNavFull; jvRender(); }
     else if (a === "details") { jvDetailsOpen = !jvDetailsOpen; jvRender(); }
+    else if (a === "fit" && jvWaitMove) { jvStartFollow(); }
     else if (a === "fit") { jvMap.user = false; if (jvGpsFresh()) { const p = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng); jvMap.x = p[0]; jvMap.y = p[1]; jvMap.z = jvIsNavigationActive() ? jvAutoZoomForSpeed(jvNavSpeed !== null ? jvNavSpeed : gpsCurrentPos.speed) : Math.max(jvMap.z, 16); } jvSchedule(); jvRefreshRoute(); }
     else if (a === "addstop") { if (jvGpsFresh()) jvAddCustomStop(gpsCurrentPos.lat, gpsCurrentPos.lng); else alert("Activez le GPS ou faites un appui long sur la carte pour choisir l’emplacement."); }
     else if (a === "deletecustom") { if (jvAll && jvView === "jour" && !jvFamilyOnly) jvDeleteCustomStop(id); }
