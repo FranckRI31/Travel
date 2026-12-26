@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Perth — Jeudi 5 Septembre</title>
+ <title>Test piéton — Meyzieu</title>
  <style>
  :root {
  --bg: #000000;
@@ -4313,8 +4313,8 @@
 <body>
  <header class="sticky-header" aria-label="Navigation et suivi">
  <div class="top-date-strip tabular" id="top-date-strip">
- <span id="top-header-date">Jeudi 5 septembre 2026</span>
- <span class="top-date-right"><span class="top-date-city" id="top-header-city">Perth • Australia/Perth</span><button type="button" class="net-pill" id="net-pill" aria-label="État du réseau et du cache hors ligne"><span class="net-pill-dot" aria-hidden="true"></span><span id="net-pill-text">En ligne</span></button></span>
+ <span id="top-header-date">Samedi 26 décembre 2026</span>
+ <span class="top-date-right"><span class="top-date-city" id="top-header-city">Meyzieu • Europe/Paris</span><button type="button" class="net-pill" id="net-pill" aria-label="État du réseau et du cache hors ligne"><span class="net-pill-dot" aria-hidden="true"></span><span id="net-pill-text">En ligne</span></button></span>
  </div>
  
  <div class="progress-row">
@@ -4810,871 +4810,125 @@
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
 <script id="roadbook-config-json" type="application/json">
 {
- "dayId": "perth-2026-09-05",
- "isoDate": "2026-09-05",
- "dateLabel": "Jeudi 5 septembre",
- "cityLabel": "Perth",
- "timezone": "Australia/Perth",
- "hotelName": "Pensione Hotel Perth",
- "navigation": {
-   "app": ""
- },
- "map": {
- "cartoKey": "",
- "tileUrls": [
- "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
- "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
- "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
- ],
- "subdomains": [
- "a",
- "b",
- "c"
- ],
- "lightStyle": true,
- "zoomMin": 0.75,
- "zoomMinOverview": 0.3,
- "zoomMinHike": 0.3,
- "zoomMax": 16,
- "zoomStepFactor": 1.3,
- "hideStepLinkInZoomMode": true,
- "zoomDetailBgColor": "#0f172a",
- "zoomDetailBorderColor": "#7dd3fc",
- "zoomDetailTextColor": "#ffffff",
- "trackingCompletedStepColor": "#64748b",
- "trackingCompletedStepTextColor": "#f8fafc",
- "trackingCompletedRouteColor": "#64748b",
- "trackingHideRouteToCompletedStep": true
- },
- "transit": {
- "waitFactor": 0.5
- },
- "hotelServices": [
- "Wi-Fi",
- "Réception 8h–17h",
- "Bagagerie",
- "Climatisation",
- "Cour intérieure"
- ],
- "airportCoords": {
- "LYS": {
- "code": "LYS",
- "name": "Lyon-Saint-Exupéry",
- "lat": 45.7256,
- "lng": 5.0811
- },
- "DXB": {
- "code": "DXB",
- "name": "Dubaï International",
- "lat": 25.2532,
- "lng": 55.3657
- },
- "PER": {
- "code": "PER",
- "name": "Perth Airport",
- "lat": -31.9403,
- "lng": 115.9672
- }
- },
- "flights": [
- {
- "id": "flight-lys-per-2026-12-12",
- "title": "Lyon → Dubaï → Perth (12–13 déc. 2026)",
- "legs": [
- {
- "airline": "Emirates",
- "flightNumber": "EK 82",
- "from": "Lyon (LYS)",
- "depTerminal": "T1",
- "to": "Dubaï (DXB)",
- "arrTerminal": "T3",
- "depDate": "2026-12-12",
- "depTime": "13:55",
- "depTz": "Europe/Paris",
- "arrDate": "2026-12-13",
- "arrTime": "00:15",
- "arrTz": "Asia/Dubai",
- "layoverInfo": "Escale de 2h46 à Dubaï (DXB) Terminal 3 : correspondance en zone internationale vers le vol long-courrier Emirates EK 420 à destination de Perth (PER).",
- "documents": [
- {
- "label": "Billet électronique Emirates (PDF)",
- "url": "docs/Billet_Emirates_EK82_EK420.pdf"
- },
- {
- "label": "Plan Terminal 3 DXB",
- "url": "https://www.dubaiairports.ae/before-you-fly/to-from-the-airport/terminal-3"
- }
- ]
- },
- {
- "airline": "Emirates",
- "flightNumber": "EK 420",
- "from": "Dubaï (DXB)",
- "depTerminal": "T3",
- "to": "Perth (PER)",
- "arrTerminal": "T1",
- "depDate": "2026-12-13",
- "depTime": "03:01",
- "depTz": "Asia/Dubai",
- "arrDate": "2026-12-13",
- "arrTime": "17:45",
- "arrTz": "Australia/Perth"
- }
- ]
- }
- ],
- "steps": [
- {
- "id": "step-1",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Accès continu"
- },
- "order": 1,
- "title": "Pensione Hotel Perth",
- "subtitle": "Départ matinal — Northbridge",
- "visitDurationMin": 0,
- "isHotel": true,
- "countsAsStep": false,
- "lat": -31.9467,
- "lng": 115.8602,
- "summary": "Départ depuis Pensione Hotel Perth au nord de Northbridge pour rejoindre le cœur historique et les berges de la Swan River.",
- "notes": "Cheminement matinal calme vers le sud-est.",
- "documents": [
- {
- "label": "Réservation Pensione Hotel Perth",
- "url": "docs/Reservation_Pensione_Hotel_Perth.pdf"
- }
- ]
- },
- {
- "id": "step-2",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Jardins ouverts 24h/24"
- },
- "order": 2,
- "title": "Stirling Gardens & Supreme Court Gardens",
- "subtitle": "Jardins du centre et l'Old Court House",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9564,
- "lng": 115.8628,
- "summary": "Espaces verts historiques entre St Georges Terrace et la rivière, bordés par l'ancien palais de justice (1836).",
- "info": "L'Old Court House (1836) est l'un des plus anciens bâtiments publics conservés d'Australie-Occidentale.",
- "important": "Traverser prudemment St Georges Terrace et les abords de la rivière.",
- "fare": "Gratuit"
- },
- {
- "id": "step-3",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Esplanade & quais ouverts 24h/24"
- },
- "order": 3,
- "title": "Elizabeth Quay & Barrack Street Jetty",
- "subtitle": "Bassin fluvial et abords de l'embarcadère historique",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9587,
- "lng": 115.8576,
- "summary": "Aménagement riverain ouvrant le centre de Perth sur la Swan River.",
- "fare": "Gratuit"
- },
- {
- "id": "step-4",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Promenade ouverte 24h/24"
- },
- "order": 4,
- "title": "Mounts Bay Road Riverfront",
- "subtitle": "Promenade longeant la Swan River vers l'ouest",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9612,
- "lng": 115.8458,
- "summary": "Cheminement au bord de l'eau en contrebas des pentes calcaires de Kings Park.",
- "fare": "Gratuit"
- },
- {
- "id": "step-5",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Belvédère ouvert 24h/24"
- },
- "order": 5,
- "title": "Kings Park — Fraser Avenue Lookout",
- "subtitle": "Belvédère surplombant la Swan River et Perth",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9602,
- "lng": 115.8387,
- "summary": "Point de vue panoramique sur la ville, la Swan et la Canning River.",
- "info": "Vue dégagée sur le front de Perth et la confluence avec la Canning River.",
- "important": "Rester sur les chemins balisés et prévoir de l'eau.",
- "fare": "Gratuit"
- },
- {
- "id": "step-6",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Mémorial ouvert 24h/24"
- },
- "order": 6,
- "title": "State War Memorial & Flame of Remembrance",
- "subtitle": "Esplanade commémorative et panorama",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9616,
- "lng": 115.8342,
- "summary": "Monument extérieur solennel doté d'une flamme perpétuelle.",
- "fare": "Gratuit"
- },
- {
- "id": "step-7",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Jardin botanique ouvert 24h/24"
- },
- "order": 7,
- "title": "Western Australian Botanic Garden",
- "subtitle": "Collections végétales endémiques d'Australie-Occidentale",
- "visitDurationMin": 30,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9619,
- "lng": 115.8266,
- "summary": "Jardin dédié à la flore locale : eucalyptus, banksias et espèces de bush.",
- "subSteps": [
- {
- "id": "step-7-sub-1",
- "title": "Boucle de la flore endémique (exemple)",
- "distanceKm": 0.9,
- "durationMin": 25,
- "difficulty": "Facile",
- "description": "Petite boucle sur sentier aménagé.",
- "gpx": "<?xml version='1.0' encoding='UTF-8' standalone='no'?><gpx xmlns='http://www.topografix.com/GPX/1/1' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' creator='Sports Tracker' version='1.1' xsi:schemaLocation='http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd'><metadata><name>2101</name><author><name>franckrichoilley</name></author></metadata><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>Begin</name><desc>Auto-generated</desc><type>Begin</type></wpt><wpt lat='-31.963157' lon='115.829250'><ele>9.32</ele><name>Church</name><type>Building</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962421' lon='115.828150'><ele>9.17</ele><name>Waypoint 1</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962682' lon='115.828260'><ele>9.2</ele><name>Waypoint 2</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962792' lon='115.828660'><ele>9.77</ele><name>Waypoint 3</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962922' lon='115.828900'><ele>9.75</ele><name>Waypoint 4</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963069' lon='115.829100'><ele>9.56</ele><name>Waypoint 5</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963157' lon='115.829240'><ele>9.32</ele><name>Waypoint 6</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.961982' lon='115.829860'><ele>9.5</ele><name>Cliffs</name><type>Cliff</type></wpt><wpt lat='-31.963155' lon='115.829240'><ele>9.32</ele><name>Waypoint 7</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963232' lon='115.829190'><ele>9.16</ele><name>Waypoint 8</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963322' lon='115.829040'><ele>8.9</ele><name>Waypoint 9</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963358' lon='115.828820'><ele>8.42</ele><name>Waypoint 10</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>End</name><desc>Auto-generated</desc><type>End</type></wpt><rte><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963066' lon='115.829100'><ele>9.57</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962682' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.961982' lon='115.829860'><ele>9.5</ele></rtept><rtept lat='-31.963155' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963156' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963232' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963322' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept></rte></gpx>"
- },
- {
- "id": "step-7-sub-2",
- "title": "Sentier du belvédère (exemple)",
- "distanceKm": 2.8,
- "durationMin": 55,
- "difficulty": "Difficile",
- "description": "Montée plus soutenue avec vue sur la rivière.",
- "gpx": "<?xml version='1.0' encoding='UTF-8'?><gpx version='1.1' creator='exemple' xmlns='http://www.topografix.com/GPX/1/1'><trk><name>Sentier belvedere (exemple)</name><trkseg><trkpt lat='-31.961900' lon='115.832642'><ele>28.0</ele></trkpt><trkpt lat='-31.961658' lon='115.832618'><ele>28.2</ele></trkpt><trkpt lat='-31.961418' lon='115.832545'><ele>27.9</ele></trkpt><trkpt lat='-31.961182' lon='115.832425'><ele>28.7</ele></trkpt><trkpt lat='-31.960952' lon='115.832257'><ele>28.3</ele></trkpt><trkpt lat='-31.960729' lon='115.832044'><ele>29.2</ele></trkpt><trkpt lat='-31.960516' lon='115.831787'><ele>29.1</ele></trkpt><trkpt lat='-31.960314' lon='115.831488'><ele>29.5</ele></trkpt><trkpt lat='-31.960125' lon='115.831150'><ele>29.8</ele></trkpt><trkpt lat='-31.959950' lon='115.830776'><ele>29.7</ele></trkpt><trkpt lat='-31.959791' lon='115.830367'><ele>30.3</ele></trkpt><trkpt lat='-31.959648' lon='115.829929'><ele>29.7</ele></trkpt><trkpt lat='-31.959524' lon='115.829463'><ele>29.8</ele></trkpt><trkpt lat='-31.959419' lon='115.828975'><ele>28.8</ele></trkpt><trkpt lat='-31.959334' lon='115.828467'><ele>28.4</ele></trkpt><trkpt lat='-31.959270' lon='115.827945'><ele>28.1</ele></trkpt><trkpt lat='-31.959226' lon='115.827411'><ele>28.5</ele></trkpt><trkpt lat='-31.959205' lon='115.826871'><ele>32.8</ele></trkpt><trkpt lat='-31.959205' lon='115.826329'><ele>38.4</ele></trkpt><trkpt lat='-31.959226' lon='115.825789'><ele>45.5</ele></trkpt><trkpt lat='-31.959270' lon='115.825255'><ele>50.0</ele></trkpt><trkpt lat='-31.959334' lon='115.824733'><ele>52.0</ele></trkpt><trkpt lat='-31.959419' lon='115.824225'><ele>52.3</ele></trkpt><trkpt lat='-31.959524' lon='115.823737'><ele>52.5</ele></trkpt><trkpt lat='-31.959648' lon='115.823271'><ele>53.8</ele></trkpt><trkpt lat='-31.959791' lon='115.822833'><ele>54.2</ele></trkpt><trkpt lat='-31.959950' lon='115.822424'><ele>56.0</ele></trkpt><trkpt lat='-31.960125' lon='115.822050'><ele>56.7</ele></trkpt><trkpt lat='-31.960314' lon='115.821712'><ele>58.1</ele></trkpt><trkpt lat='-31.960516' lon='115.821413'><ele>59.0</ele></trkpt><trkpt lat='-31.960729' lon='115.821156'><ele>59.4</ele></trkpt><trkpt lat='-31.960952' lon='115.820943'><ele>60.2</ele></trkpt><trkpt lat='-31.961182' lon='115.820775'><ele>59.7</ele></trkpt><trkpt lat='-31.961418' lon='115.820655'><ele>60.5</ele></trkpt><trkpt lat='-31.961658' lon='115.820582'><ele>60.4</ele></trkpt><trkpt lat='-31.961900' lon='115.820558'><ele>61.1</ele></trkpt><trkpt lat='-31.962142' lon='115.820582'><ele>61.5</ele></trkpt><trkpt lat='-31.962382' lon='115.820655'><ele>61.6</ele></trkpt><trkpt lat='-31.962618' lon='115.820775'><ele>62.2</ele></trkpt><trkpt lat='-31.962848' lon='115.820943'><ele>61.5</ele></trkpt><trkpt lat='-31.963071' lon='115.821156'><ele>60.8</ele></trkpt><trkpt lat='-31.963284' lon='115.821413'><ele>57.8</ele></trkpt><trkpt lat='-31.963486' lon='115.821712'><ele>55.1</ele></trkpt><trkpt lat='-31.963675' lon='115.822050'><ele>52.0</ele></trkpt><trkpt lat='-31.963850' lon='115.822424'><ele>49.4</ele></trkpt><trkpt lat='-31.964009' lon='115.822833'><ele>48.4</ele></trkpt><trkpt lat='-31.964152' lon='115.823271'><ele>47.6</ele></trkpt><trkpt lat='-31.964276' lon='115.823737'><ele>47.6</ele></trkpt><trkpt lat='-31.964381' lon='115.824225'><ele>45.9</ele></trkpt><trkpt lat='-31.964466' lon='115.824733'><ele>44.6</ele></trkpt><trkpt lat='-31.964530' lon='115.825255'><ele>42.6</ele></trkpt><trkpt lat='-31.964574' lon='115.825789'><ele>40.3</ele></trkpt><trkpt lat='-31.964595' lon='115.826329'><ele>38.7</ele></trkpt><trkpt lat='-31.964595' lon='115.826871'><ele>36.3</ele></trkpt><trkpt lat='-31.964574' lon='115.827411'><ele>35.5</ele></trkpt><trkpt lat='-31.964530' lon='115.827945'><ele>34.1</ele></trkpt><trkpt lat='-31.964466' lon='115.828467'><ele>34.1</ele></trkpt><trkpt lat='-31.964381' lon='115.828975'><ele>33.9</ele></trkpt><trkpt lat='-31.964276' lon='115.829463'><ele>33.6</ele></trkpt><trkpt lat='-31.964152' lon='115.829929'><ele>33.6</ele></trkpt><trkpt lat='-31.964009' lon='115.830367'><ele>32.6</ele></trkpt><trkpt lat='-31.963850' lon='115.830776'><ele>32.6</ele></trkpt><trkpt lat='-31.963675' lon='115.831150'><ele>31.4</ele></trkpt><trkpt lat='-31.963486' lon='115.831488'><ele>31.1</ele></trkpt><trkpt lat='-31.963284' lon='115.831787'><ele>30.3</ele></trkpt><trkpt lat='-31.963071' lon='115.832044'><ele>29.6</ele></trkpt><trkpt lat='-31.962848' lon='115.832257'><ele>29.4</ele></trkpt><trkpt lat='-31.962618' lon='115.832425'><ele>28.4</ele></trkpt><trkpt lat='-31.962382' lon='115.832545'><ele>28.6</ele></trkpt><trkpt lat='-31.962142' lon='115.832618'><ele>27.8</ele></trkpt><trkpt lat='-31.961900' lon='115.832642'><ele>28.1</ele></trkpt></trkseg></trk></gpx>",
- "info": "Prévoir de l'eau et des chaussures fermées (exemple).",
- "documents": [
- {
- "label": "Carte du sentier (exemple)",
- "url": "docs/Sentier_Belvedere.pdf"
- }
- ]
- }
- ],
- "fare": "Gratuit"
- },
- {
- "id": "step-8",
- "openingHours": {
- "alwaysOpen": false,
- "openMin": 540,
- "closeMin": 1020,
- "label": "Passerelle 09h00–17h00"
- },
- "order": 8,
- "title": "Lotterywest Federation Walkway",
- "subtitle": "Passerelle suspendue au niveau de la canopée",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9609,
- "lng": 115.8229,
- "summary": "Passerelle légère permettant d'observer la canopée de Kings Park.",
- "info": "Structure en verre et acier légère à hauteur des cimes.",
- "important": "Accès soumis aux horaires de la passerelle (09h00–17h00) et à la météo.",
- "fare": "Gratuit",
- "documents": [
- {
- "label": "Carte des sentiers Kings Park (PDF)",
- "url": "docs/Kings_Park_Walks_Map.pdf"
- }
- ]
- },
- {
- "id": "step-9",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Extérieurs & rues ouverts"
- },
- "order": 9,
- "title": "Subiaco — Rokeby Road & Architecture",
- "subtitle": "Façades historiques et ruelles calmes",
- "visitDurationMin": 25,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9469,
- "lng": 115.8256,
- "summary": "Quartier historique marqué par ses bâtiments fédération et victoriens.",
- "fare": "Gratuit"
- },
- {
- "id": "step-10",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Parc ouvert 24h/24"
- },
- "order": 10,
- "title": "Theatre Gardens & Subiaco Oval Legacy",
- "subtitle": "Parc de quartier sur l'ancien site du stade",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9445,
- "lng": 115.8299,
- "summary": "Espace vert paysager aménagé sur l'ancienne emprise de Subiaco Oval.",
- "fare": "Gratuit"
- },
- {
- "id": "step-11",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Quartier & rues ouverts"
- },
- "order": 11,
- "title": "West Leederville — Rues & Cottages",
- "subtitle": "Quartier résidentiel paisible et arbres matures",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9412,
- "lng": 115.8398,
- "summary": "Transition calme entre Subiaco et West Perth.",
- "fare": "Gratuit"
- },
- {
- "id": "step-12",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Abords & rues ouverts"
- },
- "order": 12,
- "title": "Harbour Town / West Perth Heritage Edge",
- "subtitle": "Lisière ferroviaire et abords ouest du centre",
- "visitDurationMin": 10,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9455,
- "lng": 115.8476,
- "summary": "Passage vers Northbridge le long des abords ouest.",
- "fare": "Gratuit"
- },
- {
- "id": "step-13",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Square ouvert 24h/24"
- },
- "order": 13,
- "title": "Russell Square — Northbridge",
- "subtitle": "Square historique et grands figuiers",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9452,
- "lng": 115.8559,
- "summary": "Place arborée traditionnelle de Northbridge.",
- "fare": "Gratuit"
- },
- {
- "id": "step-14",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Parc ouvert 24h/24"
- },
- "order": 14,
- "title": "Hyde Park — Rive Sud & Allées",
- "subtitle": "Lacs urbains et grands arbres centenaires",
- "visitDurationMin": 25,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9382,
- "lng": 115.8612,
- "summary": "Parc autour de deux plans d'eau bordés de grands arbres.",
- "info": "Créé à la fin du XIXe siècle autour de deux bassins.",
- "important": "Ne pas nourrir les oiseaux d'eau avec du pain.",
- "fare": "Gratuit"
- },
- {
- "id": "step-15",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Parc ouvert 24h/24"
- },
- "order": 15,
- "title": "Hyde Park — Boucle des Lacs",
- "subtitle": "Promenade tranquille autour du bassin nord",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9356,
- "lng": 115.8604,
- "summary": "Tour des lacs dans un cadre naturel paisible.",
- "fare": "Gratuit"
- },
- {
- "id": "step-16",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Façades & rues ouverts"
- },
- "order": 16,
- "title": "Beaufort Street — Façades & Ruelles",
- "subtitle": "Patrimoine de quartier et rues transversales",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9368,
- "lng": 115.8705,
- "summary": "Façades anciennes et rues calmes adjacentes.",
- "fare": "Gratuit"
- },
- {
- "id": "step-17",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Parc ouvert 24h/24"
- },
- "order": 17,
- "title": "Forrest Park & Highgate Heritage",
- "subtitle": "Espace vert de quartier et maisons anciennes",
- "visitDurationMin": 15,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9408,
- "lng": 115.8722,
- "summary": "Square calme entouré de maisons à véranda à Highgate.",
- "fare": "Gratuit"
- },
- {
- "id": "step-18",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Ruelles & façades ouverts"
- },
- "order": 18,
- "title": "Lake Street & Brisbane Street Heritage",
- "subtitle": "Ruelles historiques et maisons à véranda de Northbridge",
- "visitDurationMin": 20,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9438,
- "lng": 115.8606,
- "summary": "Ruelles anciennes de Northbridge.",
- "fare": "Gratuit"
- },
- {
- "id": "step-19",
- "openingHours": {
- "alwaysOpen": true,
- "label": "Rues ouvertes"
- },
- "order": 19,
- "title": "Northbridge — Rues Calmes du Nord",
- "subtitle": "Approche finale vers Pensione Hotel Perth",
- "visitDurationMin": 10,
- "isHotel": false,
- "countsAsStep": true,
- "lat": -31.9456,
- "lng": 115.8598,
- "summary": "Dernière courte transition à pied vers l'hôtel.",
- "fare": "Gratuit"
- },
- {
- "id": "step-20",
- "order": 20,
- "title": "Pensione Hotel Perth",
- "subtitle": "Retour à l'hôtel — fin de journée à Northbridge",
- "visitDurationMin": 0,
- "isHotel": true,
- "countsAsStep": false,
- "lat": -31.9467,
- "lng": 115.8602,
- "summary": "Arrivée finale à Pensione Hotel Perth."
- }
- ],
- "tracks": [
- {
- "id": "track-1",
- "fromStepId": "step-1",
- "toStepId": "step-2",
- "mode": "walk",
- "distanceKm": 1.6,
- "durationMin": 23,
- "description": "Marche vers Stirling Gardens.",
- "navApp": "osmand",
- "via": [
-   { "lat": -31.9487, "lng": 115.8583, "label": "William Street / James Street" },
-   { "lat": -31.9524, "lng": 115.8589, "label": "Forrest Place" }
- ]
- },
- {
- "id": "track-2",
- "fromStepId": "step-2",
- "toStepId": "step-3",
- "mode": "walk",
- "distanceKm": 0.9,
- "durationMin": 24,
- "description": "Marche vers Elizabeth Quay."
- },
- {
- "id": "track-3",
- "fromStepId": "step-3",
- "toStepId": "step-4",
- "mode": "walk",
- "distanceKm": 1.5,
- "durationMin": 26,
- "description": "Promenade le long de Mounts Bay Road."
- },
- {
- "id": "track-4",
- "fromStepId": "step-4",
- "toStepId": "step-5",
- "mode": "bus",
- "distanceKm": 2.2,
- "durationMin": 32,
- "busLine": "Ligne 935 / 27",
- "description": "Liaison multimodale vers Kings Park.",
- "documents": [
- {
- "label": "Timetable bus 935 / 27 (exemple)",
- "url": "docs/Timetable_Bus_935_27.pdf"
- }
- ],
- "options": [
- {
- "id": "t4-bus",
- "label": "Option 1 • Marche + Bus 935/27",
- "waitMin": 6,
- "legs": [
- {
- "mode": "walk",
- "label": "Marche jusqu'à Mounts Bay Rd after Mill St",
- "distanceKm": 0.3,
- "durationMin": 4,
- "coords": {
- "lat": -31.9612,
- "lng": 115.8458
- }
- },
- {
- "mode": "bus",
- "busLine": "Ligne 935 / 27",
- "frequency": [
- { "from": "06:00", "to": "09:00", "headwayMin": 10 },
- { "from": "09:00", "to": "15:30", "headwayMin": 15 },
- { "from": "15:30", "to": "18:30", "headwayMin": 10 },
- { "from": "18:30", "to": "23:00", "headwayMin": 30 }
- ],
- "direction": "vers Kings Park / Fraser Ave",
- "distanceKm": 1.7,
- "durationMin": 25,
- "boardStop": "Mounts Bay Rd after Mill St",
- "intermediateStops": [
- "Malcolm St at Harvest Tce",
- "Kings Park Rd at Bellevue Tce"
- ],
- "intermediateCoords": [
-   { "lat": -31.9535178, "lng": 115.8456906 },
-   null
- ],
- "alightStop": "Fraser Ave after Kings Park Rd",
- "alightCoords": {
- "lat": -31.9604,
- "lng": 115.8394
- }
- },
- {
- "mode": "walk",
- "label": "Marche jusqu'à Fraser Avenue Lookout",
- "distanceKm": 0.2,
- "durationMin": 3
- }
- ]
- },
- {
- "id": "t4-walk-park",
- "label": "Option 2 • 100 % Marche",
- "legs": [
- {
- "mode": "walk",
- "label": "Montée à pied par les sentiers",
- "distanceKm": 1.9,
- "durationMin": 36
- }
- ]
- }
- ]
- },
- {
- "id": "track-5",
- "fromStepId": "step-5",
- "toStepId": "step-6",
- "mode": "walk",
- "distanceKm": 0.9,
- "durationMin": 18,
- "description": "Marche jusqu'au State War Memorial."
- },
- {
- "id": "track-6",
- "fromStepId": "step-6",
- "toStepId": "step-7",
- "mode": "walk",
- "distanceKm": 1.3,
- "durationMin": 27,
- "description": "Marche jusqu'au jardin botanique."
- },
- {
- "id": "track-7",
- "fromStepId": "step-7",
- "toStepId": "step-8",
- "mode": "walk",
- "distanceKm": 0.8,
- "durationMin": 20,
- "description": "Marche vers la passerelle de la canopée."
- },
- {
- "id": "track-8",
- "fromStepId": "step-8",
- "toStepId": "step-9",
- "mode": "bus",
- "distanceKm": 3.1,
- "durationMin": 37,
- "busLine": "Ligne 24 / 25",
- "description": "Trajet vers Subiaco.",
- "documents": [
- {
- "label": "Timetable bus 24 / 25 (exemple)",
- "url": "docs/Timetable_Bus_24_25.pdf"
- }
- ],
- "options": [
- {
- "id": "t8-bus",
- "label": "Option 1 • Marche + Bus 24/25",
- "waitMin": 6,
- "legs": [
- {
- "mode": "walk",
- "label": "Marche vers Kings Park Rd",
- "distanceKm": 0.4,
- "durationMin": 6
- },
- {
- "mode": "bus",
- "busLine": "Ligne 24 / 25",
- "frequency": [
- { "from": "06:00", "to": "09:00", "headwayMin": 10 },
- { "from": "09:00", "to": "15:30", "headwayMin": 15 },
- { "from": "15:30", "to": "18:30", "headwayMin": 10 },
- { "from": "18:30", "to": "23:00", "headwayMin": 30 }
- ],
- "direction": "vers Subiaco / Rokeby Rd",
- "distanceKm": 2.3,
- "durationMin": 26,
- "boardStop": "Kings Park Rd before Thomas St",
- "intermediateStops": [
- "Thomas St at Nicholson Rd"
- ],
- "alightStop": "Rokeby Rd at Barker Rd",
- "alightCoords": {
- "lat": -31.9475,
- "lng": 115.8258
- }
- },
- {
- "mode": "walk",
- "label": "Marche vers Rokeby Rd",
- "distanceKm": 0.4,
- "durationMin": 5
- }
- ]
- },
- {
- "id": "t8-walk",
- "label": "Option 2 • Marche par Thomas St",
- "legs": [
- {
- "mode": "walk",
- "label": "Marche par Thomas St",
- "distanceKm": 2.8,
- "durationMin": 42
- }
- ]
- }
- ]
- },
- {
- "id": "track-9",
- "fromStepId": "step-9",
- "toStepId": "step-10",
- "mode": "walk",
- "distanceKm": 0.9,
- "durationMin": 23,
- "description": "Marche vers Theatre Gardens."
- },
- {
- "id": "track-10",
- "fromStepId": "step-10",
- "toStepId": "step-11",
- "mode": "walk",
- "distanceKm": 1.4,
- "durationMin": 30,
- "description": "Marche vers West Leederville."
- },
- {
- "id": "track-11",
- "fromStepId": "step-11",
- "toStepId": "step-12",
- "mode": "walk",
- "distanceKm": 1.2,
- "durationMin": 27,
- "description": "Marche vers West Perth."
- },
- {
- "id": "track-12",
- "fromStepId": "step-12",
- "toStepId": "step-13",
- "mode": "walk",
- "distanceKm": 1.3,
- "durationMin": 30,
- "description": "Marche vers Russell Square."
- },
- {
- "id": "track-13",
- "fromStepId": "step-13",
- "toStepId": "step-14",
- "mode": "walk",
- "distanceKm": 1.5,
- "durationMin": 33,
- "description": "Trajet vers Hyde Park.",
- "options": [
- {
- "id": "t13-direct",
- "label": "Option 1 • Marche directe",
- "legs": [
- {
- "mode": "walk",
- "label": "Marche directe vers Hyde Park",
- "distanceKm": 1.5,
- "durationMin": 33
- }
- ]
- },
- {
- "id": "t13-bus",
- "label": "Option 2 • Marche + Bus 960",
- "waitMin": 6,
- "legs": [
- {
- "mode": "walk",
- "label": "Marche vers William St",
- "distanceKm": 0.3,
- "durationMin": 4
- },
- {
- "mode": "bus",
- "busLine": "Ligne 960",
- "frequency": [
- { "from": "06:00", "to": "19:00", "headwayMin": 8 },
- { "from": "19:00", "to": "23:30", "headwayMin": 20 }
- ],
- "direction": "vers North Perth",
- "distanceKm": 1.1,
- "durationMin": 12,
- "boardStop": "William St after Francis St",
- "intermediateStops": [
- "William St after Brisbane St"
- ],
- "alightStop": "William St before Glendower St",
- "alightCoords": {
- "lat": -31.939,
- "lng": 115.8608
- }
- },
- {
- "mode": "walk",
- "label": "Marche vers Hyde Park",
- "distanceKm": 0.2,
- "durationMin": 3
- }
- ]
- }
- ]
- },
- {
- "id": "track-14",
- "fromStepId": "step-14",
- "toStepId": "step-15",
- "mode": "walk",
- "distanceKm": 0.9,
- "durationMin": 23,
- "description": "Boucle des lacs."
- },
- {
- "id": "track-15",
- "fromStepId": "step-15",
- "toStepId": "step-16",
- "mode": "walk",
- "distanceKm": 1.4,
- "durationMin": 30,
- "description": "Marche vers Beaufort Street."
- },
- {
- "id": "track-16",
- "fromStepId": "step-16",
- "toStepId": "step-17",
- "mode": "walk",
- "distanceKm": 1.0,
- "durationMin": 24,
- "description": "Marche vers Forrest Park."
- },
- {
- "id": "track-17",
- "fromStepId": "step-17",
- "toStepId": "step-18",
- "mode": "walk",
- "distanceKm": 1.5,
- "durationMin": 30,
- "description": "Marche vers Lake Street & Brisbane Street."
- },
- {
- "id": "track-18",
- "fromStepId": "step-18",
- "toStepId": "step-19",
- "mode": "walk",
- "distanceKm": 0.6,
- "durationMin": 20,
- "description": "Marche au nord de Northbridge."
- },
- {
- "id": "track-19",
- "fromStepId": "step-19",
- "toStepId": "step-20",
- "mode": "walk",
- "distanceKm": 0.5,
- "durationMin": 13,
- "description": "Retour à Pensione Hotel Perth."
- }
- ]
+  "dayId": "meyzieu-test-pieton-2026-12-26",
+  "isoDate": "2026-12-26",
+  "dateLabel": "Samedi 26 décembre",
+  "cityLabel": "Meyzieu",
+  "timezone": "Europe/Paris",
+  "hotelName": "Départ — 19 rue Maryse Hilsz",
+  "navigation": {
+    "app": ""
+  },
+  "map": {
+    "cartoKey": "",
+    "tileUrls": [
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+    ],
+    "subdomains": [
+      "a",
+      "b",
+      "c"
+    ],
+    "lightStyle": true,
+    "zoomMin": 0.75,
+    "zoomMinOverview": 0.3,
+    "zoomMinHike": 0.3,
+    "zoomMax": 16,
+    "zoomStepFactor": 1.3,
+    "hideStepLinkInZoomMode": true,
+    "zoomDetailBgColor": "#0f172a",
+    "zoomDetailBorderColor": "#7dd3fc",
+    "zoomDetailTextColor": "#ffffff",
+    "trackingCompletedStepColor": "#64748b",
+    "trackingCompletedStepTextColor": "#f8fafc",
+    "trackingCompletedRouteColor": "#64748b",
+    "trackingHideRouteToCompletedStep": true
+  },
+  "transit": {},
+  "hotelServices": [
+    "Wi-Fi",
+    "Réception 8h–17h",
+    "Bagagerie",
+    "Climatisation",
+    "Cour intérieure"
+  ],
+  "airportCoords": {},
+  "flights": [],
+  "steps": [
+    {
+      "id": "step-home",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Départ du test"
+      },
+      "order": 1,
+      "title": "Départ — 19 rue Maryse Hilsz",
+      "subtitle": "Départ à pied depuis ta position",
+      "visitDurationMin": 0,
+      "isHotel": true,
+      "countsAsStep": false,
+      "lat": 45.78219,
+      "lng": 4.99986,
+      "summary": "Point de départ du circuit de test GPS à pied.",
+      "notes": "Coordonnées géographiques de l’adresse fournies pour ce test."
+    },
+    {
+      "id": "step-1",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Point de passage extérieur"
+      },
+      "order": 2,
+      "title": "Rue Jean Mermoz",
+      "subtitle": "Premier point piéton — à proximité",
+      "visitDurationMin": 2,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.782602,
+      "lng": 4.999278,
+      "summary": "Premier point de passage du circuit, dans les rues proches du départ.",
+      "notes": "Point de test placé sur la rue Jean Mermoz."
+    },
+    {
+      "id": "step-2",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Point de passage extérieur"
+      },
+      "order": 3,
+      "title": "Impasse des Calabres",
+      "subtitle": "Deuxième point piéton",
+      "visitDurationMin": 2,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.783108,
+      "lng": 5.000583,
+      "summary": "Deuxième point de passage pour tester le suivi de position et le changement de direction.",
+      "notes": "Point de test placé au centre de l’impasse des Calabres."
+    },
+    {
+      "id": "step-3",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Point de passage extérieur"
+      },
+      "order": 4,
+      "title": "Rue Gabriel Voisin",
+      "subtitle": "Troisième point piéton — fin du test",
+      "visitDurationMin": 2,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.784808,
+      "lng": 5.000421,
+      "summary": "Dernier point du petit circuit de test GPS à pied.",
+      "notes": "Point de test placé sur la rue Gabriel Voisin."
+    }
+  ],
+  "tracks": []
 }
- </script>
+</script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -16051,7 +15305,9 @@ let overviewSat = false;
       const readCompass = (e) => {
         const speed = jvNavSpeed;
         // La boussole ne remplace pas un cap GPS récent et fiable à vitesse élevée.
-        if (speed !== null && speed > 1.2 && Date.now() - jvLastGpsHeadingAt < 5000) return;
+        if (speed !== null && speed > 4 && Date.now() - jvLastGpsHeadingAt < 5000) return;
+        // « deviceorientation » relatif (Android) : pas de nord, il fausserait la carte.
+        if (e.type === "deviceorientation" && !e.absolute && !Number.isFinite(e.webkitCompassHeading)) return;
         const screenAngle = (screen.orientation && Number.isFinite(screen.orientation.angle)) ? screen.orientation.angle : (Number.isFinite(window.orientation) ? window.orientation : 0);
         let h = Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading
           : (Number.isFinite(e.alpha) ? (360 - e.alpha + screenAngle + 720) % 360 : null);
@@ -16059,10 +15315,8 @@ let overviewSat = false;
           jvLastCompassHeadingAt = Date.now();
           // À pied ou à l'arrêt, le compas aide à conserver une orientation stable
           // pendant que le GPS calcule un nouveau cap sur plusieurs mètres.
-          if (speed === null || speed < 1.2 || Date.now() - jvLastGpsHeadingAt > 5000) {
-            jvSetHeading(h, "compass");
-            if (jvFollowHeading) jvSchedule();
-          }
+          jvSetHeading(h, "compass");
+          if (jvFollowHeading) jvSchedule();
         }
       };
       addEventListener("deviceorientation", readCompass, true);
@@ -16080,11 +15334,9 @@ let overviewSat = false;
     return Boolean(entry && entry.type === "track");
   }
   function jvAutoZoomForSpeed(speed) {
-    if (!Number.isFinite(speed) || speed < 0) return 16.4;
+    if (!Number.isFinite(speed) || speed < 0) return jvZMax();
     const v = speed;
-    if (v < 0.6) return 17.45;
-    if (v < 2.2) return 17.2;
-    if (v < 6) return 16.7;
+    if (v < 6) return jvZMax(); // à pied et à vélo : zoom maximum
     if (v < 15) return 16.0;
     if (v < 30) return 15.35;
     return 14.8;
@@ -16120,7 +15372,10 @@ let overviewSat = false;
       jvLastStationaryDraw = 0;
     }
     const accuracy = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 99;
-    if (gpsCurrentPos.heading !== null && (effectiveSpeed || 0) > 1.0 && accuracy <= 40) {
+    if (Date.now() - jvLastCompassHeadingAt < 3000 && (effectiveSpeed || 0) <= 4) {
+      // La boussole donne la direction regardée : le cap GPS ne l'écrase pas.
+      jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+    } else if (gpsCurrentPos.heading !== null && (effectiveSpeed || 0) > 1.0 && accuracy <= 40) {
       jvLastGpsHeadingAt = Date.now();
       jvSetHeading(gpsCurrentPos.heading, "gps");
       jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
@@ -16149,6 +15404,9 @@ let overviewSat = false;
     }
   }
   function jvActivateNavigationMode() {
+    if (jvAll) { jvAll = false; jvSelectedStepId = null; jvRender(); }
+    if (!state.gpsEnabled) { state.gpsBlocked = false; state.gpsEnabled = true; saveState(); applyViewAndModeUi(); }
+    syncGpsWatcher(false);
     const active = getNextSequenceEntry();
     const activeId = active && active.item && active.item.id;
     if (activeId && activeId !== jvActualTrailTrackId) { jvActualTrailTrackId = activeId; jvActualTrail = []; jvDeviationM = null; }
@@ -16173,6 +15431,8 @@ let overviewSat = false;
     }
     jvFollowHeading = true;
     jvStartHeading(true);
+    if (!jvGpsFresh()) jvNavCenter();
+    jvRoot.scrollTop = 0;
     jvSchedule();
   }
   // Insère un point au meilleur endroit du parcours : on choisit le tronçon
@@ -16263,11 +15523,11 @@ let overviewSat = false;
   }
 
   function jvMapPointToLatLng(clientX, clientY) {
-    const box = jvMap.node.getBoundingClientRect(), s = jvScale();
+    const box = jvSlotRect(), s = jvScale();
     let dx = clientX - (box.left + box.width / 2), dy = clientY - (box.top + jvFocusY());
-    if (!jvMap.user && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null) {
+    if (jvRotating()) {
       const a = jvHeading * Math.PI / 180, rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
-      dx = rx / 1.16; dy = ry / 1.16;
+      dx = rx; dy = ry;
     }
     const x = (dx + jvMap.x * s) / s;
     const y = (dy + jvMap.y * s) / s;
@@ -16279,9 +15539,9 @@ let overviewSat = false;
   const jvWorld = (lat, lng) => { const p = latLngToWorldPx(lat, lng, 0); return [p.x, p.y]; };
   const jvScale = () => Math.pow(2, jvMap.z);
   function jvScreenDeltaToMap(dx, dy) {
-    if (jvMap.user || !jvIsNavigationActive() || !jvFollowHeading || jvHeading === null) return [dx, dy];
+    if (!jvRotating()) return [dx, dy];
     const a = jvHeading * Math.PI / 180;
-    return [(dx * Math.cos(a) - dy * Math.sin(a)) / 1.16, (dx * Math.sin(a) + dy * Math.cos(a)) / 1.16];
+    return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
   }
   // Centre de la zone visible, entre le bandeau du haut et le panneau du bas.
   // Hauteurs masquées par le bandeau et par le panneau du bas (mesurées : la carte d'arrêts l'agrandit).
@@ -16293,6 +15553,13 @@ let overviewSat = false;
   // En guidage, ancre GPS façon GPS routier : au centre horizontal et
   // dans le tiers inférieur de la zone réellement visible (sans toucher le bord).
   const jvFocusY = () => {
+    const sheet = jvIsNavigationActive() && !jvAll && document.querySelector("#jv .jv-sheet");
+    const slot = sheet && document.getElementById("jv-bg");
+    if (slot) {
+      // Position réelle du bloc infos, avec un dégagement d'environ 90 px.
+      const top = sheet.getBoundingClientRect().top - slot.getBoundingClientRect().top;
+      return Math.max(jvMap.H * 0.35, top - Math.max(75, Math.min(100, jvMap.H * 0.12)));
+    }
     const inset = jvInset();
     const top = inset.top, bottom = jvMap.H - inset.bottom;
     const usable = Math.max(100, bottom - top);
@@ -16370,10 +15637,11 @@ let overviewSat = false;
 
   function jvDrawTiles(layer, z) {
     const s = jvScale(), n = 2 ** z, size = 256 * s / n;
-    const ox = jvMap.W / 2 - jvMap.x * s, oy = jvFocusY() - jvMap.y * s;
+    const ox = jvPad.x + jvMap.W / 2 - jvMap.x * s, oy = jvPad.t + jvFocusY() - jvMap.y * s;
+    const W = jvMap.W + 2 * jvPad.x, H = jvMap.H + jvPad.t + jvPad.b;
     const old = new Map([...layer.children].map((i) => [i.dataset.key, i]));
-    for (let ty = Math.max(0, Math.floor(-oy / size)); ty <= Math.min(n - 1, Math.floor((jvMap.H - oy) / size)); ty++) {
-      for (let tx = Math.floor(-ox / size); tx <= Math.floor((jvMap.W - ox) / size); tx++) {
+    for (let ty = Math.max(0, Math.floor(-oy / size)); ty <= Math.min(n - 1, Math.floor((H - oy) / size)); ty++) {
+      for (let tx = Math.floor(-ox / size); tx <= Math.floor((W - ox) / size); tx++) {
         const key = `${z}:${tx}:${ty}`;
         let img = old.get(key);
         if (img) old.delete(key);
@@ -16409,9 +15677,10 @@ let overviewSat = false;
   }
   function jvRainTiles(frame) {
     const z = Math.max(JV_Z_MIN, Math.min(RAIN_MAX_TILE_Z, Math.floor(jvMap.z))), s = jvScale(), size = 256 * s / 2 ** z;
-    const ox = jvMap.W / 2 - jvMap.x * s, oy = jvFocusY() - jvMap.y * s, n = 2 ** z, tiles = [];
-    for (let ty = Math.max(0, Math.floor(-oy / size)); ty <= Math.min(n - 1, Math.floor((jvMap.H - oy) / size)); ty++) {
-      for (let tx = Math.floor(-ox / size); tx <= Math.floor((jvMap.W - ox) / size); tx++) {
+    const ox = jvPad.x + jvMap.W / 2 - jvMap.x * s, oy = jvPad.t + jvFocusY() - jvMap.y * s, n = 2 ** z, tiles = [];
+    const W = jvMap.W + 2 * jvPad.x, H = jvMap.H + jvPad.t + jvPad.b;
+    for (let ty = Math.max(0, Math.floor(-oy / size)); ty <= Math.min(n - 1, Math.floor((H - oy) / size)); ty++) {
+      for (let tx = Math.floor(-ox / size); tx <= Math.floor((W - ox) / size); tx++) {
         tiles.push({ img: getRainTile(`${frame.base}/256/${z}/${((tx % n) + n) % n}/${ty}/2/1_1.png`), x: ox + tx * size, y: oy + ty * size, size });
       }
     }
@@ -16445,7 +15714,8 @@ let overviewSat = false;
   function jvDrawRain() {
     jvRainButton();
     const cv = jvMap.node.children[2];
-    if (cv.width !== jvMap.W || cv.height !== jvMap.H) { cv.width = jvMap.W; cv.height = jvMap.H; }
+    const W = jvMap.W + 2 * jvPad.x, H = jvMap.H + jvPad.t + jvPad.b;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
     if (!jvRainOn || navigator.onLine === false) return;
     if (Date.now() - jvRainAsked > 60000) {
@@ -16465,13 +15735,14 @@ let overviewSat = false;
   function jvDraw() {
     jvMap.frame = 0;
     const node = jvMap.node;
-    if (!node || !jvMap.data) return;
+    if (!node || !jvMap.data || !node.parentElement) return;
+    jvUpdatePad();
     const tz = Math.max(JV_Z_MIN, Math.min(jvZMax(), Math.round(jvMap.z)));
     // Couche de fond moins détaillée : évite les trous pendant le zoom et hors ligne.
     jvDrawTiles(node.children[0], Math.max(JV_Z_MIN, Math.min(tz, Math.max(12, tz - 3))));
     jvDrawTiles(node.children[1], tz);
     jvDrawRain();
-    const d = jvMap.data, s = jvScale(), ox = jvMap.W / 2 - jvMap.x * s, oy = jvFocusY() - jvMap.y * s;
+    const d = jvMap.data, s = jvScale(), ox = jvPad.x + jvMap.W / 2 - jvMap.x * s, oy = jvPad.t + jvFocusY() - jvMap.y * s;
     const xy = (w) => [+(ox + w[0] * s).toFixed(1), +(oy + w[1] * s).toFixed(1)];
     const stepXY = (p) => xy(jvWorld(p.lat, p.lng));
     const path = (l) => "M" + l.world.map((w) => xy(w).join(" ")).join(" L");
@@ -16521,14 +15792,14 @@ let overviewSat = false;
       if (jvIsNavigationActive()) {
         const viewHeading = jvHeading !== null ? jvNormalizeHeading(jvHeading) : 0;
         const waiting = jvHeading === null;
-        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction${waiting ? " is-waiting" : ""}" transform="translate(${p[0]} ${p[1]}) rotate(${viewHeading})"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
+        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction${waiting ? " is-waiting" : ""}" transform="translate(${p[0]} ${p[1]}) rotate(${viewHeading}) scale(1.25)"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
       } else svg += `<circle class="gps" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
     }
-    node.children[3].setAttribute("width", jvMap.W); node.children[3].setAttribute("height", jvMap.H);
+    node.children[3].setAttribute("width", jvMap.W + 2 * jvPad.x); node.children[3].setAttribute("height", jvMap.H + jvPad.t + jvPad.b);
     node.children[3].innerHTML = svg;
-    node.style.transformOrigin = `50% ${jvFocusY()}px`;
+    node.style.transformOrigin = `50% ${jvPad.t + jvFocusY()}px`;
     node.classList.toggle("is-navigation-active", jvIsNavigationActive());
-    node.style.transform = !jvMap.user && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null ? `rotate(${-(Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading)}deg) scale(1.16)` : "none";
+    node.style.transform = jvRotating() ? `rotate(${-(Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading)}deg)` : "none";
     const note = document.querySelector("#jv .jv-routenote");
     if (note) note.textContent = [
       d.approx && !jvAll ? "Arrêts placés approximativement" : "",
@@ -16567,7 +15838,7 @@ let overviewSat = false;
         dots += `<circle class="${cls}" data-mode="${r.mode}" cx="${p[0]}" cy="${p[1]}" r="${end || next ? 8 : 5}"/>`;
         if (!end && !next && !q.ll && jvMap.z < 16) return;
         const full = (i === 0 ? "▲ " : i === n ? "▼ " : "") + q.name, text = full.length > 30 ? full.slice(0, 29) + "…" : full;
-        const left = p[0] > jvMap.W / 2, dy = i === 0 ? 22 : i === n ? -12 : -18;
+        const left = p[0] > jvPad.x + jvMap.W / 2, dy = i === 0 ? 22 : i === n ? -12 : -18;
         labels += `<text class="stoplbl${end ? "" : " mid"}" x="${p[0] + (left ? -12 : 12)}" y="${p[1] + dy}" style="text-anchor:${left ? "end" : "start"}">${jvH(text)}</text>`;
       });
     });
@@ -16575,10 +15846,35 @@ let overviewSat = false;
   }
   const jvSchedule = () => { if (!jvMap.frame) jvMap.frame = requestAnimationFrame(jvDraw); };
 
+  // En navigation, la carte reste accrochée à la position (ou au départ du tronçon sans GPS).
+  function jvNavCenter() {
+    const d = jvMap.data;
+    const from = d && d.track && d.steps.find((s) => s.id === d.track.fromStepId);
+    const p = jvGpsFresh() ? gpsCurrentPos : jvValid(from) ? from : null;
+    if (!p) return;
+    const w = jvWorld(p.lat, p.lng);
+    jvMap.x = w[0]; jvMap.y = w[1];
+    if (!jvGpsFresh() || !jvLastCameraFix) jvMap.z = jvZMax();
+  }
+  // Marge ajoutée autour de la carte pour que la rotation ne laisse aucun coin vide.
+  const jvPad = { x: 0, t: 0, b: 0 };
+  const jvRotating = () => !jvMap.user && !jvAll && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null;
+  function jvUpdatePad() {
+    let x = 0, t = 0, b = 0;
+    if (jvRotating()) {
+      const f = jvFocusY(), r = Math.hypot(jvMap.W / 2, Math.max(f, jvMap.H - f));
+      x = Math.ceil(Math.max(0, r - jvMap.W / 2)); t = Math.ceil(Math.max(0, r - f)); b = Math.ceil(Math.max(0, r - (jvMap.H - f)));
+    }
+    jvPad.x = x; jvPad.t = t; jvPad.b = b;
+    const st = jvMap.node.style;
+    st.left = st.right = -x + "px"; st.top = -t + "px"; st.bottom = -b + "px";
+  }
+  const jvSlotRect = () => jvMap.node.parentElement.getBoundingClientRect();
+
   function jvRefreshRoute() {
     if (!document.getElementById("jv-bg")) return;
     jvMap.data = jvBuildData();
-    if (!jvMap.user) jvFit();
+    if (!jvMap.user) { if (jvIsNavigationActive() && !jvAll) jvNavCenter(); else jvFit(); }
     jvSchedule();
   }
 
@@ -16652,9 +15948,10 @@ let overviewSat = false;
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
     if (jvPointers.size === 1) {
+      if (jvTap && jvTap.id === e.pointerId && jvIsNavigationActive()) return;
       const s = jvScale(), delta = jvScreenDeltaToMap(dx, dy); jvMap.x -= delta[0] / s; jvMap.y -= delta[1] / s; jvMap.user = true; jvSchedule();
     } else if (jvPointers.size === 2 && jvGesture) {
-      const now = jvPinchState(), box = jvMap.node.getBoundingClientRect(), s = jvScale();
+      const now = jvPinchState(), box = jvSlotRect(), s = jvScale();
       const delta = jvScreenDeltaToMap(now.x - jvGesture.x, now.y - jvGesture.y);
       jvMap.x -= delta[0] / s; jvMap.y -= delta[1] / s;
       jvZoomAt(now.x - box.left, now.y - box.top, jvMap.z + Math.log2(now.d / jvGesture.d));
@@ -16689,7 +15986,7 @@ let overviewSat = false;
   jvRoot.addEventListener("wheel", (e) => {
     if (!e.target.closest(".jv-mid, .jv-pad")) return;
     e.preventDefault();
-    const box = jvMap.node.getBoundingClientRect();
+    const box = jvSlotRect();
     jvZoomAt(e.clientX - box.left, e.clientY - box.top, jvMap.z - e.deltaY / 300);
   }, { passive: false });
   document.addEventListener("gesturestart", (e) => { if (e.target.closest && e.target.closest("#jv .jv-hero")) e.preventDefault(); });
