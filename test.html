@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Perth — Jeudi 5 Septembre</title>
+ <title>Test navigation — Meyzieu</title>
  <style>
  :root {
  --bg: #000000;
@@ -4220,6 +4220,8 @@
   #jv .jv-tiles .gps-accuracy{fill:#2f7bff;fill-opacity:.09;stroke:#2f7bff;stroke-opacity:.42;stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none}
   #jv .jv-tiles .gps-halo{fill:#2f7bff;opacity:.18;stroke:#2f7bff;stroke-width:1.5}
   #jv .jv-tiles .gps-direction .gps-view-cone{fill:#2f7bff;fill-opacity:.24;stroke:#1769ff;stroke-opacity:.55;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+  #jv .jv-tiles .gps-direction.is-waiting .gps-view-cone{fill-opacity:.12;stroke-dasharray:4 4}
+  #jv .jv-tiles .gps-direction.is-waiting .gps-view-arrow{opacity:.55}
   #jv .jv-tiles .gps-direction .gps-view-arrow{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
   #jv .jv-tiles .gps-direction circle{fill:#fff;stroke:#1769ff;stroke-width:2}
   #jv .jv-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
@@ -4806,7 +4808,219 @@
  -->
  <!-- ====================================================================== -->
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
-<script id="roadbook-config-json" type="application/json">{"dayId":"test-navigation-meyzieu-2026-12-26","isoDate":"2026-12-26","dateLabel":"Test navigation — 26 décembre","cityLabel":"Meyzieu","timezone":"Europe/Paris","hotelName":"Départ depuis votre position","navigation":{"app":""},"map":{"cartoKey":"","tileUrls":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png","https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png","https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"],"subdomains":["a","b","c"],"lightStyle":true,"zoomMin":0.75,"zoomMinOverview":0.3,"zoomMinHike":0.3,"zoomMax":16,"zoomStepFactor":1.3,"hideStepLinkInZoomMode":true,"zoomDetailBgColor":"#0f172a","zoomDetailBorderColor":"#7dd3fc","zoomDetailTextColor":"#ffffff","trackingCompletedStepColor":"#64748b","trackingCompletedStepTextColor":"#f8fafc","trackingCompletedRouteColor":"#64748b","trackingHideRouteToCompletedStep":true},"transit":{"waitFactor":0.5},"hotelServices":[],"airportCoords":{},"flights":[],"steps":[{"id":"step-1","order":1,"title":"Départ — votre position","subtitle":"Point de départ du test GPS","visitDurationMin":0,"isHotel":true,"countsAsStep":false,"lat":45.7815,"lng":5.00016,"summary":"Départ du parcours de test à proximité de votre position actuelle, dans le secteur de la rue Maryse Hilsz à Meyzieu.","notes":"Le GPS du téléphone reste la référence pour votre position réelle pendant le guidage."},{"id":"step-2","order":2,"title":"Étape test 1 — Allée Raymonde de Laroche","subtitle":"Premier point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.78154,"lng":5.001274,"summary":"Point de passage fictif pour tester le suivi GPS, l'orientation de la carte et le cône de direction.","notes":"Point de test uniquement."},{"id":"step-3","order":3,"title":"Étape test 2 — Impasse des Calabres","subtitle":"Deuxième point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.783108,"lng":5.000583,"summary":"Deuxième point de test, situé à proximité du premier.","notes":"Point de test uniquement."},{"id":"step-4","order":4,"title":"Étape test 3 — Boucle de retour","subtitle":"Dernier point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.7825,"lng":4.9996,"summary":"Dernier point fictif du petit circuit de navigation.","notes":"Point de test uniquement."}],"tracks":[{"id":"track-1","fromStepId":"step-1","toStepId":"step-2","mode":"walk","distanceKm":0.755,"durationMin":9,"description":"Marche vers l'allée Raymonde de Laroche."},{"id":"track-2","fromStepId":"step-2","toStepId":"step-3","mode":"walk","distanceKm":0.417,"durationMin":5,"description":"Liaison vers l'impasse des Calabres."},{"id":"track-3","fromStepId":"step-3","toStepId":"step-4","mode":"walk","distanceKm":0.276,"durationMin":3,"description":"Retour vers le point final du test."}]}</script>
+<script id="roadbook-config-json" type="application/json">{
+  "dayId": "test-navigation-meyzieu-2026-12-26",
+  "isoDate": "2026-12-26",
+  "dateLabel": "Samedi 26 décembre",
+  "cityLabel": "Meyzieu",
+  "timezone": "Europe/Paris",
+  "hotelName": "Départ – position actuelle",
+  "navigation": {
+    "app": ""
+  },
+  "map": {
+    "cartoKey": "",
+    "tileUrls": [
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+    ],
+    "subdomains": [
+      "a",
+      "b",
+      "c"
+    ],
+    "lightStyle": true,
+    "zoomMin": 0.75,
+    "zoomMinOverview": 0.3,
+    "zoomMinHike": 0.3,
+    "zoomMax": 16,
+    "zoomStepFactor": 1.3,
+    "hideStepLinkInZoomMode": true,
+    "zoomDetailBgColor": "#0f172a",
+    "zoomDetailBorderColor": "#7dd3fc",
+    "zoomDetailTextColor": "#ffffff",
+    "trackingCompletedStepColor": "#64748b",
+    "trackingCompletedStepTextColor": "#f8fafc",
+    "trackingCompletedRouteColor": "#64748b",
+    "trackingHideRouteToCompletedStep": true
+  },
+  "transit": {
+    "waitFactor": 0.5
+  },
+  "hotelServices": [
+    "Wi-Fi",
+    "Réception 8h–17h",
+    "Bagagerie",
+    "Climatisation",
+    "Cour intérieure"
+  ],
+  "airportCoords": {
+    "LYS": {
+      "code": "LYS",
+      "name": "Lyon-Saint-Exupéry",
+      "lat": 45.7256,
+      "lng": 5.0811
+    },
+    "DXB": {
+      "code": "DXB",
+      "name": "Dubaï International",
+      "lat": 25.2532,
+      "lng": 55.3657
+    },
+    "PER": {
+      "code": "PER",
+      "name": "Perth Airport",
+      "lat": -31.9403,
+      "lng": 115.9672
+    }
+  },
+  "flights": [
+    {
+      "id": "flight-lys-per-2026-12-12",
+      "title": "Lyon → Dubaï → Perth (12–13 déc. 2026)",
+      "legs": [
+        {
+          "airline": "Emirates",
+          "flightNumber": "EK 82",
+          "from": "Lyon (LYS)",
+          "depTerminal": "T1",
+          "to": "Dubaï (DXB)",
+          "arrTerminal": "T3",
+          "depDate": "2026-12-12",
+          "depTime": "13:55",
+          "depTz": "Europe/Paris",
+          "arrDate": "2026-12-13",
+          "arrTime": "00:15",
+          "arrTz": "Asia/Dubai",
+          "layoverInfo": "Escale de 2h46 à Dubaï (DXB) Terminal 3 : correspondance en zone internationale vers le vol long-courrier Emirates EK 420 à destination de Perth (PER).",
+          "documents": [
+            {
+              "label": "Billet électronique Emirates (PDF)",
+              "url": "docs/Billet_Emirates_EK82_EK420.pdf"
+            },
+            {
+              "label": "Plan Terminal 3 DXB",
+              "url": "https://www.dubaiairports.ae/before-you-fly/to-from-the-airport/terminal-3"
+            }
+          ]
+        },
+        {
+          "airline": "Emirates",
+          "flightNumber": "EK 420",
+          "from": "Dubaï (DXB)",
+          "depTerminal": "T3",
+          "to": "Perth (PER)",
+          "arrTerminal": "T1",
+          "depDate": "2026-12-13",
+          "depTime": "03:01",
+          "depTz": "Asia/Dubai",
+          "arrDate": "2026-12-13",
+          "arrTime": "17:45",
+          "arrTz": "Australia/Perth"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Départ immédiat"
+      },
+      "order": 1,
+      "title": "Départ – Ma position actuelle",
+      "subtitle": "Point de départ à Meyzieu · Le Rontet",
+      "visitDurationMin": 0,
+      "isHotel": true,
+      "countsAsStep": false,
+      "lat": 45.7815,
+      "lng": 5.00016,
+      "summary": "Départ du test de navigation depuis votre position actuelle localisée à Meyzieu.",
+      "notes": "Démarrer le guidage avec le geste « Je repars ». Le GPS du téléphone affinera la position réelle."
+    },
+    {
+      "id": "step-2",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Étape de test"
+      },
+      "order": 2,
+      "title": "Étape 1 – Boucle nord-est",
+      "subtitle": "Premier point de passage",
+      "visitDurationMin": 3,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.7832,
+      "lng": 5.004,
+      "summary": "Premier point fictif pour tester le suivi GPS, le cône de direction et la rotation de la carte.",
+      "info": "Arrêtez-vous quelques instants pour vérifier la détection d’arrivée."
+    },
+    {
+      "id": "step-3",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Étape de test"
+      },
+      "order": 3,
+      "title": "Étape 2 – Point est",
+      "subtitle": "Deuxième point de passage",
+      "visitDurationMin": 3,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.779,
+      "lng": 5.006,
+      "summary": "Deuxième point fictif pour tester le suivi de la trace et le recalage de la carte.",
+      "info": "Vous pouvez repartir vers l’étape suivante avec le geste habituel."
+    },
+    {
+      "id": "step-4",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Étape de test"
+      },
+      "order": 4,
+      "title": "Étape 3 – Retour ouest",
+      "subtitle": "Dernier point de la petite boucle",
+      "visitDurationMin": 0,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.778,
+      "lng": 4.997,
+      "summary": "Dernier point fictif. Le petit parcours revient vers l’ouest, à proximité du départ."
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track-1",
+      "fromStepId": "step-1",
+      "toStepId": "step-2",
+      "mode": "walk",
+      "distanceKm": 0.8,
+      "durationMin": 12,
+      "description": "Marche de test vers le nord-est."
+    },
+    {
+      "id": "track-2",
+      "fromStepId": "step-2",
+      "toStepId": "step-3",
+      "mode": "walk",
+      "distanceKm": 0.6,
+      "durationMin": 9,
+      "description": "Marche de test vers le point est."
+    },
+    {
+      "id": "track-3",
+      "fromStepId": "step-3",
+      "toStepId": "step-4",
+      "mode": "walk",
+      "distanceKm": 1.0,
+      "durationMin": 15,
+      "description": "Retour de test vers l'ouest."
+    }
+  ]
+}</script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -14980,6 +15194,7 @@ let overviewSat = false;
   let jvLastNavFix = null, jvNavSpeed = null;
   // Fusion du cap : GPS prioritaire en déplacement, boussole en secours à faible vitesse.
   let jvCourseAnchor = null, jvLastGpsHeadingAt = 0, jvLastCompassHeadingAt = 0;
+  let jvStartZoomHoldUntil = 0;
   let jvHeadingSource = "none";
   function jvNormalizeHeading(value) { return ((value % 360) + 360) % 360; }
   function jvSetHeading(target, source) {
@@ -15182,14 +15397,15 @@ let overviewSat = false;
       const readCompass = (e) => {
         const speed = jvNavSpeed;
         // La boussole ne remplace pas un cap GPS récent et fiable à vitesse élevée.
-        if (speed !== null && speed > 2.2 && Date.now() - jvLastGpsHeadingAt < 5000) return;
+        if (speed !== null && speed > 1.2 && Date.now() - jvLastGpsHeadingAt < 5000) return;
+        const screenAngle = (screen.orientation && Number.isFinite(screen.orientation.angle)) ? screen.orientation.angle : (Number.isFinite(window.orientation) ? window.orientation : 0);
         let h = Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading
-          : (e.absolute && Number.isFinite(e.alpha) ? (360 - e.alpha + 360) % 360 : null);
+          : (Number.isFinite(e.alpha) ? (360 - e.alpha + screenAngle + 720) % 360 : null);
         if (h !== null && Number.isFinite(h)) {
           jvLastCompassHeadingAt = Date.now();
           // À pied ou à l'arrêt, le compas aide à conserver une orientation stable
           // pendant que le GPS calcule un nouveau cap sur plusieurs mètres.
-          if (speed === null || speed < 2.2 || Date.now() - jvLastGpsHeadingAt > 5000) {
+          if (speed === null || speed < 1.2 || Date.now() - jvLastGpsHeadingAt > 5000) {
             jvSetHeading(h, "compass");
             if (jvFollowHeading) jvSchedule();
           }
@@ -15241,8 +15457,10 @@ let overviewSat = false;
     if (!nearlyStopped) {
       jvMap.x += (wp[0] - jvMap.x) * 0.42;
       jvMap.y += (wp[1] - jvMap.y) * 0.42;
-      const targetZoom = jvAutoZoomForSpeed(effectiveSpeed);
-      if (Math.abs(targetZoom - jvMap.z) > 0.04) jvMap.z += (targetZoom - jvMap.z) * 0.22;
+      if (Date.now() >= jvStartZoomHoldUntil) {
+        const targetZoom = jvAutoZoomForSpeed(effectiveSpeed);
+        if (Math.abs(targetZoom - jvMap.z) > 0.04) jvMap.z += (targetZoom - jvMap.z) * 0.22;
+      }
       jvLastCameraFix = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng };
       jvLastStationaryDraw = 0;
     }
@@ -15284,11 +15502,18 @@ let overviewSat = false;
     jvLastCameraFix = jvGpsFresh() ? { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng } : null;
     jvCourseAnchor = jvGpsFresh() ? { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: Date.now() } : null;
     jvLastGpsHeadingAt = 0;
+    jvLastCompassHeadingAt = 0;
     jvLastStationaryDraw = 0;
+    jvStartZoomHoldUntil = Date.now() + 6000;
     if (jvGpsFresh()) {
       const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng);
       jvMap.x = wp[0]; jvMap.y = wp[1]; jvMap.z = jvZMax();
+      // Si le GPS fournit déjà un cap exploitable, il est affiché immédiatement.
+      if (Number.isFinite(gpsCurrentPos.heading) && (gpsCurrentPos.accuracy || 99) <= 40) jvSetHeading(gpsCurrentPos.heading, "gps");
+    } else {
+      jvMap.z = jvZMax();
     }
+    jvFollowHeading = true;
     jvStartHeading(true);
     jvSchedule();
   }
@@ -15628,8 +15853,10 @@ let overviewSat = false;
         const accuracyRadius = Math.max(7, Math.min(90, gpsAccuracy / Math.max(mpp, 0.01)));
         svg += `<circle class="gps-accuracy" cx="${p[0]}" cy="${p[1]}" r="${accuracyRadius.toFixed(1)}"/>`;
       }
-      if (jvIsNavigationActive() && jvHeading !== null) {
-        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction" transform="translate(${p[0]} ${p[1]}) rotate(${jvHeading})"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
+      if (jvIsNavigationActive()) {
+        const viewHeading = jvHeading !== null ? jvNormalizeHeading(jvHeading) : 0;
+        const waiting = jvHeading === null;
+        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction${waiting ? " is-waiting" : ""}" transform="translate(${p[0]} ${p[1]}) rotate(${viewHeading})"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
       } else svg += `<circle class="gps" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
     }
     node.children[3].setAttribute("width", jvMap.W); node.children[3].setAttribute("height", jvMap.H);
@@ -15983,7 +16210,10 @@ let overviewSat = false;
     if (Number(e.target.value) < 85) { e.target.value = 0; return; }
     if (navigator.vibrate) navigator.vibrate(40);
     if (!validateNextSequenceEntry()) { jvView = "detail"; jvRender(); }
-    else if (jvIsNavigationActive()) jvActivateNavigationMode();
+    else {
+      const next = getNextSequenceEntry();
+      if (state.trackingActive && next && next.type === "track") jvActivateNavigationMode();
+    }
   });
 
  renderAll();
