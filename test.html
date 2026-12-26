@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Meyzieu — Samedi 26 décembre</title>
+ <title>Perth — Jeudi 5 Septembre</title>
  <style>
  :root {
  --bg: #000000;
@@ -4038,6 +4038,9 @@
   #jv-bar button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--text);font:600 15px system-ui,sans-serif}
   #jv-bar button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
   body:not(.jv-on){padding-bottom:70px}
+  #jv .jv-gps-quality{display:inline-flex;align-items:center;gap:5px}
+  #jv .jv-gps-quality:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 7px}
+  #jv .jv-gps-quality.good{color:#34d399} #jv .jv-gps-quality.medium{color:#fbbf24} #jv .jv-gps-quality.weak{color:#fb923c} #jv .jv-gps-quality.off{color:#a1a1aa}
   #jv .jv-live-metrics{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px;font-size:11px;color:var(--text-secondary)} #jv .jv-live-metrics span{padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--surface-muted) 82%,transparent)} #jv .jv-live-metrics b{color:var(--text)} #jv .jv-tiles{will-change:transform;transition:transform .18s ease-out} #jv .jv-zoomctl button[aria-pressed="true"]{outline:2px solid #60a5fa}
    #jv .jv-map{position:relative;height:170px;margin-top:10px;border-radius:12px;overflow:hidden}
   #jv .jv-map img{position:absolute;width:256px;height:256px;max-width:none}
@@ -4100,7 +4103,26 @@
   #jv .jv-orb>div{position:relative;display:flex;flex-direction:column;align-items:center} #jv .jv-orb strong{font-size:30px;font-variant-numeric:tabular-nums} #jv .jv-orb strong.is-over{color:#f5b23b} #jv .jv-orb span{font-size:10px;color:var(--text-muted)}
   #jv .jv-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px} #jv .jv-side>*{flex:none;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
   #jv .jv-pill{background:var(--tone);color:#06121f} #jv .jv-side button{min-height:40px;font-size:13px}
-  #jv .jv-sheet{flex:none;border-radius:26px;padding:12px}
+  #jv .jv-sheet{flex:none;border-radius:24px;padding:11px 13px;max-height:48%;overflow-y:auto;overscroll-behavior:contain}
+  #jv .jv-progress-glass{flex:none;align-self:flex-start;width:min(190px,52%);padding:7px 10px;border-radius:13px}
+  #jv .jv-progress-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  #jv .jv-progress-label b{font-size:12px;color:var(--text)}
+  #jv .jv-progress-track{height:4px;margin-top:5px;border-radius:9px;background:rgba(127,140,160,.35);overflow:hidden}
+  #jv .jv-progress-track i{display:block;height:100%;border-radius:9px;background:var(--tone);box-shadow:0 0 8px color-mix(in srgb,var(--tone) 65%,transparent);transition:width .35s ease}
+  #jv .jv-next-card{min-width:0}
+  #jv .jv-next-heading{display:flex;align-items:center;justify-content:space-between;color:var(--text-muted);font-size:10px;font-weight:800;letter-spacing:.09em}
+  #jv .jv-next-heading b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:color-mix(in srgb,var(--tone) 20%,transparent);color:var(--tone);font-size:15px}
+  #jv .jv-next-card h2{margin:2px 0 4px;font-size:clamp(19px,4.7vw,24px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #jv .jv-next-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);font-weight:650}
+  #jv .jv-next-meta>span:not(.jv-next-mode){padding:3px 7px;border-radius:7px;background:color-mix(in srgb,var(--surface-muted) 72%,transparent)}
+  #jv .jv-next-mode{display:flex;align-items:center;gap:2px;color:var(--tone)} #jv .jv-next-mode svg{width:17px;height:17px}
+  #jv .jv-details-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-top:8px;padding:0 2px;border:0;border-top:1px solid color-mix(in srgb,var(--text) 13%,transparent);background:transparent;color:var(--text-muted);font:700 12px system-ui,sans-serif;text-align:left}
+  #jv .jv-details-toggle b{font-size:19px;color:var(--text)}
+  #jv .jv-extra-panel{display:none;padding-top:5px}
+  #jv .jv-sheet.details-open .jv-extra-panel{display:block}
+  #jv .jv-sheet .jv-wxalerts{margin-top:5px}
+  @media(max-height:700px){#jv .jv-sheet{max-height:42%;padding:8px 11px}#jv .jv-progress-glass{padding:5px 8px}#jv .jv-details-toggle{min-height:30px;margin-top:5px}}
+  html.theme-light #jv .jv-progress-track{background:#d3d9e3}
   #jv .jv-sheet button.jv-warn{width:100%;margin-bottom:8px;min-height:36px;color:#f5b23b}
   #jv .jv-modes{display:flex;align-items:center;gap:6px;font-size:14px} #jv .jv-modes em{display:flex;width:32px;height:32px;border-radius:50%;background:var(--tone);color:#06121f;align-items:center;justify-content:center} #jv .jv-modes u{width:14px;border-top:3px dotted var(--tone)}
   #jv .jv-modes svg,#jv .jv-chips svg{width:18px;height:18px}
@@ -4122,6 +4144,12 @@
   #jv .jv-hero,#jv .jv-hero *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   #jv .jv-hero{-webkit-tap-highlight-color:transparent}
   #jv .jv-routenote{font-size:12px;background:var(--surface-step);color:var(--text);border-radius:8px;padding:2px 8px} #jv .jv-routenote:empty{display:none}
+  #jv .jv-pad{position:relative}
+  #jv .jv-offroute-alert{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px);padding:7px 12px;border:1px solid rgba(245,158,11,.42);border-radius:999px;background:rgba(65,42,12,.9);color:#ffe0a3;font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.24);pointer-events:none}
+  #jv .jv-offroute-alert[hidden]{display:none}
+  #jv .jv-gps-status{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px);padding:7px 12px;border:1px solid rgba(148,163,184,.35);border-radius:999px;background:rgba(30,41,59,.92);color:#e2e8f0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.2);pointer-events:none}
+  #jv .jv-gps-status[hidden]{display:none}
+  #jv .jv-offroute-alert + .jv-gps-status:not([hidden]){bottom:44px}
   #jv .jv-zoomctl{display:flex;gap:6px;padding:0} #jv .jv-zoomctl button{flex:none;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
   #jv .jv-tiles>div{position:absolute;inset:0}
   #jv .jv-tiles svg{pointer-events:none}
@@ -4180,6 +4208,7 @@
   #jv .jv-tiles path.leg-walk.rough,#jv .jv-tiles path.leg-ride.rough{opacity:.75}
   @keyframes jvwalk{to{stroke-dashoffset:-32}}
   #jv .jv-tiles path.leg-done{fill:none;stroke:#a3abb8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;animation:none}
+  #jv .jv-tiles path.jv-actual-trace{fill:none;stroke:#f59e0b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));pointer-events:none}
   #jv .jv-tiles circle.done{fill:#d5d9e0;stroke:#8b94a3!important;stroke-width:2} #jv .jv-tiles circle.done+text{fill:#4b5563}
   #jv .jv-tiles .badge rect{fill:var(--mc);stroke:#fff;stroke-width:2}
   #jv .jv-tiles .badge{color:#fff} #jv .jv-tiles .badge text{fill:#fff;font:800 13px system-ui,sans-serif;text-anchor:start}
@@ -4188,6 +4217,7 @@
   #jv .jv-tiles .stop.next{stroke-width:5;fill:#fde047}
   #jv .jv-tiles .stoplbl{fill:#111;stroke:#fff;stroke-width:4;paint-order:stroke;font:800 12.5px system-ui,sans-serif;text-anchor:start}
   #jv .jv-tiles .stoplbl.mid{font-size:11.5px;font-weight:700}
+  #jv .jv-tiles .gps-accuracy{fill:#2f7bff;fill-opacity:.09;stroke:#2f7bff;stroke-opacity:.42;stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none}
   #jv .jv-tiles .gps-halo{fill:#2f7bff;opacity:.18;stroke:#2f7bff;stroke-width:1.5}
   #jv .jv-tiles .gps-direction path{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
   #jv .jv-tiles .gps-direction circle{fill:#fff;stroke:#1769ff;stroke-width:2}
@@ -4777,193 +4807,175 @@
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
 <script id="roadbook-config-json" type="application/json">
 {
- "dayId": "meyzieu-2026-12-26",
- "isoDate": "2026-12-26",
- "dateLabel": "Samedi 26 décembre",
- "cityLabel": "Meyzieu",
- "timezone": "Europe/Paris",
- "hotelName": "Maison",
- "navigation": {
-  "app": ""
- },
- "map": {
-  "cartoKey": "",
-  "tileUrls": [
-   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-   "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-   "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+  "dayId": "meyzieu-2026-12-26",
+  "isoDate": "2026-12-26",
+  "dateLabel": "Samedi 26 décembre 2026",
+  "cityLabel": "Meyzieu — secteur Le Rontet",
+  "timezone": "Europe/Paris",
+  "hotelName": "Départ — secteur Le Rontet",
+  "navigation": {
+    "app": ""
+  },
+  "map": {
+    "cartoKey": "",
+    "tileUrls": [
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+    ],
+    "subdomains": [
+      "a",
+      "b",
+      "c"
+    ],
+    "lightStyle": true,
+    "zoomMin": 0.75,
+    "zoomMinOverview": 0.3,
+    "zoomMinHike": 0.3,
+    "zoomMax": 16,
+    "zoomStepFactor": 1.3,
+    "hideStepLinkInZoomMode": true,
+    "zoomDetailBgColor": "#0f172a",
+    "zoomDetailBorderColor": "#7dd3fc",
+    "zoomDetailTextColor": "#ffffff",
+    "trackingCompletedStepColor": "#64748b",
+    "trackingCompletedStepTextColor": "#f8fafc",
+    "trackingCompletedRouteColor": "#64748b",
+    "trackingHideRouteToCompletedStep": true
+  },
+  "transit": {
+    "waitFactor": 0.5
+  },
+  "hotelServices": [],
+  "airportCoords": {},
+  "flights": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Départ libre"
+      },
+      "order": 1,
+      "title": "Départ — secteur Le Rontet",
+      "subtitle": "Position de départ de cet exemple de balade",
+      "visitDurationMin": 0,
+      "isHotel": true,
+      "countsAsStep": false,
+      "lat": 45.78219,
+      "lng": 4.99986,
+      "summary": "Départ de la promenade à pied depuis le secteur du Rontet. Le point est un repère de départ GPS et peut être ajusté dans le JSON.",
+      "notes": "Lancer le guidage à pied depuis ce point."
+    },
+    {
+      "id": "step-2",
+      "openingHours": {
+        "label": "Espace extérieur — accès à vérifier sur place"
+      },
+      "order": 2,
+      "title": "Parc du Grand Large",
+      "subtitle": "Première halte au bord du plan d’eau",
+      "visitDurationMin": 10,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.78835,
+      "lng": 4.99098,
+      "summary": "Petit arrêt dans l’espace vert du Grand Large, pour profiter du cadre au bord de l’eau.",
+      "info": "Parc situé à Meyzieu, au bord du plan d’eau du Grand Large.",
+      "important": "Rester sur les cheminements piétons et partager les passages avec les cyclistes.",
+      "fare": "Gratuit"
+    },
+    {
+      "id": "step-3",
+      "openingHours": {
+        "label": "Promenade extérieure — accès à vérifier sur place"
+      },
+      "order": 3,
+      "title": "Promenade d’Herbens",
+      "subtitle": "Cheminement paysager le long du Grand Large",
+      "visitDurationMin": 10,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.79314,
+      "lng": 4.99038,
+      "summary": "Promenade paysagère propice à une pause et à une marche tranquille près du canal et du plan d’eau.",
+      "important": "Attention à la cohabitation avec les vélos sur les portions partagées.",
+      "fare": "Gratuit"
+    },
+    {
+      "id": "step-4",
+      "openingHours": {
+        "label": "Abords extérieurs — accès aux installations selon horaires"
+      },
+      "order": 4,
+      "title": "Bord du Grand Large — secteur base nautique",
+      "subtitle": "Dernier point de découverte avant le retour",
+      "visitDurationMin": 10,
+      "isHotel": false,
+      "countsAsStep": true,
+      "lat": 45.78425,
+      "lng": 4.99028,
+      "summary": "Point de repère au bord du plan d’eau, à proximité de la base nautique municipale.",
+      "important": "Le point correspond aux abords du site : ne pas entrer dans les installations sportives sans autorisation.",
+      "fare": "Accès aux espaces extérieurs selon les aménagements disponibles"
+    },
+    {
+      "id": "step-5",
+      "openingHours": {
+        "alwaysOpen": true,
+        "label": "Fin de la balade"
+      },
+      "order": 5,
+      "title": "Retour au départ — secteur Le Rontet",
+      "subtitle": "Fin de la petite boucle à pied",
+      "visitDurationMin": 0,
+      "isHotel": true,
+      "countsAsStep": false,
+      "lat": 45.78219,
+      "lng": 4.99986,
+      "summary": "Retour au point de départ de la balade."
+    }
   ],
-  "subdomains": [
-   "a",
-   "b",
-   "c"
-  ],
-  "lightStyle": true,
-  "zoomMin": 0.75,
-  "zoomMinOverview": 0.3,
-  "zoomMinHike": 0.3,
-  "zoomMax": 16,
-  "zoomStepFactor": 1.3,
-  "hideStepLinkInZoomMode": true,
-  "zoomDetailBgColor": "#0f172a",
-  "zoomDetailBorderColor": "#7dd3fc",
-  "zoomDetailTextColor": "#ffffff",
-  "trackingCompletedStepColor": "#64748b",
-  "trackingCompletedStepTextColor": "#f8fafc",
-  "trackingCompletedRouteColor": "#64748b",
-  "trackingHideRouteToCompletedStep": true
- },
- "transit": {
-  "waitFactor": 0.5
- },
- "hotelServices": [],
- "airportCoords": {},
- "flights": [],
- "steps": [
-  {
-   "id": "step-1",
-   "order": 1,
-   "title": "Maison",
-   "subtitle": "Départ — 19 rue Maryse Hilsz",
-   "visitDurationMin": 0,
-   "isHotel": true,
-   "countsAsStep": false,
-   "lat": 45.7843041,
-   "lng": 4.9995484,
-   "summary": "Départ à pied vers le Grand Large."
-  },
-  {
-   "id": "step-2",
-   "order": 2,
-   "title": "Base nautique municipale",
-   "subtitle": "Bord du Grand Large",
-   "visitDurationMin": 10,
-   "isHotel": false,
-   "countsAsStep": true,
-   "lat": 45.7866791,
-   "lng": 4.9897135,
-   "summary": "Premier point de vue sur le plan d'eau.",
-   "fare": "Gratuit",
-   "openingHours": {
-    "alwaysOpen": true,
-    "label": "Abords extérieurs"
-   }
-  },
-  {
-   "id": "step-3",
-   "order": 3,
-   "title": "Parc du Grand Large",
-   "subtitle": "Parc au bord de l'eau",
-   "visitDurationMin": 15,
-   "isHotel": false,
-   "countsAsStep": true,
-   "lat": 45.7885721,
-   "lng": 4.9908235,
-   "summary": "Pause au parc avec vue sur le lac.",
-   "fare": "Gratuit",
-   "openingHours": {
-    "alwaysOpen": true,
-    "label": "Ouvert 24h/24"
-   }
-  },
-  {
-   "id": "step-4",
-   "order": 4,
-   "title": "Parc et base nautique du Grand Large",
-   "subtitle": "81 rue Victor Hugo",
-   "visitDurationMin": 10,
-   "isHotel": false,
-   "countsAsStep": true,
-   "lat": 45.7902721,
-   "lng": 4.9909402,
-   "summary": "Tables de pique-nique et cheminements au bord de l'eau.",
-   "fare": "Gratuit",
-   "openingHours": {
-    "alwaysOpen": false,
-    "openMin": 480,
-    "closeMin": 1380,
-    "label": "Samedi 08h00–23h00"
-   }
-  },
-  {
-   "id": "step-5",
-   "order": 5,
-   "title": "Promenade d'Herbens",
-   "subtitle": "Balade et paysages du lac",
-   "visitDurationMin": 20,
-   "isHotel": false,
-   "countsAsStep": true,
-   "lat": 45.7929559,
-   "lng": 4.9904222,
-   "summary": "Dernière balade avant le retour.",
-   "fare": "Gratuit",
-   "openingHours": {
-    "alwaysOpen": true,
-    "label": "Ouvert 24h/24"
-   }
-  },
-  {
-   "id": "step-6",
-   "order": 6,
-   "title": "Maison",
-   "subtitle": "Retour — fin de balade",
-   "visitDurationMin": 0,
-   "isHotel": true,
-   "countsAsStep": false,
-   "lat": 45.7843041,
-   "lng": 4.9995484,
-   "summary": "Retour à la maison."
-  }
- ],
- "tracks": [
-  {
-   "id": "track-1",
-   "fromStepId": "step-1",
-   "toStepId": "step-2",
-   "mode": "walk",
-   "distanceKm": 1.1,
-   "durationMin": 15,
-   "description": "Marche vers le Grand Large."
-  },
-  {
-   "id": "track-2",
-   "fromStepId": "step-2",
-   "toStepId": "step-3",
-   "mode": "walk",
-   "distanceKm": 0.3,
-   "durationMin": 4,
-   "description": "Le long de la rive vers le parc."
-  },
-  {
-   "id": "track-3",
-   "fromStepId": "step-3",
-   "toStepId": "step-4",
-   "mode": "walk",
-   "distanceKm": 0.25,
-   "durationMin": 3,
-   "description": "Vers la base nautique côté Victor Hugo."
-  },
-  {
-   "id": "track-4",
-   "fromStepId": "step-4",
-   "toStepId": "step-5",
-   "mode": "walk",
-   "distanceKm": 0.35,
-   "durationMin": 5,
-   "description": "Vers la promenade d'Herbens."
-  },
-  {
-   "id": "track-5",
-   "fromStepId": "step-5",
-   "toStepId": "step-6",
-   "mode": "walk",
-   "distanceKm": 1.6,
-   "durationMin": 21,
-   "description": "Retour à la maison."
-  }
- ]
+  "tracks": [
+    {
+      "id": "track-1",
+      "fromStepId": "step-1",
+      "toStepId": "step-2",
+      "mode": "walk",
+      "distanceKm": 1.48,
+      "durationMin": 17,
+      "description": "Marche du secteur Le Rontet vers le Parc du Grand Large. Distance et durée calculées pour le parcours piéton."
+    },
+    {
+      "id": "track-2",
+      "fromStepId": "step-2",
+      "toStepId": "step-3",
+      "mode": "walk",
+      "distanceKm": 0.88,
+      "durationMin": 10,
+      "description": "Promenade à pied entre le parc et la Promenade d’Herbens. Distance et durée calculées pour le parcours piéton."
+    },
+    {
+      "id": "track-3",
+      "fromStepId": "step-3",
+      "toStepId": "step-4",
+      "mode": "walk",
+      "distanceKm": 1.13,
+      "durationMin": 13,
+      "description": "Cheminement à pied vers les abords de la base nautique. Distance et durée calculées pour le parcours piéton."
+    },
+    {
+      "id": "track-4",
+      "fromStepId": "step-4",
+      "toStepId": "step-5",
+      "mode": "walk",
+      "distanceKm": 1.41,
+      "durationMin": 17,
+      "description": "Retour à pied vers le secteur du Rontet. Distance et durée calculées pour le parcours piéton."
+    }
+  ]
 }
- </script>
+</script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -7215,7 +7227,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  speed: Number.isFinite(pos.coords.speed) ? pos.coords.speed : null,
  heading: Number.isFinite(pos.coords.heading) && pos.coords.heading >= 0 ? pos.coords.heading : null
  };
- if (typeof jvHeading !== "undefined" && jvFollowHeading && gpsCurrentPos.heading !== null && (gpsCurrentPos.speed || 0) > 0.8) jvHeading = gpsCurrentPos.heading;
  if (typeof jvMap !== "undefined" && document.body.classList.contains("jv-on") && !jvMap.user) {
    if (typeof jvIsNavigationActive === "function" && jvIsNavigationActive()) jvUpdateNavigationCamera();
    else { const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng); jvMap.x = wp[0]; jvMap.y = wp[1]; jvSchedule(); }
@@ -7227,6 +7238,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  state.gpsTrailPoints = state.gpsTrailPoints.slice(-400);
  saveState();
  }
+ if (typeof jvRecordActualPosition === "function") jvRecordActualPosition();
 
  const nextEntry = getNextSequenceEntry();
  if (state.trackingActive && nextEntry && nextEntry.type === "track") {
@@ -7235,22 +7247,34 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  const toStep = ROADBOOK_CONFIG.steps.find((s) => s.id === nextEntry.item.toStepId);
  if (toStep && typeof toStep.lat === "number" && typeof toStep.lng === "number") {
  const distM = haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, toStep.lat, toStep.lng);
- if (distM <= 45) {
+ const gpsAcc = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 999;
+ const arrivalRadius = Math.max(30, Math.min(50, gpsAcc * 1.5));
  const arrivalKey = `${nextEntry.id}:${toStep.id}`;
+ if (distM <= arrivalRadius && gpsAcc <= 30) {
  window.__jvArrivalNear = window.__jvArrivalNear || {};
- window.__jvArrivalNear[arrivalKey] = (window.__jvArrivalNear[arrivalKey] || 0) + 1;
- if (window.__jvArrivalNear[arrivalKey] >= 2 && !window.__jvArrivalPromptOpen && document.body.classList.contains("jv-on")) {
+ const nowArrival = Date.now();
+ const nearState = window.__jvArrivalNear[arrivalKey] || { count: 0, firstAt: nowArrival, lastAt: 0 };
+ if (!nearState.lastAt || nowArrival - nearState.lastAt >= 1800) nearState.count++;
+ nearState.lastAt = nowArrival;
+ if (nearState.count === 1) nearState.firstAt = nowArrival;
+ window.__jvArrivalNear[arrivalKey] = nearState;
+ if (nearState.count >= 3 && nowArrival - nearState.firstAt >= 6000 && !window.__jvArrivalPromptOpen && document.body.classList.contains("jv-on")) {
  window.__jvArrivalPromptOpen = true;
  setTimeout(() => {
- const accept = window.confirm(`Vous semblez être arrivé à « ${toStep.title} » (${Math.round(distM)} m).
+ const current = getNextSequenceEntry();
+ const stillCurrent = state.trackingActive && current && current.type === "track" && current.item && nextEntry.item && current.item.id === nextEntry.item.id;
+ const latestAcc = gpsCurrentPos && Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 999;
+ const latestDist = gpsCurrentPos ? haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, toStep.lat, toStep.lng) : Infinity;
+ const stillNear = stillCurrent && latestAcc <= 30 && latestDist <= Math.max(30, Math.min(50, latestAcc * 1.5));
+ const accept = stillNear && window.confirm(`Vous semblez être arrivé à « ${toStep.title} » (${Math.round(latestDist)} m).
 
 Confirmer l’arrivée et passer à l’étape suivante ?`);
  window.__jvArrivalPromptOpen = false;
  if (accept) validateNextSequenceEntry(`Arrivée confirmée à ${toStep.title}`, true);
- window.__jvArrivalNear[arrivalKey] = 0;
+ if (window.__jvArrivalNear) window.__jvArrivalNear[arrivalKey] = { count: 0, firstAt: Date.now(), lastAt: 0 };
  }, 80);
  }
- } else { if (window.__jvArrivalNear) window.__jvArrivalNear[`${nextEntry.id}:${toStep.id}`] = 0; }
+ } else { if (window.__jvArrivalNear) window.__jvArrivalNear[arrivalKey] = { count: 0, firstAt: Date.now(), lastAt: 0 }; }
  if (opt.hasTransit && isAboard) {
  const alightTarget = getAlightTargetForTrack(nextEntry.item, opt);
  if (alightTarget && alightTarget.isBusAlight) {
@@ -14725,7 +14749,7 @@ let overviewSat = false;
   // Horaires du plan d'origine : même moteur, hors suivi et sans étape validée (état restauré aussitôt).
   const jvPt = (deg, r) => [150 + r * Math.sin(deg * Math.PI / 180), 150 - r * Math.cos(deg * Math.PI / 180)].map((v) => v.toFixed(1)).join(" ");
   const jvArc = (a, b, r) => `M ${jvPt(a, r)} A ${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${jvPt(b, r)}`;
-  let jvDragging = false, jvTimer = null;
+  let jvDragging = false, jvTimer = null, jvDetailsOpen = false;
 
   // Compte à rebours : temps restant sur place ou sur le trajet en cours.
   function jvCountdown(entry) {
@@ -14790,7 +14814,7 @@ let overviewSat = false;
     const segs = steps.map((s, i) => `<i class="${badIds.has(s.id) ? "bad" : isStepCompleted(s.id) ? "done" : i === hereIdx ? "here" : ""}"${i === hereIdx ? ` style="animation-delay:-${Date.now() % 1800}ms"` : ""}></i>`).join("");
     jvTimer = jvCountdown(entry);
     const center = jvTimer ? '<strong id="jv-count">--:--</strong><span id="jv-countlabel"></span>'
-      : `<strong>${jvClock(now)}</strong><span>${state.trackingActive ? `à ${jvH(ROADBOOK_CONFIG.cityLabel)}` : "départ prévu"}</span>`;
+      : `<strong>${jvClock(now)}</strong><span>${state.trackingActive ? "à Perth" : "départ prévu"}</span>`;
     const pill = !state.trackingActive ? "Prêt" : delay === 0 ? "À l'heure" : (delay > 0 ? "+" : "−") + formatMinutes(Math.abs(delay)) + (delay > 0 ? " retard" : " avance");
 
     const opt = track && getActiveTrackOption(track);
@@ -14813,20 +14837,35 @@ let overviewSat = false;
         <div class="jv-wx">${w ? `<strong>${w.tempC}°</strong><span>☂ ${w.precipProb}%</span>` : "<span>météo —</span>"}</div>
       </header>
       <div class="jv-segs jv-glass" aria-label="Étape ${hereIdx + 1} sur ${steps.length}">${segs}</div>
+      <div class="jv-progress-glass jv-glass" aria-label="Progression de la journée">
+        <div class="jv-progress-label"><span>Journée</span><b>${Math.max(0, Math.min(100, Math.round(steps.filter((s) => isStepCompleted(s.id)).length / Math.max(1, steps.length) * 100)))} %</b></div>
+        <div class="jv-progress-track"><i style="width:${Math.max(0, Math.min(100, Math.round(steps.filter((s) => isStepCompleted(s.id)).length / Math.max(1, steps.length) * 100)))}%"></i></div>
+      </div>
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
           <div class="jv-zoomctl"><button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
-      <div class="jv-pad"><span class="jv-routenote"></span></div>
-      <section class="jv-sheet jv-glass">
+      <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
+      <section class="jv-sheet jv-glass${jvDetailsOpen ? " details-open" : ""}">
         ${bad.length || late ? `<button class="jv-warn" data-jv="more">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Rattraper le retard ?"}</button>` : ""}
-        <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}${chips}</div>
-        <h2 data-jv="open-step" data-id="${jvH(target.id)}">${jvH(target.title)}</h2>
-        ${jvWxAlertsHtml(target, map.get(target.id))}
-        ${opt ? jvBusHtml(track, opt, onRoad) : ""}
-        <p>${mins ? "<b>" + mins + " min</b> · " : ""}Arrivée <b>${at != null ? jvClock(at) : "--"}</b> · étape ${steps.indexOf(target) + 1}/${steps.length}</p>
-        <div class="jv-live-metrics"><span>GPS <b>${jvGpsFresh() ? Math.round(gpsCurrentPos.accuracy || 0) + " m" : "en attente"}</b></span><span>Parcouru <b>${jvGpsDistanceM >= 1000 ? (jvGpsDistanceM / 1000).toFixed(1) + " km" : Math.round(jvGpsDistanceM) + " m"}</b></span><span>Cap <b>${jvHeading == null ? "—" : Math.round(jvHeading) + "°"}</b></span></div>
+        <div class="jv-next-card">
+          <div class="jv-next-heading"><span>${onRoad ? "PROCHAINE ÉTAPE" : "PROCHAIN ARRÊT"}</span><b>${onRoad ? "↗" : "●"}</b></div>
+          <h2 data-jv="open-step" data-id="${jvH(target.id)}">${jvH(target.title)}</h2>
+          <div class="jv-next-meta">
+            ${track && opt ? `<span class="jv-next-mode">${legs.map((l) => modeIconSvg(l.mode)).join("")}</span>` : ""}
+            ${mins ? `<span>${mins} min</span>` : ""}
+            ${track && getEffectiveTrackDurationAndDistance(track, getSeqIndexByTypeAndId("track", track.id), trackStartClockCache.get(track.id)).totalKm > 0 ? `<span>${formatKm(getEffectiveTrackDurationAndDistance(track, getSeqIndexByTypeAndId("track", track.id), trackStartClockCache.get(track.id)).totalKm)}</span>` : ""}
+            <span>Arrivée ${at != null ? jvClock(at) : "--"}</span>
+          </div>
+          ${jvWxAlertsHtml(target, map.get(target.id))}
+        </div>
+        <button type="button" class="jv-details-toggle" data-jv="details" aria-expanded="${jvDetailsOpen ? "true" : "false"}"><span>${jvDetailsOpen ? "Masquer les détails" : "Détails du trajet"}</span><b>${jvDetailsOpen ? "−" : "+"}</b></button>
+        <div class="jv-extra-panel">
+          <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}${chips}</div>
+          ${opt ? jvBusHtml(track, opt, onRoad) : ""}
+          <div class="jv-live-metrics"><span>GPS <b class="jv-gps-quality ${jvGpsQualityLabel().level}" title="${jvGpsQualityLabel().detail}">${jvGpsQualityLabel().text}</b></span><span>Parcouru <b>${jvGpsDistanceM >= 1000 ? (jvGpsDistanceM / 1000).toFixed(1) + " km" : Math.round(jvGpsDistanceM) + " m"}</b></span><span>Écart au tracé <b>${jvDeviationM === null ? "—" : jvDeviationM < 35 ? "sur le tracé" : jvDeviationM + " m"}</b></span><span>Cap <b>${jvHeading == null ? "—" : Math.round(jvHeading) + "°"}</b></span></div>
+        </div>
         <div class="jv-actions">
           ${!state.trackingActive ? '<button class="jv-start" data-jv="start">Démarrer la journée</button>'
             : `<label class="jv-slide"><span>${onRoad ? "Arrivé" : "Je repars"} ››</span><input type="range" min="0" max="100" value="0" aria-label="${onRoad ? "Je suis arrivé" : "Je repars"}"></label>`}
@@ -15043,6 +15082,14 @@ let overviewSat = false;
     saveState(); renderAll();
   }
   const jvGpsFresh = () => state.gpsEnabled && gpsCurrentPos && Date.now() - gpsCurrentPos.timestamp < 60000;
+  function jvGpsQualityLabel() {
+    if (!jvGpsFresh()) return { text: "En attente", level: "off", detail: "Aucune position GPS récente" };
+    const a = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : null;
+    if (a === null) return { text: "Précision inconnue", level: "weak", detail: "Le téléphone ne fournit pas la précision GPS" };
+    if (a <= 12) return { text: `Bonne · ${Math.round(a)} m`, level: "good", detail: "Position GPS suffisamment précise" };
+    if (a <= 30) return { text: `Moyenne · ${Math.round(a)} m`, level: "medium", detail: "Position utilisable, avec une marge d'incertitude" };
+    return { text: `Faible · ${Math.round(a)} m`, level: "weak", detail: "Position imprécise : l'écart au tracé peut être trompeur" };
+  }
 
   // Carte d'un trajet en bus (ou tram, train…) dans le panneau du bas.
   function jvBusHtml(track, opt, onRoad) {
@@ -15100,6 +15147,192 @@ let overviewSat = false;
   let jvFollowHeading = false, jvHeading = null, jvOrientationListening = false, jvLongPressTimer = null, jvLongPressStart = null;
   let jvGpsDistanceM = 0;
   let jvLastNavFix = null, jvNavSpeed = null;
+  // Fusion du cap : GPS prioritaire en déplacement, boussole en secours à faible vitesse.
+  let jvCourseAnchor = null, jvLastGpsHeadingAt = 0, jvLastCompassHeadingAt = 0;
+  let jvHeadingSource = "none";
+  function jvNormalizeHeading(value) { return ((value % 360) + 360) % 360; }
+  function jvSetHeading(target, source) {
+    if (!Number.isFinite(target)) return;
+    target = jvNormalizeHeading(target);
+    if (!Number.isFinite(jvHeading)) { jvHeading = target; jvHeadingSource = source; return; }
+    let delta = ((target - jvHeading + 540) % 360) - 180;
+    // Filtre circulaire : réagit davantage aux vrais virages sans faire osciller la carte.
+    const alpha = Math.abs(delta) > 55 ? 0.42 : Math.abs(delta) > 22 ? 0.32 : 0.22;
+    jvHeading = jvNormalizeHeading(jvHeading + delta * alpha);
+    jvHeadingSource = source;
+  }
+  function jvBearingBetween(a, b) {
+    const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lng - a.lng) * r;
+    return jvNormalizeHeading(Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) * 180 / Math.PI);
+  }
+  // Réduit les redessins GPS parasites à l'arrêt sans ralentir les acquisitions GPS.
+  let jvLastCameraFix = null, jvLastStationaryDraw = 0;
+  // Trace réellement parcourue pendant le tronçon actif (distincte du tracé prévu).
+  let jvActualTrail = [], jvActualTrailTrackId = null, jvDeviationM = null;
+  // Reprise après suspension/fermeture : conserver uniquement le tronçon actif.
+  const JV_NAV_RESUME_KEY = "roadbook-jv-navigation-resume-v1";
+  let jvResumeNoticePending = false;
+  function jvPersistNavigationSession() {
+    try {
+      const entry = getNextSequenceEntry();
+      const trackId = entry && entry.item && entry.item.id;
+      if (!state.trackingActive || !trackId) { localStorage.removeItem(JV_NAV_RESUME_KEY); return; }
+      localStorage.setItem(JV_NAV_RESUME_KEY, JSON.stringify({
+        savedAt: Date.now(), trackId,
+        trail: jvActualTrailTrackId === trackId ? jvActualTrail.slice(-1200) : [],
+        map: { x: jvMap.x, y: jvMap.y, z: jvMap.z },
+        followHeading: Boolean(jvFollowHeading), heading: Number.isFinite(jvHeading) ? jvHeading : null
+      }));
+    } catch (_) {}
+  }
+  function jvRestoreNavigationSession() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(JV_NAV_RESUME_KEY) || "null");
+      const entry = getNextSequenceEntry();
+      const trackId = entry && entry.item && entry.item.id;
+      if (!raw || !state.trackingActive || !trackId || raw.trackId !== trackId || !Array.isArray(raw.trail)) return;
+      // Les données trop anciennes ne sont pas réinjectées dans le suivi courant.
+      if (!Number.isFinite(raw.savedAt) || Date.now() - raw.savedAt > 7 * 24 * 60 * 60 * 1000) return;
+      jvActualTrail = raw.trail.filter(p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng)).slice(-1200);
+      jvActualTrailTrackId = trackId;
+      if (raw.map && Number.isFinite(raw.map.x) && Number.isFinite(raw.map.y)) {
+        jvMap.x = raw.map.x; jvMap.y = raw.map.y;
+        if (Number.isFinite(raw.map.z)) jvMap.z = Math.max(10, Math.min(20, raw.map.z));
+      }
+      if (Number.isFinite(raw.heading)) jvHeading = raw.heading;
+      jvFollowHeading = Boolean(raw.followHeading);
+      jvResumeNoticePending = true;
+    } catch (_) {}
+  }
+  jvRestoreNavigationSession();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { jvPersistNavigationSession(); return; }
+    if (state.trackingActive && state.gpsEnabled) syncGpsWatcher(false);
+    if (jvResumeNoticePending && document.body.classList.contains("jv-on")) {
+      jvResumeNoticePending = false;
+      showGpsToast("Navigation reprise · suivi du tronçon conservé", false);
+    }
+    if (typeof jvSchedule === "function" && document.body.classList.contains("jv-on")) jvSchedule();
+  });
+  window.addEventListener("pagehide", jvPersistNavigationSession);
+  // Sauvegarde périodique pendant le guidage : pagehide n'est pas garanti si Android tue le processus.
+  let jvResumePersistTimer = null;
+  function jvStartResumePersistence() {
+    if (jvResumePersistTimer) return;
+    jvResumePersistTimer = window.setInterval(() => {
+      if (state.trackingActive && document.body.classList.contains("jv-on")) jvPersistNavigationSession();
+    }, 15000);
+  }
+  function jvStopResumePersistence() {
+    if (!jvResumePersistTimer) return;
+    window.clearInterval(jvResumePersistTimer); jvResumePersistTimer = null;
+    jvPersistNavigationSession();
+  }
+  jvStartResumePersistence();
+  window.addEventListener("pageshow", () => {
+    if (state.trackingActive && state.gpsEnabled) syncGpsWatcher(false);
+    if (document.body.classList.contains("jv-on") && typeof jvSchedule === "function") jvSchedule();
+  });
+  document.addEventListener("freeze", jvPersistNavigationSession);
+  document.addEventListener("resume", () => {
+    if (state.trackingActive && state.gpsEnabled) syncGpsWatcher(false);
+    if (document.body.classList.contains("jv-on") && typeof jvSchedule === "function") jvSchedule();
+  });
+  // Alerte de sortie de parcours : seuil temporisé et hystérésis pour éviter les faux positifs GPS.
+  let jvOffRouteSince = 0, jvBackOnRouteSince = 0, jvOffRouteAlert = false, jvOffRouteTrackId = null;
+  function jvResetOffRoute(trackId = null) {
+    jvOffRouteSince = 0; jvBackOnRouteSince = 0; jvOffRouteAlert = false; jvOffRouteTrackId = trackId;
+    const el = document.getElementById("jv-offroute-alert");
+    if (el) { el.hidden = true; el.textContent = ""; }
+  }
+  function jvUpdateGpsStatus() {
+    const el = document.getElementById("jv-gps-status");
+    if (!el) return;
+    if (!jvIsNavigationActive()) { el.hidden = true; el.textContent = ""; return; }
+    const age = gpsCurrentPos && Number.isFinite(gpsCurrentPos.timestamp) ? Date.now() - gpsCurrentPos.timestamp : Infinity;
+    let message = "";
+    if (!state.gpsEnabled) message = "GPS désactivé · active-le pour reprendre le suivi";
+    else if (!gpsCurrentPos) message = "En attente du signal GPS";
+    else if (age > 60000) message = "Signal GPS perdu · recherche de position";
+    else if (age > 20000) message = "Signal GPS faible · position ancienne";
+    if (!message && gpsCurrentPos && Number.isFinite(gpsCurrentPos.accuracy)) {
+      const a = gpsCurrentPos.accuracy;
+      if (a > 35) message = `Précision GPS faible · ±${Math.round(a)} m`;
+      else if (a > 18) message = `Précision GPS moyenne · ±${Math.round(a)} m`;
+    }
+    if (!message) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = message;
+  }
+  function jvUpdateOffRouteState(d) {
+    const el = document.getElementById("jv-offroute-alert");
+    const trackId = d && d.track && d.track.id || null;
+    if (trackId !== jvOffRouteTrackId) jvResetOffRoute(trackId);
+    if (!jvIsNavigationActive()) { jvResetOffRoute(trackId); return; }
+    const accuracy = gpsCurrentPos && Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 999;
+    const reliable = jvGpsFresh() && accuracy <= 35 && d && d.exact && jvDeviationM !== null;
+    if (!reliable) {
+      jvOffRouteSince = 0; jvBackOnRouteSince = 0;
+      if (el && jvOffRouteAlert) { el.hidden = false; el.textContent = "Écart au tracé · position GPS à confirmer"; }
+      return;
+    }
+    const now = Date.now(), deviation = jvDeviationM;
+    const alertThreshold = Math.max(65, accuracy * 1.8);
+    if (deviation >= alertThreshold) {
+      jvBackOnRouteSince = 0;
+      if (!jvOffRouteSince) jvOffRouteSince = now;
+      if (!jvOffRouteAlert && now - jvOffRouteSince >= 12000) jvOffRouteAlert = true;
+    } else if (deviation <= 35) {
+      jvOffRouteSince = 0;
+      if (jvOffRouteAlert) {
+        if (!jvBackOnRouteSince) jvBackOnRouteSince = now;
+        if (now - jvBackOnRouteSince >= 8000) { jvOffRouteAlert = false; jvBackOnRouteSince = 0; }
+      }
+    } else {
+      jvOffRouteSince = 0; jvBackOnRouteSince = 0;
+    }
+    if (el) {
+      el.hidden = !jvOffRouteAlert;
+      el.textContent = jvOffRouteAlert ? `Écart au tracé · ${Math.round(deviation)} m` : "";
+    }
+  }
+  function jvRecordActualPosition() {
+    if (!jvIsNavigationActive() || !jvGpsFresh() || !gpsCurrentPos) return;
+    // Ne pas dessiner une trace prétendument précise à partir de fixes GPS médiocres.
+    const accuracy = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 999;
+    if (accuracy > 35) return;
+    const entry = getNextSequenceEntry(), trackId = entry && entry.item && entry.item.id;
+    if (!trackId) return;
+    if (jvActualTrailTrackId !== trackId) { jvActualTrailTrackId = trackId; jvActualTrail = []; jvDeviationM = null; jvResetOffRoute(trackId); }
+    const last = jvActualTrail[jvActualTrail.length - 1];
+    const nowFix = Number.isFinite(gpsCurrentPos.timestamp) ? gpsCurrentPos.timestamp : Date.now();
+    if (last) {
+      const jumpM = haversineDistanceMeters(last.lat, last.lng, gpsCurrentPos.lat, gpsCurrentPos.lng);
+      const dtS = Number.isFinite(last.t) ? Math.max(0.5, (nowFix - last.t) / 1000) : 5;
+      const reportedSpeed = Number.isFinite(gpsCurrentPos.speed) && gpsCurrentPos.speed >= 0 ? gpsCurrentPos.speed : null;
+      const plausibleM = Math.max(35, (reportedSpeed !== null ? reportedSpeed * dtS * 2.2 : 0) + accuracy * 1.5);
+      if (jumpM > plausibleM && dtS < 30) return;
+      if (jumpM < 5) return;
+    }
+    jvActualTrail.push({ lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: nowFix });
+    if (jvActualTrail.length > 1200) jvActualTrail = jvActualTrail.slice(-1200);
+    jvPersistNavigationSession();
+  }
+  function jvMeasureDeviation(d, xy) {
+    if (!jvGpsFresh() || !gpsCurrentPos || (Number.isFinite(gpsCurrentPos.accuracy) && gpsCurrentPos.accuracy > 50) || !d || !d.lines || !d.lines.length) return null;
+    const p = xy(jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng)); let best = Infinity;
+    for (const line of d.lines) {
+      const pts = line.world.map(xy);
+      for (let i=1;i<pts.length;i++) {
+        const a=pts[i-1], b=pts[i], dx=b[0]-a[0], dy=b[1]-a[1], den=dx*dx+dy*dy;
+        const t=den ? Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)) : 0;
+        best=Math.min(best,Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy)));
+      }
+    }
+    if (!Number.isFinite(best)) return null;
+    const metersPerPixel = 156543.03392 * Math.cos(gpsCurrentPos.lat*Math.PI/180) / (256 * Math.pow(2,jvMap.z));
+    return Math.max(0, Math.round(best * metersPerPixel));
+  }
   function jvUpdateGpsDistance() {
     const pts = Array.isArray(state.gpsTrailPoints) ? state.gpsTrailPoints : []; let total = 0;
     for (let i = 1; i < pts.length; i++) total += haversineDistanceMeters(pts[i-1].lat, pts[i-1].lng, pts[i].lat, pts[i].lng);
@@ -15110,10 +15343,20 @@ let overviewSat = false;
     const begin = () => {
       jvOrientationListening = true;
       const readCompass = (e) => {
-        if (jvNavSpeed !== null && jvNavSpeed > 0.8) return;
-        const h = Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading
+        const speed = jvNavSpeed;
+        // La boussole ne remplace pas un cap GPS récent et fiable à vitesse élevée.
+        if (speed !== null && speed > 2.2 && Date.now() - jvLastGpsHeadingAt < 5000) return;
+        let h = Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading
           : (e.absolute && Number.isFinite(e.alpha) ? (360 - e.alpha + 360) % 360 : null);
-        if (h !== null) { jvHeading = h; if (jvFollowHeading) jvSchedule(); }
+        if (h !== null && Number.isFinite(h)) {
+          jvLastCompassHeadingAt = Date.now();
+          // À pied ou à l'arrêt, le compas aide à conserver une orientation stable
+          // pendant que le GPS calcule un nouveau cap sur plusieurs mètres.
+          if (speed === null || speed < 2.2 || Date.now() - jvLastGpsHeadingAt > 5000) {
+            jvSetHeading(h, "compass");
+            if (jvFollowHeading) jvSchedule();
+          }
+        }
       };
       addEventListener("deviceorientation", readCompass, true);
       addEventListener("deviceorientationabsolute", readCompass, true);
@@ -15146,27 +15389,65 @@ let overviewSat = false;
     if (jvLastNavFix) {
       const dt = (now - jvLastNavFix.t) / 1000;
       const moved = haversineDistanceMeters(jvLastNavFix.lat, jvLastNavFix.lng, gpsCurrentPos.lat, gpsCurrentPos.lng);
-      if (speed === null && dt >= 1 && dt <= 20 && moved >= 3 && (gpsCurrentPos.accuracy || 0) <= 60) speed = Math.min(60, moved / dt);
-      if (moved >= 4 && (speed === null || speed > 0.8)) {
-        const a1 = jvLastNavFix.lat * Math.PI / 180, a2 = gpsCurrentPos.lat * Math.PI / 180;
-        const dl = (gpsCurrentPos.lng - jvLastNavFix.lng) * Math.PI / 180;
-        const course = (Math.atan2(Math.sin(dl) * Math.cos(a2), Math.cos(a1) * Math.sin(a2) - Math.sin(a1) * Math.cos(a2) * Math.cos(dl)) * 180 / Math.PI + 360) % 360;
-        if (gpsCurrentPos.heading === null) jvHeading = course;
-      }
+      if (speed === null && dt >= 1 && dt <= 20 && moved >= 3 && (gpsCurrentPos.accuracy || 0) <= 45) speed = Math.min(60, moved / dt);
     }
     jvLastNavFix = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
     if (speed !== null) jvNavSpeed = jvNavSpeed === null ? speed : jvNavSpeed * 0.55 + speed * 0.45;
-    const effectiveSpeed = speed === null ? jvNavSpeed : jvNavSpeed;
+    const effectiveSpeed = jvNavSpeed;
     const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng);
-    jvMap.x += (wp[0] - jvMap.x) * 0.42;
-    jvMap.y += (wp[1] - jvMap.y) * 0.42;
-    jvMap.z += (jvAutoZoomForSpeed(effectiveSpeed) - jvMap.z) * 0.22;
-    if (gpsCurrentPos.heading !== null && (effectiveSpeed || 0) > 0.8) jvHeading = gpsCurrentPos.heading;
+    const cameraMoved = jvLastCameraFix
+      ? haversineDistanceMeters(jvLastCameraFix.lat, jvLastCameraFix.lng, gpsCurrentPos.lat, gpsCurrentPos.lng)
+      : Infinity;
+    const gpsAccuracy = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 7;
+    const stationaryRadius = Math.max(5, Math.min(12, gpsAccuracy * 0.8));
+    const nearlyStopped = (effectiveSpeed === null || effectiveSpeed < 0.7) && cameraMoved < stationaryRadius;
+    if (!nearlyStopped) {
+      jvMap.x += (wp[0] - jvMap.x) * 0.42;
+      jvMap.y += (wp[1] - jvMap.y) * 0.42;
+      const targetZoom = jvAutoZoomForSpeed(effectiveSpeed);
+      if (Math.abs(targetZoom - jvMap.z) > 0.04) jvMap.z += (targetZoom - jvMap.z) * 0.22;
+      jvLastCameraFix = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng };
+      jvLastStationaryDraw = 0;
+    }
+    const accuracy = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 99;
+    if (gpsCurrentPos.heading !== null && (effectiveSpeed || 0) > 1.0 && accuracy <= 40) {
+      jvLastGpsHeadingAt = Date.now();
+      jvSetHeading(gpsCurrentPos.heading, "gps");
+      jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+    } else if ((effectiveSpeed || 0) > 0.9 && accuracy <= 35) {
+      // Cap calculé sur une base glissante de 7 m : évite le défaut précédent
+      // où chaque petite mise à jour GPS réinitialisait la distance avant calcul.
+      if (!jvCourseAnchor) jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+      const baseline = haversineDistanceMeters(jvCourseAnchor.lat, jvCourseAnchor.lng, gpsCurrentPos.lat, gpsCurrentPos.lng);
+      const elapsed = (now - jvCourseAnchor.t) / 1000;
+      if (baseline >= 7 && elapsed >= 1 && elapsed <= 35) {
+        jvSetHeading(jvBearingBetween(jvCourseAnchor, gpsCurrentPos), "course");
+        jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+      } else if (elapsed > 35 || baseline > 30) {
+        jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+      }
+    } else if ((effectiveSpeed || 0) < 0.5) {
+      jvCourseAnchor = { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: now };
+    }
+    if (jvIsNavigationActive()) jvPersistNavigationSession();
     if (jvHeading !== null) jvFollowHeading = true;
-    jvSchedule();
+    // À l'arrêt, rafraîchit encore périodiquement la précision et l'état GPS,
+    // mais évite un rendu complet à chaque micro-variation de coordonnées.
+    if (!nearlyStopped || Date.now() - jvLastStationaryDraw >= 3000) {
+      jvLastStationaryDraw = Date.now();
+      jvSchedule();
+    }
   }
   function jvActivateNavigationMode() {
+    const active = getNextSequenceEntry();
+    const activeId = active && active.item && active.item.id;
+    if (activeId && activeId !== jvActualTrailTrackId) { jvActualTrailTrackId = activeId; jvActualTrail = []; jvDeviationM = null; }
+    if (jvGpsFresh()) jvRecordActualPosition();
     jvMap.user = false;
+    jvLastCameraFix = jvGpsFresh() ? { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng } : null;
+    jvCourseAnchor = jvGpsFresh() ? { lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: Date.now() } : null;
+    jvLastGpsHeadingAt = 0;
+    jvLastStationaryDraw = 0;
     if (jvGpsFresh()) {
       const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng);
       jvMap.x = wp[0]; jvMap.y = wp[1]; jvMap.z = jvAutoZoomForSpeed(jvNavSpeed !== null ? jvNavSpeed : gpsCurrentPos.speed);
@@ -15494,8 +15775,22 @@ let overviewSat = false;
         svg += `<circle class="wave" cx="${e[0]}" cy="${e[1]}" r="12"/><path class="pin" d="M${e[0]} ${e[1]} c-6 -10 -13 -15 -13 -23 a13 13 0 1 1 26 0 c0 8 -7 13 -13 23z"/><circle fill="#fff" cx="${e[0]}" cy="${e[1] - 23}" r="4.5"/>`;
       }
     }
+    if (jvIsNavigationActive() && jvActualTrailTrackId && jvActualTrail.length > 1) {
+      const actualPath = "M" + jvActualTrail.map(q => stepXY(q).join(" ")).join(" L");
+      svg += `<path class="jv-actual-trace" d="${actualPath}"/>`;
+    }
+    jvDeviationM = jvIsNavigationActive() ? jvMeasureDeviation(d, xy) : null;
+    jvUpdateGpsStatus();
+    jvUpdateOffRouteState(d);
     if (jvGpsFresh()) {
       const p = stepXY(gpsCurrentPos);
+      // Cercle de précision : visualise l'incertitude autour de la position GPS.
+      const gpsAccuracy = Number.isFinite(gpsCurrentPos.accuracy) ? gpsCurrentPos.accuracy : 0;
+      if (gpsAccuracy > 0) {
+        const mpp = 156543.03392 * Math.cos(gpsCurrentPos.lat * Math.PI / 180) / (256 * Math.pow(2, jvMap.z));
+        const accuracyRadius = Math.max(7, Math.min(90, gpsAccuracy / Math.max(mpp, 0.01)));
+        svg += `<circle class="gps-accuracy" cx="${p[0]}" cy="${p[1]}" r="${accuracyRadius.toFixed(1)}"/>`;
+      }
       if (jvIsNavigationActive() && jvHeading !== null) {
         svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction" transform="translate(${p[0]} ${p[1]}) rotate(${jvHeading})"><path d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
       } else svg += `<circle class="gps" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
@@ -15509,6 +15804,7 @@ let overviewSat = false;
     if (note) note.textContent = [
       d.approx && !jvAll ? "Arrêts placés approximativement" : "",
       d.exact ? "" : navigator.onLine === false ? "Tracé à vol d'oiseau (non enregistré)" : "Tracé approximatif",
+      navigator.onLine === false ? "Hors connexion · seules les tuiles déjà téléchargées sont visibles" : "",
       !jvRainOn ? "" : navigator.onLine === false ? "Radar indisponible hors ligne" : rainFrame ? "Radar de " + new Date(rainFrame.time * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "Radar en attente",
       mapCredit()
     ].filter(Boolean).join(" · ");
@@ -15814,6 +16110,7 @@ let overviewSat = false;
       rebaseInitialTotal(before); saveState(); renderAll();
     }
     else if (a === "more") jvRoot.querySelector(".jv-screen").nextElementSibling.scrollIntoView({ behavior: "smooth" });
+    else if (a === "details") { jvDetailsOpen = !jvDetailsOpen; jvRender(); }
     else if (a === "fit") { jvMap.user = false; if (jvGpsFresh()) { const p = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng); jvMap.x = p[0]; jvMap.y = p[1]; jvMap.z = jvIsNavigationActive() ? jvAutoZoomForSpeed(jvNavSpeed !== null ? jvNavSpeed : gpsCurrentPos.speed) : Math.max(jvMap.z, 16); } jvRefreshRoute(); }
     else if (a === "addstop") { if (jvGpsFresh()) jvAddCustomStop(gpsCurrentPos.lat, gpsCurrentPos.lng); else alert("Activez le GPS ou faites un appui long sur la carte pour choisir l’emplacement."); }
     else if (a === "deletecustom") { if (jvAll && jvView === "jour" && !jvFamilyOnly) jvDeleteCustomStop(id); }
