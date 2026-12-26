@@ -4324,6 +4324,8 @@
   #jv .jv-tiles .jv-altbubble rect{fill:#fff;stroke:#4b5563;stroke-width:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
   #jv .jv-tiles .jv-altbubble text{fill:#111;font:800 12.5px system-ui,sans-serif;text-anchor:middle}
 
+  #jv .jv-tiles path.alt{stroke:#5b6472;stroke-width:calc(10px * max(var(--rk,1),.75));stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;animation:none}
+
   /* V215 : commandes et étiquettes alignées au bord droit dans Navigation */
   #jv .jv-side{margin-left:auto;margin-right:-6px;align-items:flex-end;text-align:right;}
   #jv .jv-zoomctl{right:0;align-items:flex-end;}
@@ -15598,7 +15600,7 @@ let overviewSat = false;
           </div>
           ${jvWxAlertsHtml(target, map.get(target.id))}
         </div>`}
-        ${jvOptionRowHtml(track, opt, at, onRoad && state.trackingActive && !jvWaitMove && !jvOptOpen && !jvNavFull)}
+        ${onRoad && state.trackingActive ? jvOptionRowHtml(track, opt, at, !jvWaitMove && !jvOptOpen && !jvNavFull) : ""}
         <button type="button" class="jv-details-toggle" data-jv="details" aria-expanded="${jvDetailsOpen ? "true" : "false"}"><span>${jvDetailsOpen ? "Masquer les détails" : atStep ? "Infos de l’étape" : "Détails du trajet"}</span><b>${jvDetailsOpen ? "−" : "+"}</b></button>
         <div class="jv-extra-panel">${atStep ? jvHereMoreHtml(here) : `
           <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}</div>
@@ -16603,7 +16605,7 @@ let overviewSat = false;
       const icon = { walk: "🚶", bike: "🚲", bus: "🚌", tram: "🚊", metro: "🚇", train: "🚆", boat: "⛴", car: "🚗", taxi: "🚕" }[mode] || "↗";
       const text = icon + " " + (diff ? Math.abs(diff) + (diff < 0 ? " min de moins" : " min de plus") : "même durée");
       const w = text.length * 7.4 + 18;
-      return `<g class="jv-altbubble" data-jv-opt-marker="${jvH(o.id)}" data-track="${jvH(d.track.id)}" transform="translate(${m[0].toFixed(1)} ${m[1].toFixed(1)})"><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16"/><text y="4.5">${jvH(text)}</text></g>`;
+      return `<g class="jv-altbubble" data-jv-opt-marker="${jvH(o.id)}" data-track="${jvH(d.track.id)}" transform="translate(${m[0].toFixed(1)} ${(Math.min(m[1], ...used.map((q) => q[1])) - 58).toFixed(1)})"><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16"/><text y="4.5">${jvH(text)}</text></g>`;
     }).join("");
   }
   function jvChooseOption(trackId, optId) {
@@ -16834,7 +16836,7 @@ let overviewSat = false;
       const actualPath = "M" + jvActualTrail.map(q => stepXY(q).join(" ")).join(" L");
       svg += `<path class="jv-actual-trace" d="${actualPath}"/>`;
     }
-    if (!jvIsNavigationActive() || jvWaitMove) svg += jvAltBubblesSvg(d, xy);
+    if (jvIsNavigationActive() && jvWaitMove) svg += jvAltBubblesSvg(d, xy);
     jvDeviationM = jvIsNavigationActive() ? jvMeasureDeviation(d, xy) : null;
     jvUpdateGpsStatus();
     jvUpdateOffRouteState(d);
