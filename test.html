@@ -4219,7 +4219,8 @@
   #jv .jv-tiles .stoplbl.mid{font-size:11.5px;font-weight:700}
   #jv .jv-tiles .gps-accuracy{fill:#2f7bff;fill-opacity:.09;stroke:#2f7bff;stroke-opacity:.42;stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none}
   #jv .jv-tiles .gps-halo{fill:#2f7bff;opacity:.18;stroke:#2f7bff;stroke-width:1.5}
-  #jv .jv-tiles .gps-direction path{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+  #jv .jv-tiles .gps-direction .gps-view-cone{fill:#2f7bff;fill-opacity:.24;stroke:#1769ff;stroke-opacity:.55;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+  #jv .jv-tiles .gps-direction .gps-view-arrow{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
   #jv .jv-tiles .gps-direction circle{fill:#fff;stroke:#1769ff;stroke-width:2}
   #jv .jv-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
   #jv .jv-strip span{display:flex;align-items:center;gap:4px;border-radius:99px;padding:4px 9px;font-size:13px;font-weight:800;color:#fff;background:var(--mc);border:2px solid var(--mc)}
@@ -4805,177 +4806,7 @@
  -->
  <!-- ====================================================================== -->
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
-<script id="roadbook-config-json" type="application/json">
-{
-  "dayId": "meyzieu-2026-12-26",
-  "isoDate": "2026-12-26",
-  "dateLabel": "Samedi 26 décembre 2026",
-  "cityLabel": "Meyzieu — secteur Le Rontet",
-  "timezone": "Europe/Paris",
-  "hotelName": "Départ — secteur Le Rontet",
-  "navigation": {
-    "app": ""
-  },
-  "map": {
-    "cartoKey": "",
-    "tileUrls": [
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
-    ],
-    "subdomains": [
-      "a",
-      "b",
-      "c"
-    ],
-    "lightStyle": true,
-    "zoomMin": 0.75,
-    "zoomMinOverview": 0.3,
-    "zoomMinHike": 0.3,
-    "zoomMax": 16,
-    "zoomStepFactor": 1.3,
-    "hideStepLinkInZoomMode": true,
-    "zoomDetailBgColor": "#0f172a",
-    "zoomDetailBorderColor": "#7dd3fc",
-    "zoomDetailTextColor": "#ffffff",
-    "trackingCompletedStepColor": "#64748b",
-    "trackingCompletedStepTextColor": "#f8fafc",
-    "trackingCompletedRouteColor": "#64748b",
-    "trackingHideRouteToCompletedStep": true
-  },
-  "transit": {
-    "waitFactor": 0.5
-  },
-  "hotelServices": [],
-  "airportCoords": {},
-  "flights": [],
-  "steps": [
-    {
-      "id": "step-1",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Départ libre"
-      },
-      "order": 1,
-      "title": "Départ — secteur Le Rontet",
-      "subtitle": "Position de départ de cet exemple de balade",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Départ de la promenade à pied depuis le secteur du Rontet. Le point est un repère de départ GPS et peut être ajusté dans le JSON.",
-      "notes": "Lancer le guidage à pied depuis ce point."
-    },
-    {
-      "id": "step-2",
-      "openingHours": {
-        "label": "Espace extérieur — accès à vérifier sur place"
-      },
-      "order": 2,
-      "title": "Parc du Grand Large",
-      "subtitle": "Première halte au bord du plan d’eau",
-      "visitDurationMin": 10,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.78835,
-      "lng": 4.99098,
-      "summary": "Petit arrêt dans l’espace vert du Grand Large, pour profiter du cadre au bord de l’eau.",
-      "info": "Parc situé à Meyzieu, au bord du plan d’eau du Grand Large.",
-      "important": "Rester sur les cheminements piétons et partager les passages avec les cyclistes.",
-      "fare": "Gratuit"
-    },
-    {
-      "id": "step-3",
-      "openingHours": {
-        "label": "Promenade extérieure — accès à vérifier sur place"
-      },
-      "order": 3,
-      "title": "Promenade d’Herbens",
-      "subtitle": "Cheminement paysager le long du Grand Large",
-      "visitDurationMin": 10,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.79314,
-      "lng": 4.99038,
-      "summary": "Promenade paysagère propice à une pause et à une marche tranquille près du canal et du plan d’eau.",
-      "important": "Attention à la cohabitation avec les vélos sur les portions partagées.",
-      "fare": "Gratuit"
-    },
-    {
-      "id": "step-4",
-      "openingHours": {
-        "label": "Abords extérieurs — accès aux installations selon horaires"
-      },
-      "order": 4,
-      "title": "Bord du Grand Large — secteur base nautique",
-      "subtitle": "Dernier point de découverte avant le retour",
-      "visitDurationMin": 10,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.78425,
-      "lng": 4.99028,
-      "summary": "Point de repère au bord du plan d’eau, à proximité de la base nautique municipale.",
-      "important": "Le point correspond aux abords du site : ne pas entrer dans les installations sportives sans autorisation.",
-      "fare": "Accès aux espaces extérieurs selon les aménagements disponibles"
-    },
-    {
-      "id": "step-5",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Fin de la balade"
-      },
-      "order": 5,
-      "title": "Retour au départ — secteur Le Rontet",
-      "subtitle": "Fin de la petite boucle à pied",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Retour au point de départ de la balade."
-    }
-  ],
-  "tracks": [
-    {
-      "id": "track-1",
-      "fromStepId": "step-1",
-      "toStepId": "step-2",
-      "mode": "walk",
-      "distanceKm": 1.48,
-      "durationMin": 17,
-      "description": "Marche du secteur Le Rontet vers le Parc du Grand Large. Distance et durée calculées pour le parcours piéton."
-    },
-    {
-      "id": "track-2",
-      "fromStepId": "step-2",
-      "toStepId": "step-3",
-      "mode": "walk",
-      "distanceKm": 0.88,
-      "durationMin": 10,
-      "description": "Promenade à pied entre le parc et la Promenade d’Herbens. Distance et durée calculées pour le parcours piéton."
-    },
-    {
-      "id": "track-3",
-      "fromStepId": "step-3",
-      "toStepId": "step-4",
-      "mode": "walk",
-      "distanceKm": 1.13,
-      "durationMin": 13,
-      "description": "Cheminement à pied vers les abords de la base nautique. Distance et durée calculées pour le parcours piéton."
-    },
-    {
-      "id": "track-4",
-      "fromStepId": "step-4",
-      "toStepId": "step-5",
-      "mode": "walk",
-      "distanceKm": 1.41,
-      "durationMin": 17,
-      "description": "Retour à pied vers le secteur du Rontet. Distance et durée calculées pour le parcours piéton."
-    }
-  ]
-}
-</script>
+<script id="roadbook-config-json" type="application/json">{"dayId":"test-navigation-meyzieu-2026-12-26","isoDate":"2026-12-26","dateLabel":"Test navigation — 26 décembre","cityLabel":"Meyzieu","timezone":"Europe/Paris","hotelName":"Départ depuis votre position","navigation":{"app":""},"map":{"cartoKey":"","tileUrls":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png","https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png","https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"],"subdomains":["a","b","c"],"lightStyle":true,"zoomMin":0.75,"zoomMinOverview":0.3,"zoomMinHike":0.3,"zoomMax":16,"zoomStepFactor":1.3,"hideStepLinkInZoomMode":true,"zoomDetailBgColor":"#0f172a","zoomDetailBorderColor":"#7dd3fc","zoomDetailTextColor":"#ffffff","trackingCompletedStepColor":"#64748b","trackingCompletedStepTextColor":"#f8fafc","trackingCompletedRouteColor":"#64748b","trackingHideRouteToCompletedStep":true},"transit":{"waitFactor":0.5},"hotelServices":[],"airportCoords":{},"flights":[],"steps":[{"id":"step-1","order":1,"title":"Départ — votre position","subtitle":"Point de départ du test GPS","visitDurationMin":0,"isHotel":true,"countsAsStep":false,"lat":45.7815,"lng":5.00016,"summary":"Départ du parcours de test à proximité de votre position actuelle, dans le secteur de la rue Maryse Hilsz à Meyzieu.","notes":"Le GPS du téléphone reste la référence pour votre position réelle pendant le guidage."},{"id":"step-2","order":2,"title":"Étape test 1 — Allée Raymonde de Laroche","subtitle":"Premier point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.78154,"lng":5.001274,"summary":"Point de passage fictif pour tester le suivi GPS, l'orientation de la carte et le cône de direction.","notes":"Point de test uniquement."},{"id":"step-3","order":3,"title":"Étape test 2 — Impasse des Calabres","subtitle":"Deuxième point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.783108,"lng":5.000583,"summary":"Deuxième point de test, situé à proximité du premier.","notes":"Point de test uniquement."},{"id":"step-4","order":4,"title":"Étape test 3 — Boucle de retour","subtitle":"Dernier point de passage","visitDurationMin":1,"isHotel":false,"countsAsStep":true,"lat":45.7825,"lng":4.9996,"summary":"Dernier point fictif du petit circuit de navigation.","notes":"Point de test uniquement."}],"tracks":[{"id":"track-1","fromStepId":"step-1","toStepId":"step-2","mode":"walk","distanceKm":0.755,"durationMin":9,"description":"Marche vers l'allée Raymonde de Laroche."},{"id":"track-2","fromStepId":"step-2","toStepId":"step-3","mode":"walk","distanceKm":0.417,"durationMin":5,"description":"Liaison vers l'impasse des Calabres."},{"id":"track-3","fromStepId":"step-3","toStepId":"step-4","mode":"walk","distanceKm":0.276,"durationMin":3,"description":"Retour vers le point final du test."}]}</script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -15144,7 +14975,7 @@ let overviewSat = false;
 
   // ----- Vue de la carte -----
   const jvMap = { node: null, key: "", user: false, z: 16, x: 0.5, y: 0.5, W: 0, H: 0, data: null, frame: 0 };
-  let jvFollowHeading = false, jvHeading = null, jvOrientationListening = false, jvLongPressTimer = null, jvLongPressStart = null;
+  let jvFollowHeading = false, jvHeading = null, jvHeadingUnwrapped = null, jvOrientationListening = false, jvLongPressTimer = null, jvLongPressStart = null;
   let jvGpsDistanceM = 0;
   let jvLastNavFix = null, jvNavSpeed = null;
   // Fusion du cap : GPS prioritaire en déplacement, boussole en secours à faible vitesse.
@@ -15154,11 +14985,17 @@ let overviewSat = false;
   function jvSetHeading(target, source) {
     if (!Number.isFinite(target)) return;
     target = jvNormalizeHeading(target);
-    if (!Number.isFinite(jvHeading)) { jvHeading = target; jvHeadingSource = source; return; }
+    if (!Number.isFinite(jvHeading)) {
+      jvHeading = target; jvHeadingUnwrapped = target; jvHeadingSource = source; return;
+    }
+    // Toujours choisir le plus petit écart angulaire, y compris au passage 359° → 0°.
+    // L'angle non normalisé évite aussi que la rotation CSS reparte dans l'autre sens.
     let delta = ((target - jvHeading + 540) % 360) - 180;
-    // Filtre circulaire : réagit davantage aux vrais virages sans faire osciller la carte.
+    if (Math.abs(Math.abs(delta) - 180) < 0.0001) delta = jvHeadingSource === source ? delta : -delta;
     const alpha = Math.abs(delta) > 55 ? 0.42 : Math.abs(delta) > 22 ? 0.32 : 0.22;
-    jvHeading = jvNormalizeHeading(jvHeading + delta * alpha);
+    const step = delta * alpha;
+    jvHeadingUnwrapped = (Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading) + step;
+    jvHeading = jvNormalizeHeading(jvHeading + step);
     jvHeadingSource = source;
   }
   function jvBearingBetween(a, b) {
@@ -15199,7 +15036,7 @@ let overviewSat = false;
         jvMap.x = raw.map.x; jvMap.y = raw.map.y;
         if (Number.isFinite(raw.map.z)) jvMap.z = Math.max(10, Math.min(20, raw.map.z));
       }
-      if (Number.isFinite(raw.heading)) jvHeading = raw.heading;
+      if (Number.isFinite(raw.heading)) { jvHeading = jvNormalizeHeading(raw.heading); jvHeadingUnwrapped = jvHeading; }
       jvFollowHeading = Boolean(raw.followHeading);
       jvResumeNoticePending = true;
     } catch (_) {}
@@ -15450,7 +15287,7 @@ let overviewSat = false;
     jvLastStationaryDraw = 0;
     if (jvGpsFresh()) {
       const wp = jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng);
-      jvMap.x = wp[0]; jvMap.y = wp[1]; jvMap.z = jvAutoZoomForSpeed(jvNavSpeed !== null ? jvNavSpeed : gpsCurrentPos.speed);
+      jvMap.x = wp[0]; jvMap.y = wp[1]; jvMap.z = jvZMax();
     }
     jvStartHeading(true);
     jvSchedule();
@@ -15792,14 +15629,14 @@ let overviewSat = false;
         svg += `<circle class="gps-accuracy" cx="${p[0]}" cy="${p[1]}" r="${accuracyRadius.toFixed(1)}"/>`;
       }
       if (jvIsNavigationActive() && jvHeading !== null) {
-        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction" transform="translate(${p[0]} ${p[1]}) rotate(${jvHeading})"><path d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
+        svg += `<circle class="gps-halo" cx="${p[0]}" cy="${p[1]}" r="17"/><g class="gps-direction" transform="translate(${p[0]} ${p[1]}) rotate(${jvHeading})"><path class="gps-view-cone" d="M0 0 L-30 -66 A72 72 0 0 1 30 -66 Z"/><path class="gps-view-arrow" d="M0 -19 L-8 7 L0 3 L8 7 Z"/><circle cx="0" cy="0" r="6"/></g>`;
       } else svg += `<circle class="gps" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
     }
     node.children[3].setAttribute("width", jvMap.W); node.children[3].setAttribute("height", jvMap.H);
     node.children[3].innerHTML = svg;
     node.style.transformOrigin = `50% ${jvFocusY()}px`;
     node.classList.toggle("is-navigation-active", jvIsNavigationActive());
-    node.style.transform = !jvMap.user && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null ? `rotate(${-jvHeading}deg) scale(1.16)` : "none";
+    node.style.transform = !jvMap.user && jvIsNavigationActive() && jvFollowHeading && jvHeading !== null ? `rotate(${-(Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading)}deg) scale(1.16)` : "none";
     const note = document.querySelector("#jv .jv-routenote");
     if (note) note.textContent = [
       d.approx && !jvAll ? "Arrêts placés approximativement" : "",
