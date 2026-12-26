@@ -16080,17 +16080,14 @@ let overviewSat = false;
     return Boolean(entry && entry.type === "track");
   }
   function jvAutoZoomForSpeed(speed) {
-    // En mode navigation piétonne, garder un cadrage très rapproché.
-    // Le zoom ne recule que lorsque la vitesse augmente réellement.
-    const maxZoom = jvZMax();
-    if (!Number.isFinite(speed) || speed < 0) return maxZoom - 0.35;
+    if (!Number.isFinite(speed) || speed < 0) return 16.4;
     const v = speed;
-    if (v < 0.6) return maxZoom - 0.2;
-    if (v < 2.2) return maxZoom - 0.35;
-    if (v < 6) return maxZoom - 0.8;
-    if (v < 15) return Math.max(16.8, maxZoom - 1.8);
-    if (v < 30) return Math.max(15.8, maxZoom - 2.8);
-    return Math.max(14.8, maxZoom - 3.8);
+    if (v < 0.6) return 17.45;
+    if (v < 2.2) return 17.2;
+    if (v < 6) return 16.7;
+    if (v < 15) return 16.0;
+    if (v < 30) return 15.35;
+    return 14.8;
   }
   function jvUpdateNavigationCamera() {
     if (!jvGpsFresh() || !gpsCurrentPos || jvMap.user) return;
@@ -16299,7 +16296,7 @@ let overviewSat = false;
     const inset = jvInset();
     const top = inset.top, bottom = jvMap.H - inset.bottom;
     const usable = Math.max(100, bottom - top);
-    return jvIsNavigationActive() ? top + usable * 0.64 : top + usable * 0.50;
+    return jvIsNavigationActive() ? top + usable * 0.70 : top + usable * 0.50;
   };
 
   function jvBuildData() {
@@ -16870,45 +16867,19 @@ let overviewSat = false;
 
   addEventListener("resize", () => { if (document.body.classList.contains("jv-on")) jvRender(); });
 
-  // Curseur « glisser pour valider » : fiabilisé pour les contrôles tactiles Android.
-  let jvSwipeCompleting = false;
-  function jvFinishSwipe(input) {
-    if (!input || input.type !== "range" || input.dataset.completed === "1" || jvSwipeCompleting) return;
-    jvDragging = false;
-    if (Number(input.value) < 85) { input.value = 0; return; }
-    jvSwipeCompleting = true;
-    input.dataset.completed = "1";
-    if (navigator.vibrate) navigator.vibrate(40);
-    const valid = validateNextSequenceEntry();
-    if (!valid) {
-      jvView = "detail";
-      jvRender();
-    } else {
-      // Le swipe « Je repars » doit basculer immédiatement sur la caméra GPS,
-      // même si le navigateur Android ne déclenche pas le même ordre d'événements.
-      const next = getNextSequenceEntry();
-      if (state.trackingActive && next && next.type === "track") {
-        jvAll = false;
-        jvMap.user = false;
-        jvActivateNavigationMode();
-      }
-    }
-    setTimeout(() => { jvSwipeCompleting = false; }, 250);
-  }
-  jvRoot.addEventListener("input", (e) => {
-    if (e.target.type === "range") jvDragging = true;
-  });
+  // Curseur « glisser pour valider » : évite les validations involontaires.
+  jvRoot.addEventListener("input", (e) => { if (e.target.type === "range") jvDragging = true; });
   jvRoot.addEventListener("change", (e) => {
-    if (e.target.type === "range") jvFinishSwipe(e.target);
+    if (e.target.type !== "range") return;
+    jvDragging = false;
+    if (Number(e.target.value) < 85) { e.target.value = 0; return; }
+    if (navigator.vibrate) navigator.vibrate(40);
+    if (!validateNextSequenceEntry()) { jvView = "detail"; jvRender(); }
+    else {
+      const next = getNextSequenceEntry();
+      if (state.trackingActive && next && next.type === "track") jvActivateNavigationMode();
+    }
   });
-  const jvCheckSwipeRelease = (e) => {
-    const input = e.target && e.target.closest ? e.target.closest('.jv-slide input[type="range"]') : null;
-    if (!input) return;
-    // Laisse le navigateur finaliser la valeur du curseur avant de la vérifier.
-    setTimeout(() => jvFinishSwipe(input), 0);
-  };
-  jvRoot.addEventListener("pointerup", jvCheckSwipeRelease, true);
-  jvRoot.addEventListener("touchend", jvCheckSwipeRelease, true);
 
  renderAll();
  refreshDynamicRoutes();
