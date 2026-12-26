@@ -4308,12 +4308,6 @@
   #jv .jv-step-popover button.is-danger{background:#991b1b;border-color:#ef4444;}
   #jv .jv-step-popover span{font-size:11px;opacity:.8;}
 
-
-  /* V242 — repères du parcours de test, styles limités à l’onglet Navigation. */
-  #jv .jv-test-pin circle{fill:#fff;stroke:#0b67d1;stroke-width:3;filter:drop-shadow(0 1px 3px #0008)}
-  #jv .jv-test-pin text{font:700 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#0755ad;text-anchor:middle}
-  #jv .jv-test-route-banner{display:block;width:100%;margin:2px 0 5px;padding:5px 8px;border:1px solid rgba(32,115,210,.45);border-radius:8px;background:rgba(15,76,145,.18);color:inherit;font-size:11px;font-weight:700}
-  #jv .jv-test-route-toggle[aria-pressed="true"]{background:#1459a6!important;color:#fff!important;box-shadow:0 0 0 2px #8fc5ff inset} #jv .jv-test-route-toggle{min-width:94px;padding:0 9px;font-size:12px;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -15549,9 +15543,9 @@ let overviewSat = false;
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
-          <div class="jv-zoomctl"><button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-test-route-toggle" data-jv="test-route" aria-pressed="${jvTestRoute}" title="${jvTestRoute ? "Quitter le circuit test de Meyzieu" : "Afficher le circuit piétonnier de Meyzieu"}">${jvTestRoute ? "✕ Circuit test" : "🚶 Circuit Meyzieu"}</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
+          <div class="jv-zoomctl"><button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
-      <div class="jv-pad">${jvTestRoute ? '<span class="jv-test-route-banner">🚶 CIRCUIT TEST ACTIF · Meyzieu — départ et retour au 19 rue Maryse Hilsz · 5 points intermédiaires · progression du vrai roadbook inchangée</span>' : ''}<span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
+      <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
       <section class="jv-sheet jv-glass${jvDetailsOpen ? " details-open" : ""}">
         ${bad.length || late ? `<button class="jv-warn" data-jv="more">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Rattraper le retard ?"}</button>` : ""}
         <div class="jv-next-card">
@@ -16086,14 +16080,17 @@ let overviewSat = false;
     return Boolean(entry && entry.type === "track");
   }
   function jvAutoZoomForSpeed(speed) {
-    if (!Number.isFinite(speed) || speed < 0) return 16.4;
+    // En mode navigation piétonne, garder un cadrage très rapproché.
+    // Le zoom ne recule que lorsque la vitesse augmente réellement.
+    const maxZoom = jvZMax();
+    if (!Number.isFinite(speed) || speed < 0) return maxZoom - 0.35;
     const v = speed;
-    if (v < 0.6) return 17.45;
-    if (v < 2.2) return 17.2;
-    if (v < 6) return 16.7;
-    if (v < 15) return 16.0;
-    if (v < 30) return 15.35;
-    return 14.8;
+    if (v < 0.6) return maxZoom - 0.2;
+    if (v < 2.2) return maxZoom - 0.35;
+    if (v < 6) return maxZoom - 0.8;
+    if (v < 15) return Math.max(16.8, maxZoom - 1.8);
+    if (v < 30) return Math.max(15.8, maxZoom - 2.8);
+    return Math.max(14.8, maxZoom - 3.8);
   }
   function jvUpdateNavigationCamera() {
     if (!jvGpsFresh() || !gpsCurrentPos || jvMap.user) return;
@@ -16302,35 +16299,11 @@ let overviewSat = false;
     const inset = jvInset();
     const top = inset.top, bottom = jvMap.H - inset.bottom;
     const usable = Math.max(100, bottom - top);
-    return jvIsNavigationActive() ? top + usable * 0.70 : top + usable * 0.50;
+    return jvIsNavigationActive() ? top + usable * 0.64 : top + usable * 0.50;
   };
-
-  // Parcours piétonnier de démonstration autour du 19 rue Maryse Hilsz (Meyzieu).
-  // Les points sont des repères de voirie locaux ; ce mode est visuel et ne modifie pas le programme réel.
-  // Activé par défaut dans cette version de démonstration pour que le circuit soit
-  // visible dès l'ouverture de l'onglet Navigation, sans devoir deviner le bouton.
-  let jvTestRoute = true;
-  // Boucle courte dans le quartier des Calabres, autour du domicile indiqué.
-  // Les points sont géoréférencés sur les rues nommées ; le trait entre les points
-  // sert de support de test GPS et ne prétend pas être un calcul de routage piéton exact.
-  const JV_TEST_WALK = [
-    { id: "meyzieu-test-0", title: "Départ · 19 rue Maryse Hilsz", lat: 45.78219, lng: 4.99986 },
-    { id: "meyzieu-test-1", title: "Rue Jean Mermoz", lat: 45.782602, lng: 4.999278 },
-    { id: "meyzieu-test-2", title: "Impasse des Calabres", lat: 45.783108, lng: 5.000583 },
-    { id: "meyzieu-test-3", title: "Rue Jacqueline Auriol", lat: 45.784228, lng: 5.001228 },
-    { id: "meyzieu-test-4", title: "Rue Hélène Boucher", lat: 45.78208, lng: 5.00121 },
-    { id: "meyzieu-test-5", title: "Allée Raymonde de Laroche", lat: 45.781540, lng: 5.001274 },
-    { id: "meyzieu-test-6", title: "Retour · 19 rue Maryse Hilsz", lat: 45.78219, lng: 4.99986 }
-  ];
 
   function jvBuildData() {
     const slot = document.getElementById("jv-bg");
-    if (jvTestRoute) {
-      const steps = JV_TEST_WALK;
-      const world = steps.map((q) => jvWorld(q.lat, q.lng));
-      return { testRoute: true, track: null, here: steps[0], target: steps[steps.length - 1],
-        lines: [{ mode: "walk", exact: true, world, stops: steps }], others: [], exact: true, steps, rides: [], approx: false };
-    }
     const steps = ROADBOOK_CONFIG.steps, byId = (id) => steps.find((s) => s.id === id);
     const track = (ROADBOOK_CONFIG.tracks || []).find((t) => t.id === slot.dataset.track);
     const here = byId(slot.dataset.here), target = byId(slot.dataset.target);
@@ -16368,7 +16341,7 @@ let overviewSat = false;
   function jvFit() {
     const d = jvMap.data;
     let pts = d.lines.flatMap((l) => l.world);
-    if (jvAll || d.testRoute || !pts.length) pts = (jvAll || d.testRoute ? d.steps : [d.here, d.target]).filter(jvValid).map((s) => jvWorld(s.lat, s.lng)).concat(pts);
+    if (jvAll || !pts.length) pts = (jvAll ? d.steps : [d.here, d.target]).filter(jvValid).map((s) => jvWorld(s.lat, s.lng)).concat(pts);
     if (!pts.length) return;
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -16506,11 +16479,6 @@ let overviewSat = false;
     const stepXY = (p) => xy(jvWorld(p.lat, p.lng));
     const path = (l) => "M" + l.world.map((w) => xy(w).join(" ")).join(" L");
     let svg = d.others.map((l) => `<path class="alt" d="${path(l)}"/>`).join("");
-    if (d.testRoute) {
-      svg += d.steps.map((st, i) => { const p = stepXY(st);
-        return `<g class="jv-test-pin" transform="translate(${p[0]} ${p[1]})"><circle r="12"/><text y="4">${i === d.steps.length - 1 ? "↩" : i}</text><title>${jvH(st.title)}</title></g>`;
-      }).join("");
-    }
     svg += d.lines.filter((l) => l.done).map((l) => `<path class="leg-done" d="${path(l)}"/>`).join("");
     svg += d.lines.filter((l) => !l.done).map((l) => {
       const r = l.exact ? "" : " rough", a = `data-mode="${l.mode}" d="${path(l)}"`;
@@ -16541,9 +16509,9 @@ let overviewSat = false;
       const actualPath = "M" + jvActualTrail.map(q => stepXY(q).join(" ")).join(" L");
       svg += `<path class="jv-actual-trace" d="${actualPath}"/>`;
     }
-    jvDeviationM = jvIsNavigationActive() && !d.testRoute ? jvMeasureDeviation(d, xy) : null;
+    jvDeviationM = jvIsNavigationActive() ? jvMeasureDeviation(d, xy) : null;
     jvUpdateGpsStatus();
-    if (!d.testRoute) jvUpdateOffRouteState(d);
+    jvUpdateOffRouteState(d);
     if (jvGpsFresh()) {
       const p = stepXY(gpsCurrentPos);
       // Cercle de précision : visualise l'incertitude autour de la position GPS.
@@ -16882,7 +16850,6 @@ let overviewSat = false;
     else if (a === "open-step") { jvSelectedStepId = id; jvRender(); }
     else if (a === "close-step-popover") { jvSelectedStepId = null; jvRender(); }
     else if (a === "heading") jvStartHeading();
-    else if (a === "test-route") { jvTestRoute = !jvTestRoute; jvMap.user = false; jvMap.key = ""; jvSelectedStepId = null; jvRender(); }
     else if (a === "stops") { jvStopsOpen = jvStopsOpen === id ? false : id; jvMap.user = false; jvRender(); }
     else if (a === "stopset") jvSetProgress(id, Number(b.dataset.leg), Number(b.dataset.v));
     else if (a === "rain") { jvRainOn = !jvRainOn; try { localStorage.setItem("roadbook-jv-rain", jvRainOn ? "1" : "0"); } catch (err) {} jvRender(); }
@@ -16903,19 +16870,45 @@ let overviewSat = false;
 
   addEventListener("resize", () => { if (document.body.classList.contains("jv-on")) jvRender(); });
 
-  // Curseur « glisser pour valider » : évite les validations involontaires.
-  jvRoot.addEventListener("input", (e) => { if (e.target.type === "range") jvDragging = true; });
-  jvRoot.addEventListener("change", (e) => {
-    if (e.target.type !== "range") return;
+  // Curseur « glisser pour valider » : fiabilisé pour les contrôles tactiles Android.
+  let jvSwipeCompleting = false;
+  function jvFinishSwipe(input) {
+    if (!input || input.type !== "range" || input.dataset.completed === "1" || jvSwipeCompleting) return;
     jvDragging = false;
-    if (Number(e.target.value) < 85) { e.target.value = 0; return; }
+    if (Number(input.value) < 85) { input.value = 0; return; }
+    jvSwipeCompleting = true;
+    input.dataset.completed = "1";
     if (navigator.vibrate) navigator.vibrate(40);
-    if (!validateNextSequenceEntry()) { jvView = "detail"; jvRender(); }
-    else {
+    const valid = validateNextSequenceEntry();
+    if (!valid) {
+      jvView = "detail";
+      jvRender();
+    } else {
+      // Le swipe « Je repars » doit basculer immédiatement sur la caméra GPS,
+      // même si le navigateur Android ne déclenche pas le même ordre d'événements.
       const next = getNextSequenceEntry();
-      if (state.trackingActive && next && next.type === "track") jvActivateNavigationMode();
+      if (state.trackingActive && next && next.type === "track") {
+        jvAll = false;
+        jvMap.user = false;
+        jvActivateNavigationMode();
+      }
     }
+    setTimeout(() => { jvSwipeCompleting = false; }, 250);
+  }
+  jvRoot.addEventListener("input", (e) => {
+    if (e.target.type === "range") jvDragging = true;
   });
+  jvRoot.addEventListener("change", (e) => {
+    if (e.target.type === "range") jvFinishSwipe(e.target);
+  });
+  const jvCheckSwipeRelease = (e) => {
+    const input = e.target && e.target.closest ? e.target.closest('.jv-slide input[type="range"]') : null;
+    if (!input) return;
+    // Laisse le navigateur finaliser la valeur du curseur avant de la vérifier.
+    setTimeout(() => jvFinishSwipe(input), 0);
+  };
+  jvRoot.addEventListener("pointerup", jvCheckSwipeRelease, true);
+  jvRoot.addEventListener("touchend", jvCheckSwipeRelease, true);
 
  renderAll();
  refreshDynamicRoutes();
