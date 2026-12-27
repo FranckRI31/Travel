@@ -4066,6 +4066,10 @@
   #jv svg polyline{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
   #jv svg .plan{stroke:var(--text-muted);stroke-dasharray:6 4} #jv svg .done{stroke:#6c9cf5;stroke-width:4} #jv svg .ahead{stroke:#f5b23b}
   #jv svg .night{fill:#6c9cf5;opacity:.12} #jv svg .now{stroke:var(--text);stroke-width:1} #jv svg .me{fill:#6c9cf5;stroke:#fff;stroke-width:2} #jv svg .bad{fill:#ef4444}
+  #jv .jv-adaptive-chip,#jv .jv-context-alert{align-self:flex-start;max-width:calc(100% - 8px);padding:4px 9px;border-radius:999px;background:rgba(8,15,24,.78);border:1px solid rgba(255,255,255,.16);color:#eaf1fa;font-size:11px;font-weight:700;backdrop-filter:blur(10px)}
+  #jv .jv-adaptive-chip{color:#bdebdc} #jv .jv-context-alert{color:#f8d48a} #jv .jv-context-alert[hidden]{display:none}
+  #jv .jv-journal{margin:0 0 7px;font-size:11px;color:var(--text-secondary)} #jv .jv-journal summary{cursor:pointer;list-style:none;padding:5px 8px;border-radius:10px;background:rgba(127,140,160,.12);font-weight:700} #jv .jv-journal summary::-webkit-details-marker{display:none}
+  #jv .jv-journal-body{padding:7px 4px 2px} #jv .jv-journal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px} #jv .jv-journal-stats span{display:flex;flex-direction:column;padding:6px;border-radius:9px;background:rgba(127,140,160,.1)} #jv .jv-journal-stats b{font-size:13px;color:var(--text)} #jv .jv-journal-stats small{font-size:9px;color:var(--text-muted)} #jv .jv-journal ol{margin:7px 0 0;padding-left:18px} #jv .jv-journal li{padding:2px 0} #jv .jv-journal time{font-variant-numeric:tabular-nums;color:var(--text-muted);margin-right:5px}
   #jv .jv-next{padding:8px 12px;border-radius:14px} #jv .jv-next b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #jv .jv-next span{font-size:13px;color:var(--text-muted)}
   #jv button.jv-warn{flex:none;min-height:36px;padding:0 10px;font-size:13px;color:#f5b23b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #jv button.jv-warn.is-quiet{color:var(--text-muted)} #jv .jv-card button.jv-zoom{width:100%;margin-top:8px;min-height:44px}
@@ -5913,6 +5917,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  trailWalkSamples: [],
  busAboardTrackIds: [],
  passageHistory: [],
+ travelJournal: { startedAt: null, endedAt: null, distanceM: 0, points: [], events: [] },
  manualPauseMinutes: 0,
  activePauseStartMs: null,
  gpsEnabled: false,
@@ -6051,6 +6056,12 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  ? parsed.busAboardTrackIds.filter((id) => validTrackIds.has(id) || /^dyn-/.test(String(id)))
  : [],
  passageHistory: cleanHistory,
+ travelJournal: (() => {
+ const j = parsed.travelJournal && typeof parsed.travelJournal === "object" ? parsed.travelJournal : {};
+ const points = Array.isArray(j.points) ? j.points.filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Number.isFinite(p.t)).slice(-2000) : [];
+ const events = Array.isArray(j.events) ? j.events.filter((e) => e && typeof e.label === "string" && Number.isFinite(e.at)).slice(-100) : [];
+ return { startedAt: Number.isFinite(j.startedAt) ? j.startedAt : null, endedAt: Number.isFinite(j.endedAt) ? j.endedAt : null, distanceM: Number.isFinite(j.distanceM) ? Math.max(0, j.distanceM) : 0, points, events };
+ })(),
  manualPauseMinutes: typeof parsed.manualPauseMinutes === "number" && Number.isFinite(parsed.manualPauseMinutes)
  ? Math.max(0, parsed.manualPauseMinutes)
  : 0,
@@ -6112,6 +6123,32 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  }
 
  let state = loadCleanState();
+ // Carnet de voyage automatique : données conservées localement pour le jour configuré.
+ function ensureTravelJournal() {
+   if (!state.travelJournal || typeof state.travelJournal !== "object") state.travelJournal = { startedAt: null, endedAt: null, distanceM: 0, points: [], events: [] };
+   if (!Array.isArray(state.travelJournal.points)) state.travelJournal.points = [];
+   if (!Array.isArray(state.travelJournal.events)) state.travelJournal.events = [];
+   return state.travelJournal;
+ }
+ function recordTravelEvent(label, type = "info", at = Date.now()) {
+   const j = ensureTravelJournal(); j.events.push({ at, label: String(label || "Événement"), type }); j.events = j.events.slice(-100);
+ }
+ function recordTravelGpsPoint(pos) {
+   if (!state.trackingActive || !pos || !Number.isFinite(pos.lat) || !Number.isFinite(pos.lng) || (Number.isFinite(pos.accuracy) && pos.accuracy > 35)) return;
+   const j = ensureTravelJournal(), at = Number.isFinite(pos.timestamp) ? pos.timestamp : Date.now(), last = j.points[j.points.length - 1];
+   if (last) {
+     const distance = haversineDistanceMeters(last.lat, last.lng, pos.lat, pos.lng), elapsed = Math.max(0.5, (at - last.t) / 1000);
+     const maxPlausible = Math.max(45, elapsed * 25 + (Number(pos.accuracy) || 10) * 2);
+     if (distance < 8 || (distance > maxPlausible && elapsed < 60)) return;
+     j.distanceM += distance;
+   }
+   j.points.push({ lat: pos.lat, lng: pos.lng, t: at }); if (j.points.length > 2000) j.points = j.points.slice(-2000);
+ }
+ function travelJournalSummaryHtml() {
+   const j = ensureTravelJournal(), km = (j.distanceM / 1000).toFixed(1).replace(".", ","), lastEvents = j.events.slice(-4).reverse();
+   const duration = j.startedAt ? Math.max(0, Math.round(((j.endedAt || Date.now()) - j.startedAt) / 60000)) : 0;
+   return `<details class="jv-journal"><summary>📓 Carnet automatique · ${km} km · ${j.events.length} événements</summary><div class="jv-journal-body"><div class="jv-journal-stats"><span><b>${km} km</b><small>Distance GPS</small></span><span><b>${formatMinutes(duration)}</b><small>Durée suivie</small></span><span><b>${j.points.length}</b><small>Points GPS</small></span></div>${lastEvents.length ? `<ol>${lastEvents.map((e) => `<li><time>${new Date(e.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time> ${escapeHtml(e.label)}</li>`).join("")}</ol>` : `<p>Le carnet enregistrera automatiquement les déplacements et les passages pendant le suivi.</p>`}</div></details>`;
+ }
  let gpsCurrentPos = null;
  let gpsWatchId = null;
  let gpsLastFixOk = false;
@@ -7981,6 +8018,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  actualClock: clockStr
  });
  state.passageHistory = state.passageHistory.slice(-40);
+ recordTravelEvent(`${entry.type === "step" ? "Arrivée" : "Fin du trajet"} : ${label}`, entry.type, Date.now());
  }
 
  function validateNextSequenceEntry(sourceLabel = "", isGpsAlert = false) {
@@ -8100,6 +8138,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  speed: Number.isFinite(pos.coords.speed) ? pos.coords.speed : null,
  heading: Number.isFinite(pos.coords.heading) && pos.coords.heading >= 0 ? pos.coords.heading : null
  };
+ recordTravelGpsPoint(gpsCurrentPos);
  if (typeof jvCheckMove === "function") jvCheckMove();
  if (typeof jvMap !== "undefined" && document.body.classList.contains("jv-on") && !jvMap.user) {
    if (typeof jvIsNavigationActive === "function" && jvIsNavigationActive()) jvUpdateNavigationCamera();
@@ -14404,6 +14443,8 @@ let overviewSat = false;
  const nowMinutes = getNowMinutesInTimezone(ROADBOOK_CONFIG.timezone);
 
  if (nextTracking) {
+ const journal = ensureTravelJournal();
+ if (!journal.startedAt || journal.endedAt) { journal.startedAt = nowMs; journal.endedAt = null; recordTravelEvent("Début du suivi de la journée", "start", nowMs); }
  state.hideCompletedInList = true;
  // Nouveau départ (aucune étape validée) : on repart de l'instant d'activation, pas de l'ouverture de la page.
  if (state.completedSeqCount === 0 || typeof state.trackingActivatedMinutes !== "number") {
@@ -14440,6 +14481,7 @@ let overviewSat = false;
  }
  syncGpsWatcher(false);
  } else {
+ const journal = ensureTravelJournal(); journal.endedAt = nowMs; recordTravelEvent("Fin du suivi de la journée", "stop", nowMs);
  if (typeof state.activePauseStartMs === "number") {
  state.manualPauseMinutes = getTotalPauseMinutesNow(nowMs);
  state.activePauseStartMs = null;
@@ -14593,14 +14635,17 @@ let overviewSat = false;
  if (typeof state.activePauseStartMs === "number") {
  state.manualPauseMinutes = getTotalPauseMinutesNow(nowMs);
  state.activePauseStartMs = null;
+ recordTravelEvent("Reprise après une pause", "resume", nowMs);
  showGpsToast("▶ Pause arrêtée — reprise du calcul", false);
  } else {
  state.activePauseStartMs = nowMs;
+ recordTravelEvent("Début d'une pause", "pause", nowMs);
  showGpsToast("⏸ Chronomètre de pause démarré", false);
  }
  saveState();
  updateTelemetry();
  renderStream();
+ if (document.body.classList.contains("jv-on") && typeof jvRender === "function") jvRender();
  });
  }
 
@@ -15746,10 +15791,11 @@ let overviewSat = false;
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
-          <div class="jv-zoomctl">${state.trackingActive ? `<button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button>` : ""}<button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button><button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
+          <div class="jv-zoomctl">${state.trackingActive ? `<button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button>` : ""}<button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button><button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
-      <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
+      <div class="jv-pad"><span class="jv-routenote"></span><span class="jv-adaptive-chip" aria-live="polite">${!state.trackingActive ? "Préparation" : typeof state.activePauseStartMs === "number" ? "En pause" : onRoad ? "En déplacement" : "En visite"}</span><span id="jv-context-alert" class="jv-context-alert" role="status" aria-live="polite" ${(!gpsCurrentPos || !target || !Number.isFinite(target.lat) || !Number.isFinite(target.lng) || gpsCurrentPos.accuracy > 35 || haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, target.lat, target.lng) > 250) ? "hidden" : ""}>${gpsCurrentPos && target && Number.isFinite(target.lat) && Number.isFinite(target.lng) && gpsCurrentPos.accuracy <= 35 ? `Étape à proximité · ${Math.round(haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, target.lat, target.lng))} m` : ""}</span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
       <section class="jv-sheet jv-glass${state.trackingActive ? "" : " is-idle"}${jvDetailsOpen ? " details-open" : ""}${onRoad && state.trackingActive && !jvNavFull && !(opt && opt.legs.some(jvHasStops)) ? " nav-compact" : ""}">
+        ${state.trackingActive || ensureTravelJournal().events.length ? travelJournalSummaryHtml() : ""}
         <div id="jv-rainalert" class="jv-rainalert" role="status" data-eta="${at != null ? Math.max(0, Math.round(at - now)) : 0}" hidden></div>
         ${onRoad && state.trackingActive && !(opt && opt.legs.some(jvHasStops)) ? (jvNavFull
           ? '<button type="button" class="jv-reduce" data-jv="navfull">Réduire ▾</button>'
@@ -18040,6 +18086,20 @@ let overviewSat = false;
       if (state.trackingActive && next && next.type === "track") jvActivateNavigationMode();
     }
   });
+
+ // [V261] GPS activé automatiquement au lancement, sauf désactivation explicite par l'utilisateur.
+ try {
+   const gpsExplicitlyOff = localStorage.getItem("roadbook-jv-gps-off") === "1";
+   if (!gpsExplicitlyOff && !state.gpsBlocked) {
+     state.gpsEnabled = true;
+     saveState();
+   }
+ } catch (_) {
+   if (!state.gpsBlocked) {
+     state.gpsEnabled = true;
+     saveState();
+   }
+ }
 
  renderAll();
  refreshDynamicRoutes();
