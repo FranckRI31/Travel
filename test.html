@@ -4318,13 +4318,41 @@
   #jv .jv-optrow{display:flex;gap:6px;overflow-x:auto;margin:6px 0 8px}
   #jv .jv-sheet .jv-optrow button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:99px;border:2px solid #0b46c4;background:transparent;color:var(--text);font-size:13px;font-weight:800;white-space:nowrap}
   #jv .jv-sheet .jv-optrow button[aria-pressed="true"]{background:#0b46c4;color:#fff}
-  #jv .jv-optrow i{display:flex;gap:1px} #jv .jv-optrow svg{width:17px;height:17px}
+  #jv .jv-optrow i{display:flex;align-items:center;gap:2px;font-style:normal} #jv .jv-optrow svg{width:17px;height:17px}
+  #jv .jv-sheet .jv-optrow small{font-size:12px;font-weight:800;color:inherit;margin:0} #jv .jv-optrow u{text-decoration:none;opacity:.6}
   #jv .jv-sheet button.jv-optmini{display:block;margin:0 0 8px;min-height:32px;padding:2px 12px;border-radius:99px;border:2px solid #0b46c4;background:transparent;color:var(--text);font-size:12px;font-weight:800}
+  #jv-newstep{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(48px,calc(env(safe-area-inset-top) + 24px)) 16px 16px;background:rgba(6,12,26,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #jv-newstep form{width:100%;max-width:420px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:22px;background:#172036;color:#f3f6fc;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:jvns .2s ease-out}
+  @keyframes jvns{from{opacity:0;transform:translateY(14px) scale(.97)}}
+  #jv-newstep header{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+  #jv-newstep header i{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2f7bf6,#0b46c4);color:#fff}
+  #jv-newstep header svg{width:24px;height:24px} #jv-newstep h2{margin:0;font-size:20px} #jv-newstep p{margin:2px 0 0;font-size:13px;opacity:.7}
+  #jv-newstep label{margin-top:8px;font-size:13px;font-weight:800} #jv-newstep small{font-weight:500;opacity:.65}
+  #jv-newstep :is(input,textarea){width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:2px solid #34415f;background:#0f172a;color:inherit;font:500 16px/1.35 system-ui,sans-serif;resize:vertical}
+  #jv-newstep :is(input,textarea):focus{outline:0;border-color:#4d8dff;box-shadow:0 0 0 3px rgba(77,141,255,.25)}
+  #jv-newstep footer{display:flex;gap:10px;margin-top:14px}
+  #jv-newstep button{flex:1;min-height:48px;border-radius:14px;border:2px solid #34415f;background:transparent;color:inherit;font:800 15px system-ui,sans-serif}
+  #jv-newstep button[type=submit]{flex:1.5;border-color:#0b46c4;background:#0b46c4;color:#fff} #jv-newstep button:disabled{opacity:.4}
+  html.theme-light #jv-newstep form{background:#fff;color:#111827}
+  html.theme-light #jv-newstep :is(input,textarea){background:#f4f6fb;border-color:#d5dbe8} html.theme-light #jv-newstep :is(input,textarea):focus{border-color:#0b46c4;background:#fff}
+  html.theme-light #jv-newstep [data-ns=cancel]{border-color:#d5dbe8}
+  @media (prefers-reduced-motion:reduce){#jv-newstep form{animation:none}}
+  /* Journée pas démarrée : seul le bouton de démarrage */
+  #jv .jv-sheet.is-idle>:not(.jv-actions),#jv .jv-sheet.is-idle .jv-go{display:none!important}
   #jv .jv-tiles .jv-altbubble{pointer-events:all;cursor:pointer}
   #jv .jv-tiles .jv-altbubble rect{fill:#fff;stroke:#4b5563;stroke-width:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+  #jv .jv-tiles .jv-altbubble{color:#111}
   #jv .jv-tiles .jv-altbubble text{fill:#111;font:800 12.5px system-ui,sans-serif;text-anchor:middle}
+  #jv .jv-tiles .jv-altbubble text.num{text-anchor:start;font-size:12px}
+  #jv .jv-tiles .jv-altbubble text.sep{fill:#6b7280}
+  #jv .jv-tiles .jv-altbubble>path{fill:#fff;stroke:#4b5563;stroke-width:2;stroke-linejoin:round}
 
-  #jv .jv-tiles path.alt{stroke:#5b6472;stroke-width:calc(10px * max(var(--rk,1),.75));stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;animation:none}
+  #jv .jv-tiles :is(path.alt,path.alt-casing,path.alt-walk,path.alt-walk-casing,path.sel-casing){fill:none;stroke-linecap:round;stroke-linejoin:round;animation:none}
+  #jv .jv-tiles path.alt-casing{stroke:#6f7d99;stroke-width:calc(10px * max(var(--rk,1),.75))}
+  #jv .jv-tiles path.alt{stroke:#cbd3e3;stroke-width:calc(6px * max(var(--rk,1),.75))}
+  #jv .jv-tiles path.alt-walk-casing{stroke:#fff;stroke-width:calc(9px * max(var(--rk,1),.75));stroke-dasharray:.1 13}
+  #jv .jv-tiles path.alt-walk{stroke:#7b879c;stroke-width:calc(6px * max(var(--rk,1),.75));stroke-dasharray:.1 13}
+  #jv .jv-tiles path.sel-casing{stroke:#06205c;stroke-width:calc(19px * max(var(--rk,1),.6))}
 
   /* V215 : commandes et étiquettes alignées au bord droit dans Navigation */
   #jv .jv-side{margin-left:auto;margin-right:-6px;align-items:flex-end;text-align:right;}
@@ -4337,6 +4365,17 @@
   /* V223 — actions d'étapes limitées à la carte de l'itinéraire complet du jour */
   #jv .jv-step-marker{cursor:pointer;pointer-events:all;stroke:#fff;stroke-width:2.5;}
   #jv .jv-step-marker-label{font-size:10px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:middle;}
+  #jv .jv-tiles .jv-hotel-marker{fill:#f5b23b;stroke:#111;stroke-width:2.5;cursor:pointer;pointer-events:all}
+  #jv .jv-tiles .jv-hotel-marker.is-here{stroke-width:4}
+  #jv .jv-tiles .jv-hotel-label{fill:#111;font-size:12px;font-weight:900;text-anchor:middle;pointer-events:none}
+  html #jv .jv-tiles .pin.hotel{fill:#f5b23b;stroke:#111;stroke-width:2}
+  html #jv .jv-hero .jv-segs i.hotel,html.theme-light #jv .jv-hero .jv-segs i.hotel{flex:0 0 12px;height:12px;border-radius:3px;background:#f5b23b;box-shadow:0 0 0 1.5px #111}
+  #jv .jv-next-card.is-hotel{border-left:5px solid #f5b23b;padding-left:8px}
+  html #jv .jv-next-card.is-hotel .jv-next-heading b{background:#f5b23b;color:#111;border-radius:6px}
+  #jv .jv-card.jv-step.is-hotel{border:2px solid #f5b23b}
+  #jv li.is-hotel{border-left:5px solid #f5b23b;padding-left:8px}
+  #jv .jv-wait{margin-top:6px;font-size:14px;font-weight:800;color:var(--text)}
+  #jv .jv-legs .jv-wait{font-size:inherit}
   #jv .jv-step-popover{position:absolute;z-index:24;left:50%;top:58px;transform:translateX(-50%);width:min(310px,calc(100% - 28px));padding:12px 14px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(15,23,42,.94);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.32);backdrop-filter:blur(12px);}
   #jv .jv-step-popover p{margin:0 0 10px;font-size:12.5px;line-height:1.35;opacity:.9;}
   #jv h2[data-jv="open-step"]{cursor:pointer;}
@@ -12893,8 +12932,8 @@ let overviewSat = false;
  ? "#f5b23b"
  : (done ? completedStepColor : (isNextTarget ? "#0284c7" : "#3b82f6"));
  const numLabel = s.isHotel ? "H" : String(s.order ? s.order - 1 : "");
- const r = isSelected ? 13.5 : (isNextTarget ? 12 : (s.isHotel ? 11.5 : 10));
- const fontSize = isSelected || isNextTarget ? "11.5" : "10.5";
+ const r = s.isHotel ? (isSelected ? 11 : 9) : (isSelected ? 13.5 : (isNextTarget ? 12 : 10));
+ const fontSize = s.isHotel ? "9.5" : (isSelected || isNextTarget ? "11.5" : "10.5");
  const textColor = s.isHotel ? "#111827" : (done ? completedStepTextColor : "#ffffff");
  const nextHaloHtml = isNextTarget
  ? `<circle class="gps-pulse-ring" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r + 4}" fill="#38bdf8" fill-opacity="0.35" /><circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r + 3.5}" fill="none" stroke="#38bdf8" stroke-width="2" />`
@@ -15459,11 +15498,33 @@ let overviewSat = false;
     return lines.length ? `<div class="jv-alert jv-hours" role="alert"><b>⚠️ Horaires de visite</b><ul>${lines.join("")}</ul></div>` : "";
   }
 
+  // Les choix d'itinéraire ne sont proposés qu'une fois parti, avant le premier mouvement.
+  // Ensuite (guidage), seule l'option choisie est affichée.
+  const jvCanChooseOption = () => jvIsNavigationActive() && Boolean(jvWaitMove);
+  const jvIsHotel = (step) => Boolean(step && step.isHotel);
+  // Numéro d'étape sans compter les hôtels (comme l'onglet Détail).
+  const jvStepNumber = (steps, step) => steps.slice(0, steps.indexOf(step) + 1).filter((s) => !s.isHotel).length;
+
+  // Attentes estimées aux arrêts pour l'option active (tronçons pas encore embarqués).
+  function jvWaits(track, opt) {
+    const eff = getEffectiveTrackDurationAndDistance(track, getSeqIndexByTypeAndId("track", track.id), trackStartClockCache.get(track.id));
+    return (opt.legs || []).map((leg, i) => ({ leg, i, wait: eff.legWaits[i] || 0, info: eff.legInfo[i] }))
+      .filter((w) => w.wait > 0 && !(jvHasStops(w.leg) && jvProgress(track.id, opt, w.i) >= 0));
+  }
+  function jvWaitText(w) {
+    const i = w.info, every = i ? String(Math.round(i.headwayMin * 10) / 10).replace(".", ",") : "";
+    const base = "Attente estimée ≈ " + formatMinutes(Math.max(1, Math.round(w.wait)));
+    if (!i) return base;
+    if (i.status === "before") return base + " · service dès " + formatClockFromMinutes(i.resumeMin);
+    if (i.status === "ended") return "⚠ Dernier service passé · " + base.toLowerCase() + " (par défaut)";
+    return base + " · passage toutes les " + every + " min";
+  }
+
   // Choix de l'option de trajet et détail des tronçons.
   function jvOptionsHtml(track) {
     let h = "";
     const active = getActiveTrackOption(track);
-    if (Array.isArray(track.options) && track.options.length > 1) {
+    if (jvCanChooseOption() && Array.isArray(track.options) && track.options.length > 1) {
       const seq = getSeqIndexByTypeAndId("track", track.id);
       const saved = state.selectedTrackOptions[track.id];
       const rows = track.options.map((raw) => {
@@ -15475,11 +15536,14 @@ let overviewSat = false;
       h += `<div class="jv-options">${rows.join("")}</div>`;
     }
     if (active.legs && active.legs.length > 1) {
-      h += '<ol class="jv-legs">' + active.legs.map((leg) => {
+      const waits = jvWaits(track, active);
+      h += '<ol class="jv-legs">' + active.legs.map((leg, i) => {
+        const w = waits.find((x) => x.i === i);
         const url = buildLegGoogleMapsUrl(track, active, leg);
         const name = leg.label || getLegLineLabel(leg) || leg.mode || "Tronçon";
         const stops = jvHasStops(leg) ? `<br>Monter : ${jvH(leg.boardStop || "?")}<br>Descendre : ${jvH(leg.alightStop || "?")} (${jvStopNames(leg).length - 1} arrêts)` : "";
-        return `<li><span>${jvH(name)}${leg.busLine && !String(name).includes(leg.busLine) ? " · " + jvH(leg.busLine) : ""}${stops}</span>${url ? `<a data-nav-app="${jvH(leg.navApp || "")}" href="${jvH(url)}" target="_blank" rel="noopener noreferrer">Y aller</a>` : ""}</li>`;
+        const waitLine = w ? `<br><b class="jv-wait">⏳ ${jvH(jvWaitText(w))}</b>` : "";
+        return `<li><span>${jvH(name)}${leg.busLine && !String(name).includes(leg.busLine) ? " · " + jvH(leg.busLine) : ""}${waitLine}${stops}</span>${url ? `<a data-nav-app="${jvH(leg.navApp || "")}" href="${jvH(url)}" target="_blank" rel="noopener noreferrer">Y aller</a>` : ""}</li>`;
       }).join("") + "</ol>";
     }
     return h;
@@ -15522,14 +15586,14 @@ let overviewSat = false;
     if (!selected) return "";
     const canRemove = !selected.isHotel && isStepEditable(selected.id);
     const why = selected.isHotel ? "L'hôtel de départ et de retour ne peut pas être supprimé." : "Étape déjà parcourue ou en cours : elle ne peut pas être supprimée.";
-    return `<div class="jv-step-popover" role="dialog" aria-label="Actions sur l'étape"><strong>${steps.indexOf(selected) + 1}. ${jvH(selected.title)}</strong><p>${canRemove ? "Supprimer cette étape de l'itinéraire du jour ?" : why}</p><div class="jv-step-popover-actions"><button type="button" data-jv="close-step-popover">${canRemove ? "Annuler" : "Fermer"}</button>${canRemove ? `<button type="button" class="is-danger" data-jv="remove-step" data-id="${jvH(selected.id)}">Supprimer l'étape</button>` : ""}</div></div>`;
+    return `<div class="jv-step-popover" role="dialog" aria-label="Actions sur l'étape"><strong>${selected.isHotel ? "🏨 " : jvStepNumber(steps, selected) + ". "}${jvH(selected.title)}</strong><p>${canRemove ? "Supprimer cette étape de l'itinéraire du jour ?" : why}</p><div class="jv-step-popover-actions"><button type="button" data-jv="close-step-popover">${canRemove ? "Annuler" : "Fermer"}</button>${canRemove ? `<button type="button" class="is-danger" data-jv="remove-step" data-id="${jvH(selected.id)}">Supprimer l'étape</button>` : ""}</div></div>`;
   }
   function jvCockpitHtml(map) {
     const entry = getNextSequenceEntry();
     const steps = ROADBOOK_CONFIG.steps;
     const onRoad = entry.type === "track";
     const track = onRoad ? entry.item : (ROADBOOK_CONFIG.tracks || []).find((t) => t.fromStepId === entry.id);
-    const atStep = state.trackingActive && !onRoad;
+    const atStep = state.trackingActive && !onRoad && state.completedSeqCount > 0;
     const here = onRoad ? steps.find((s) => s.id === entry.item.toStepId) : entry.item;
     const target = track ? steps.find((s) => s.id === track.toStepId) : entry.item;
     const at = track ? jvArrival(track) : map.get(target.id);
@@ -15551,7 +15615,7 @@ let overviewSat = false;
     const sx = 10 + 100 * k, sy = isDay ? 44 - 4 * 34 * k * (1 - k) : 44;
     const sky = !isDay ? "night" : (now - rise < 60 || set - now < 60) ? "gold" : "day";
 
-    const segs = steps.map((s, i) => `<i class="${badIds.has(s.id) ? "bad" : isStepCompleted(s.id) ? "done" : i === hereIdx ? "here" : ""}"${i === hereIdx ? ` style="animation-delay:-${Date.now() % 1800}ms"` : ""}></i>`).join("");
+    const segs = steps.map((s, i) => `<i class="${badIds.has(s.id) ? "bad" : isStepCompleted(s.id) ? "done" : i === hereIdx ? "here" : ""}${s.isHotel ? " hotel" : ""}"${i === hereIdx ? ` style="animation-delay:-${Date.now() % 1800}ms"` : ""}></i>`).join("");
     jvTimer = jvCountdown(entry);
     const center = jvTimer ? '<strong id="jv-count">--:--</strong><span id="jv-countlabel"></span>'
       : `<strong>${jvClock(now)}</strong><span>${state.trackingActive ? "à Perth" : "départ prévu"}</span>`;
@@ -15580,17 +15644,17 @@ let overviewSat = false;
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
-          <div class="jv-zoomctl"><button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
+          <div class="jv-zoomctl">${state.trackingActive ? `<button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button>` : ""}<button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button>${jvAll ? '<button class="jv-glass" data-jv="addstop" aria-label="Ajouter une étape sur la carte" title="Ajouter une étape">＋</button>' : ""}<button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
       <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
-      <section class="jv-sheet jv-glass${jvDetailsOpen ? " details-open" : ""}${onRoad && state.trackingActive && !jvNavFull && !(opt && opt.legs.some(jvHasStops)) ? " nav-compact" : ""}">
+      <section class="jv-sheet jv-glass${state.trackingActive ? "" : " is-idle"}${jvDetailsOpen ? " details-open" : ""}${onRoad && state.trackingActive && !jvNavFull && !(opt && opt.legs.some(jvHasStops)) ? " nav-compact" : ""}">
         <div id="jv-rainalert" class="jv-rainalert" role="status" data-eta="${at != null ? Math.max(0, Math.round(at - now)) : 0}" hidden></div>
         ${onRoad && state.trackingActive && !(opt && opt.legs.some(jvHasStops)) ? (jvNavFull
           ? '<button type="button" class="jv-reduce" data-jv="navfull">Réduire ▾</button>'
-          : `<button type="button" class="jv-compact" data-jv="navfull" aria-label="Afficher le détail"><small>${jvH(target.title)}</small><span><b id="jv-remain">—</b><em>Arrivée ${at != null ? jvClock(at) : "--"}</em><em class="${delay > 0 ? "is-late" : ""}">${delay ? formatMinutes(Math.abs(delay)) + (delay > 0 ? " de retard" : " d’avance") : "À l’heure"}</em><i>▴</i></span></button>`) : ""}
+          : `<button type="button" class="jv-compact" data-jv="navfull" aria-label="Afficher le détail"><small>${jvIsHotel(target) ? "🏨 " : ""}${jvH(target.title)}</small><span><b id="jv-remain">—</b><em>Arrivée ${at != null ? jvClock(at) : "--"}</em><em class="${delay > 0 ? "is-late" : ""}">${delay ? formatMinutes(Math.abs(delay)) + (delay > 0 ? " de retard" : " d’avance") : "À l’heure"}</em><i>▴</i></span></button>`) : ""}
         ${bad.length || late ? `<button class="jv-warn" data-jv="more">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Rattraper le retard ?"}</button>` : ""}
-        ${atStep ? jvHereCardHtml(here, map.get(here.id)) : `<div class="jv-next-card">
-          <div class="jv-next-heading"><span>${onRoad ? "PROCHAINE ÉTAPE" : "PROCHAIN ARRÊT"}</span><b>${onRoad ? "↗" : "●"}</b></div>
+        ${atStep ? jvHereCardHtml(here, map.get(here.id)) : `<div class="jv-next-card${jvIsHotel(target) ? " is-hotel" : ""}">
+          <div class="jv-next-heading"><span>${jvIsHotel(target) ? "🏨 RETOUR À L’HÔTEL" : onRoad ? "PROCHAINE ÉTAPE" : "PROCHAIN ARRÊT"}</span><b>${jvIsHotel(target) ? "H" : onRoad ? "↗" : "●"}</b></div>
           <h2 data-jv="open-step" data-id="${jvH(target.id)}">${jvH(target.title)}</h2>
           <div class="jv-next-meta">
             ${track && opt ? `<span class="jv-next-mode">${legs.map((l) => modeIconSvg(l.mode)).join("")}</span>` : ""}
@@ -15598,9 +15662,10 @@ let overviewSat = false;
             ${track && getEffectiveTrackDurationAndDistance(track, getSeqIndexByTypeAndId("track", track.id), trackStartClockCache.get(track.id)).totalKm > 0 ? `<span>${formatKm(getEffectiveTrackDurationAndDistance(track, getSeqIndexByTypeAndId("track", track.id), trackStartClockCache.get(track.id)).totalKm)}</span>` : ""}
             <span>Arrivée ${at != null ? jvClock(at) : "--"}</span>
           </div>
+          ${track && opt ? jvWaits(track, opt).map((x) => `<div class="jv-wait">⏳ ${jvH(jvWaitText(x))}</div>`).join("") : ""}
           ${jvWxAlertsHtml(target, map.get(target.id))}
         </div>`}
-        ${onRoad && state.trackingActive ? jvOptionRowHtml(track, opt, at, !jvWaitMove && !jvOptOpen && !jvNavFull) : ""}
+        ${jvCanChooseOption() ? jvOptionRowHtml(track, opt, at) : ""}
         <button type="button" class="jv-details-toggle" data-jv="details" aria-expanded="${jvDetailsOpen ? "true" : "false"}"><span>${jvDetailsOpen ? "Masquer les détails" : atStep ? "Infos de l’étape" : "Détails du trajet"}</span><b>${jvDetailsOpen ? "−" : "+"}</b></button>
         <div class="jv-extra-panel">${atStep ? jvHereMoreHtml(here) : `
           <div class="jv-toprow">${jvStripHtml(track, opt, onRoad)}</div>
@@ -15624,6 +15689,7 @@ let overviewSat = false;
   // Niveau le plus détaillé fourni par le serveur de tuiles.
   const jvZMax = () => cartoKey() ? 20 : 19;
   let jvAll = false;
+  let jvWasIdle = false; // journée pas encore démarrée au rendu précédent
   let jvSelectedStepId = null;
   const jvRoutes = new Map(); // clé -> [[lat,lng],…] | null (absent du cache)
   const jvQueue = new Map();  // trajets à demander au serveur
@@ -15852,6 +15918,7 @@ let overviewSat = false;
       const btn = (v, text, cls) => `<button class="${cls || ""}" data-jv="stopset" data-id="${jvH(track.id)}" data-leg="${i}" data-v="${v}">${text}</button>`;
       buttons = k < 0 ? btn(0, "Je suis monté", "go") : (k < n ? btn(k + 1, k === n - 1 ? "Je suis descendu" : "Arrêt passé ✓", "go") : "") + btn(k - 1, "↶ Corriger");
     }
+    const w = jvWaits(track, opt).find((x) => x.i === i);
     const open = jvStopsOpen === track.id;
     const list = open ? "<ol>" + names.map((name, x) => {
       const cls = [k >= 0 && x <= k ? "passed" : "", k >= 0 && x === k + 1 ? "next" : "", x === 0 || x === n ? "end" : ""].join(" ");
@@ -15861,6 +15928,7 @@ let overviewSat = false;
     return `<div class="jv-bus" data-mode="${mode}">
       <div><b class="line">${jvH(String(getLegLineLabel(leg) || label).replace(/^Ligne\s+/i, label + " "))}</b>${jvH(leg.direction || "")}</div>
       <div class="io"><em>▲ Monter</em><strong>${jvH(names[0])}</strong><em>▼ Descendre</em><strong>${jvH(names[n])}</strong></div>
+      ${w ? `<div class="jv-wait">⏳ ${jvH(jvWaitText(w))}</div>` : ""}
       ${next}
       <div class="jv-busbtns">${buttons}<button data-jv="stops" data-id="${jvH(track.id)}" aria-expanded="${open}">${n} arrêt${n > 1 ? "s" : ""} ${open ? "▴" : "▾"}</button></div>
       ${list}</div>`;
@@ -16290,11 +16358,12 @@ let overviewSat = false;
   function jvAddCustomStop(lat, lng) {
     if (!jvAll || jvView !== "jour" || jvFamilyOnly) return;
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85.05112878 || Math.abs(lng) > 180) { alert("Position de l’étape indisponible."); return; }
-    const title = prompt("Nom de cette nouvelle étape :", "Nouvelle étape");
-    if (!title || !title.trim()) return;
-    const id = "jv-custom-" + Date.now().toString(36);
-    const step = { id, title: title.trim(), subtitle: "Étape ajoutée depuis Navigation", lat, lng, visitDurationMin: 30, category: "custom", info: "Étape ajoutée depuis la carte Navigation." };
     const insertionIndex = jvFindNaturalInsertionIndex(lat, lng);
+    const prevId = getPlanOrder()[insertionIndex - 1];
+    const prev = BASE_STEPS.find((x) => x.id === prevId);
+    jvOpenStepDialog(prev ? "Placée après « " + prev.title + " »" : "Placée en début de journée", (title, description) => {
+    const id = "jv-custom-" + Date.now().toString(36);
+    const step = { id, title, subtitle: "Étape ajoutée depuis Navigation", lat, lng, visitDurationMin: 30, category: "custom", info: description || "Étape ajoutée depuis la carte Navigation." };
     mutatePlan(() => {
       jvCustomStops.push(step);
       BASE_STEPS.splice(Math.max(1, BASE_STEPS.length - 1), 0, step);
@@ -16304,6 +16373,31 @@ let overviewSat = false;
       state.stepOrder = order;
       try { localStorage.setItem(JV_CUSTOM_STEPS_KEY, JSON.stringify(jvCustomStops)); } catch (_) {}
     }, "Étape ajoutée — itinéraire recalculé", { history: false });
+    });
+  }
+  // Fenêtre de saisie d'une étape ajoutée (nom + description).
+  function jvOpenStepDialog(where, onOk) {
+    if (document.getElementById("jv-newstep")) return;
+    const box = document.createElement("div");
+    box.id = "jv-newstep";
+    box.innerHTML = `<form role="dialog" aria-modal="true" aria-labelledby="jv-ns-title" autocomplete="off">
+      <header><i aria-hidden="true">${mapsFramedIconSvg()}</i><div><h2 id="jv-ns-title">Nouvelle étape</h2><p>${jvH(where)}</p></div></header>
+      <label for="jv-ns-name">Nom de l’étape</label>
+      <input id="jv-ns-name" maxlength="80" placeholder="Ex. : Café sur le port" enterkeyhint="next">
+      <label for="jv-ns-desc">Description <small>facultative</small></label>
+      <textarea id="jv-ns-desc" rows="4" maxlength="500" placeholder="Ce qu’il y a à voir ou à faire, une adresse, un conseil…"></textarea>
+      <footer><button type="button" data-ns="cancel">Annuler</button><button type="submit" disabled>Ajouter</button></footer>
+    </form>`;
+    const form = box.firstElementChild, name = form.querySelector("input"), desc = form.querySelector("textarea"), ok = form.querySelector("[type=submit]");
+    const opened = Date.now(), close = () => box.remove();
+    name.addEventListener("input", () => { ok.disabled = !name.value.trim(); });
+    name.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); desc.focus(); } });
+    // Le relâchement de l'appui long ne doit pas refermer la fenêtre.
+    box.addEventListener("click", (e) => { if (e.target.closest("[data-ns=cancel]") || (e.target === box && Date.now() - opened > 600 && !name.value && !desc.value)) close(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); const t = name.value.trim(); if (!t) return; close(); onOk(t, desc.value.trim()); });
+    document.body.appendChild(box);
+    name.focus();
   }
   function jvDeleteCustomStop(stepId) {
     if (jvView !== "jour" || jvFamilyOnly) return;
@@ -16389,6 +16483,7 @@ let overviewSat = false;
 
   function jvAtStep() {
     if (!state.trackingActive || jvAll) return false;
+    if (!state.completedSeqCount) return false; // départ de la journée : on montre d'emblée le premier trajet
     const entry = getNextSequenceEntry();
     return Boolean(entry && entry.type === "step");
   }
@@ -16551,8 +16646,8 @@ let overviewSat = false;
     else if (!step.isHotel && sch.label) chips.push((sch.alwaysOpen ? "" : "🕒 ") + sch.label);
     if (visit > 0) chips.push("⏱ Visite " + formatMinutes(visit));
     if (step.fare) chips.push(/^gratuit$/i.test(step.fare.trim()) ? "Gratuit" : "Tarif : " + step.fare);
-    return `<div class="jv-next-card">
-      <div class="jv-next-heading"><span>VOUS ÊTES ICI</span><b>●</b></div>
+    return `<div class="jv-next-card${step.isHotel ? " is-hotel" : ""}">
+      <div class="jv-next-heading"><span>${step.isHotel ? "🏨 VOUS ÊTES À L’HÔTEL" : "VOUS ÊTES ICI"}</span><b>${step.isHotel ? "H" : "●"}</b></div>
       <h2 data-jv="more">${jvH(step.title)}</h2>
       <div class="jv-next-meta">${chips.map((c) => `<span>${jvH(c)}</span>`).join("")}</div>
       ${step.important ? `<div class="jv-here-important">⚠️ ${jvH(step.important)}</div>` : ""}
@@ -16579,33 +16674,64 @@ let overviewSat = false;
     }
     return out;
   }
-  function jvOptionRowHtml(track, opt, at, small) {
+  function jvOptionRowHtml(track, opt, at) {
     if (!track || !opt || !Array.isArray(track.options) || track.options.length < 2) return "";
-    if (small) return `<button type="button" class="jv-optmini" data-jv="optopen">⇄ ${track.options.length} options</button>`;
     const mins = jvOptionMinutes(track);
+    const waits = new Map(), had = state.selectedTrackOptions[track.id];
+    track.options.forEach((o) => {
+      state.selectedTrackOptions[track.id] = o.id; // calcul temporaire, restauré juste après
+      waits.set(o.id, Math.round(jvWaits(track, getActiveTrackOption(track)).reduce((t, w) => t + w.wait, 0)));
+    });
+    if (had === undefined) delete state.selectedTrackOptions[track.id]; else state.selectedTrackOptions[track.id] = had;
     return `<div class="jv-optrow" role="group" aria-label="Choix de l’itinéraire">${track.options.map((raw) => {
       const eta = at != null ? jvClock(at + mins.get(raw.id) - mins.get(opt.id)) : "";
-      return `<button type="button" data-jv="option" data-id="${jvH(track.id)}" data-opt="${jvH(raw.id)}" aria-pressed="${raw.id === opt.id}" aria-label="${jvH(raw.label || "Option")}"><i>${summarizeTrackOption(raw).legs.map((l) => modeIconSvg(l.mode)).join("")}</i><span>${mins.get(raw.id)} min${eta ? " · " + eta : ""}</span></button>`;
+      return `<button type="button" data-jv="option" data-id="${jvH(track.id)}" data-opt="${jvH(raw.id)}" aria-pressed="${raw.id === opt.id}" aria-label="${jvH(raw.label || "Option")}"><i>${summarizeTrackOption(raw).legs.map((l) => modeIconSvg(l.mode) + (jvLineNumber(l) ? `<small>${jvH(jvLineNumber(l))}</small>` : "")).join("<u>›</u>")}</i><span>${mins.get(raw.id)} min${eta ? " · " + eta : ""}${waits.get(raw.id) ? " · ⏳" + waits.get(raw.id) : ""}</span></button>`;
     }).join("")}</div>`;
   }
-  // Bulle cliquable sur l'itinéraire non choisi (vue d'ensemble).
+  // Icône de mode placée dans un SVG de carte.
+  const jvSvgIcon = (mode, x, y, size) => modeIconSvg(mode).replace("<svg", `<svg x="${x}" y="${y}" width="${size}" height="${size}"`).replace(' width="16" height="16"', "");
+  const jvLineNumber = (leg) => jvMode(leg) === "walk" ? "" : getLegLineLabel(leg).replace(/^Ligne\s+/i, "");
+  // Bulle cliquable sur l'itinéraire non choisi, pointe posée sur son tracé (façon Google Maps).
   function jvAltBubblesSvg(d, xy) {
     if (jvAll || !d.track || !Array.isArray(d.track.options) || d.track.options.length < 2) return "";
     const mins = jvOptionMinutes(d.track), active = getActiveTrackOption(d.track).id;
-    const used = d.lines.flatMap((l) => l.world.map(xy));
+    // Points du tracé choisi, densifiés pour mesurer la distance réelle à la ligne.
+    const used = d.lines.flatMap((l) => { const pts = l.world.map(xy); return pts.slice(1).flatMap((p, i) => [0, .25, .5, .75, 1].map((t) => [pts[i][0] + (p[0] - pts[i][0]) * t, pts[i][1] + (p[1] - pts[i][1]) * t])); });
+    // Zone réellement visible : au-dessus du bloc infos, à gauche des boutons.
+    const sheet = document.querySelector("#jv .jv-sheet"), slot = document.getElementById("jv-bg");
+    const seenH = sheet && slot ? Math.min(jvMap.H, sheet.getBoundingClientRect().top - slot.getBoundingClientRect().top) : jvMap.H;
+    const minX = jvPad.x + 6, maxX = jvPad.x + jvMap.W - 48, minY = jvPad.t + 100, maxY = jvPad.t + seenH - 34;
     return d.track.options.filter((o) => o.id !== active).map((o) => {
       const line = d.others.filter((l) => l.opt === o.id).flatMap((l) => l.world);
       if (line.length < 2) return "";
-      // Point le plus éloigné de l'itinéraire choisi, pour ne pas le masquer.
-      const spots = [0.5, 0.3, 0.7, 0.4, 0.6, 0.2, 0.8].map((t) => xy(jvCut(line, t).p));
-      const gap = (p) => used.length ? Math.min(...used.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))) : 0;
-      const m = spots.reduce((a, p) => gap(p) > gap(a) + 4 ? p : a);
+      const gap = (p) => used.reduce((g, q) => Math.min(g, Math.hypot(p[0] - q[0], p[1] - q[1])), 1e9);
+      const spots = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.2, 0.8].map((t) => xy(jvCut(line, t).p));
+      const seen = spots.filter((p) => p[0] > minX && p[0] < maxX && p[1] > minY && p[1] < maxY);
+      // Le plus au milieu possible, dès qu'il est nettement détaché de l'itinéraire choisi.
+      const list = seen.length ? seen : spots;
+      const m = list.find((p) => gap(p) >= 40) || list.reduce((a, p) => gap(p) > gap(a) ? p : a);
+      const chips = summarizeTrackOption(o).legs.map((l) => ({ mode: jvMode(l), num: jvLineNumber(l) }));
       const diff = mins.get(o.id) - mins.get(active);
-      const mode = summarizeTrackOption(o).legs.map((l) => jvMode(l)).find((x) => x !== "walk") || "walk";
-      const icon = { walk: "🚶", bike: "🚲", bus: "🚌", tram: "🚊", metro: "🚇", train: "🚆", boat: "⛴", car: "🚗", taxi: "🚕" }[mode] || "↗";
-      const text = icon + " " + (diff ? Math.abs(diff) + (diff < 0 ? " min de moins" : " min de plus") : "même durée");
-      const w = text.length * 7.4 + 18;
-      return `<g class="jv-altbubble" data-jv-opt-marker="${jvH(o.id)}" data-track="${jvH(d.track.id)}" transform="translate(${m[0].toFixed(1)} ${(Math.min(m[1], ...used.map((q) => q[1])) - 58).toFixed(1)})"><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16"/><text y="4.5">${jvH(text)}</text></g>`;
+      const text = diff ? Math.abs(diff) + (diff < 0 ? " min de moins" : " min de plus") : "Même durée";
+      const chipW = (c) => 17 + (c.num ? c.num.length * 7.5 + 3 : 0);
+      const rowW = chips.reduce((t, c) => t + chipW(c), 0) + (chips.length - 1) * 9;
+      const w = Math.max(rowW, text.length * 7.2) + 18, h = 44;
+      // Du côté opposé à l'itinéraire choisi.
+      const near = used.reduce((a, q) => Math.hypot(m[0] - q[0], m[1] - q[1]) < Math.hypot(m[0] - a[0], m[1] - a[1]) ? q : a, used[0] || [m[0], m[1] + 1]);
+      let below = near[1] < m[1] - 4;
+      if (!below && m[1] - h - 9 < minY) below = true;
+      if (below && m[1] + h + 9 > maxY) below = false;
+      let cx = Math.max(minX + w / 2, Math.min(maxX - w / 2, m[0]));
+      cx = Math.max(m[0] - w / 2 + 14, Math.min(m[0] + w / 2 - 14, cx)); // la pointe reste sous la bulle
+      const x = cx - m[0] - w / 2, y = below ? 9 : -9 - h;
+      let at = cx - m[0] - rowW / 2;
+      const row = chips.map((c, i) => {
+        let out = (i ? `<text class="sep" x="${at - 4.5}" y="${y + 18}">›</text>` : "") + jvSvgIcon(c.mode, at, y + 5, 17);
+        if (c.num) out += `<text class="num" x="${at + 19}" y="${y + 18}">${jvH(c.num)}</text>`;
+        at += chipW(c) + 9;
+        return out;
+      }).join("");
+      return `<g class="jv-altbubble" data-jv-opt-marker="${jvH(o.id)}" data-track="${jvH(d.track.id)}" transform="translate(${m[0].toFixed(1)} ${m[1].toFixed(1)})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11"/><path d="M-7 ${below ? 10 : -10} L0 0 L7 ${below ? 10 : -10}"/>${row}<text x="${cx - m[0]}" y="${y + 37}">${jvH(text)}</text></g>`;
     }).join("");
   }
   function jvChooseOption(trackId, optId) {
@@ -16629,7 +16755,7 @@ let overviewSat = false;
       const g = jvGeometry(seg);
       if (!g.exact && list === lines) exact = false;
       const world = g.line.map((p) => jvWorld(p[0], p[1]));
-      if (list !== lines) { list.push({ world, opt: raw && raw.id }); return; }
+      if (list !== lines) { jvSplit(seg, world).forEach((part) => list.push({ world: part.world, opt: raw && raw.id, mode: jvMode(part.leg) })); return; }
       if (jvAll && isSeqEntryCompleted(getSeqIndexByTypeAndId("track", t.id))) { list.push({ world, done: true, exact: g.exact, stops: [] }); return; }
       const opt = getActiveTrackOption(t);
       jvSplit(seg, world).forEach((part, x, all) => {
@@ -16648,6 +16774,7 @@ let overviewSat = false;
     else if (track) {
       const active = getActiveTrackOption(track);
       (track.options && track.options.length ? track.options : [track]).forEach((raw) => add(!track.options || !track.options.length || raw.id === active.id ? lines : others, track, raw));
+      if (!jvCanChooseOption()) others.length = 0;
     }
     // Arrivé à une étape : on n'affiche plus que celle-ci, jusqu'au « Je repars ».
     if (jvAtStep() && jvValid(here)) return { track: undefined, here, target: here, lines: [], others: [], exact: true, steps, rides: [], approx: false, atStep: true };
@@ -16802,18 +16929,24 @@ let overviewSat = false;
     const xy = (w) => [+(ox + w[0] * s).toFixed(1), +(oy + w[1] * s).toFixed(1)];
     const stepXY = (p) => xy(jvWorld(p.lat, p.lng));
     const path = (l) => "M" + l.world.map((w) => xy(w).join(" ")).join(" L");
-    let svg = d.others.map((l) => `<path class="alt" d="${path(l)}"/>`).join("");
+    let svg = d.others.map((l) => l.mode === "walk"
+      ? `<path class="alt-walk-casing" d="${path(l)}"/><path class="alt-walk" d="${path(l)}"/>`
+      : `<path class="alt-casing" d="${path(l)}"/><path class="alt" d="${path(l)}"/>`).join("");
     svg += d.lines.filter((l) => l.done).map((l) => `<path class="leg-done" d="${path(l)}"/>`).join("");
     const ribbon = jvIsNavigationActive() && !jvAll;
-    if (ribbon) svg += jvRibbonSvg(d, xy, jvMap.W + 2 * jvPad.x, jvMap.H + jvPad.t + jvPad.b);
-    else svg += d.lines.filter((l) => !l.done).map((l) => {
+    if (ribbon) svg += (d.others.length ? d.lines.filter((l) => !l.done).map((l) => `<path class="sel-casing" d="${path(l)}"/>`).join("") : "") + jvRibbonSvg(d, xy, jvMap.W + 2 * jvPad.x, jvMap.H + jvPad.t + jvPad.b);
+    else {
+    if (d.others.length) svg += d.lines.filter((l) => !l.done).map((l) => `<path class="sel-casing" d="${path(l)}"/>`).join("");
+    svg += d.lines.filter((l) => !l.done).map((l) => {
       const r = l.exact ? "" : " rough", a = `data-mode="${l.mode}" d="${path(l)}"`;
       return l.mode === "walk" ? `<path class="halo" d="${path(l)}"/><path class="leg-walk${r}" ${a}/>`
         : `<path class="leg-casing" ${a}/><path class="leg-ride${r}" ${a}/><path class="leg-dash" ${a}/>`;
     }).join("");
+    }
     if (jvAll) {
-      svg += d.steps.map((st, i) => { if (!jvValid(st)) return ""; const p = stepXY(st);
-        return `<circle class="jv-step-marker ${isStepCompleted(st.id) ? "done" : st.id === d.here.id ? "me" : "pt"}" data-jv-step-marker="${jvH(st.id)}" cx="${p[0]}" cy="${p[1]}" r="12"/><text class="jv-step-marker-label" x="${p[0]}" y="${p[1] + 3.5}" pointer-events="none">${i + 1}</text>`; }).join("");
+      svg += [...d.steps].sort((a, b) => Number(a.isHotel) - Number(b.isHotel)).map((st) => { if (!jvValid(st)) return ""; const p = stepXY(st);
+        if (st.isHotel) return jvHotelMarkerSvg(st, p, st.id === d.here.id);
+        return `<circle class="jv-step-marker ${isStepCompleted(st.id) ? "done" : st.id === d.here.id ? "me" : "pt"}" data-jv-step-marker="${jvH(st.id)}" cx="${p[0]}" cy="${p[1]}" r="12"/><text class="jv-step-marker-label" x="${p[0]}" y="${p[1] + 3.5}" pointer-events="none">${jvStepNumber(d.steps, st)}</text>`; }).join("");
     } else {
       // Points de passage et changements de mode.
       d.lines.forEach((l, i) => l.stops.forEach((p, k) => {
@@ -16824,11 +16957,11 @@ let overviewSat = false;
       const marks = jvStopsSvg(d, xy);
       svg += marks.dots + jvBadgesSvg(d, xy) + marks.labels;
       const origin = d.track && d.here.id === d.target.id ? d.steps.find((s) => s.id === d.track.fromStepId) : d.here;
-      if (jvValid(origin) && !jvGpsFresh() && !d.atStep) { const p = stepXY(origin); svg += `<circle class="me" cx="${p[0]}" cy="${p[1]}" r="9"/><circle class="jv-step-hit" data-jv-step-marker="${jvH(origin.id)}" cx="${p[0]}" cy="${p[1]}" r="16"/>`; }
+      if (jvValid(origin) && !jvGpsFresh() && !d.atStep) { const p = stepXY(origin); svg += origin.isHotel ? jvHotelMarkerSvg(origin, p, true) : `<circle class="me" cx="${p[0]}" cy="${p[1]}" r="9"/><circle class="jv-step-hit" data-jv-step-marker="${jvH(origin.id)}" cx="${p[0]}" cy="${p[1]}" r="16"/>`; }
       if ((d.track || d.atStep) && jvValid(d.target)) {
         const e = stepXY(d.target);
         svg += `<circle class="jv-step-hit" data-jv-step-marker="${jvH(d.target.id)}" cx="${e[0]}" cy="${e[1] - 20}" r="16"/>`;
-        svg += `<circle class="wave" cx="${e[0]}" cy="${e[1]}" r="12"/><path class="pin" d="M${e[0]} ${e[1]} c-6 -10 -13 -15 -13 -23 a13 13 0 1 1 26 0 c0 8 -7 13 -13 23z"/><circle fill="#fff" cx="${e[0]}" cy="${e[1] - 23}" r="4.5"/>`;
+        svg += `<circle class="wave" cx="${e[0]}" cy="${e[1]}" r="12"/><path class="pin${d.target.isHotel ? " hotel" : ""}"${d.target.isHotel ? ` transform="translate(${e[0]} ${e[1]}) scale(.85) translate(${-e[0]} ${-e[1]})"` : ""} d="M${e[0]} ${e[1]} c-6 -10 -13 -15 -13 -23 a13 13 0 1 1 26 0 c0 8 -7 13 -13 23z"/>${d.target.isHotel ? `<text class="jv-hotel-label" x="${e[0]}" y="${e[1] - 15.5}">H</text>` : `<circle fill="#fff" cx="${e[0]}" cy="${e[1] - 23}" r="4.5"/>`}`;
       }
     }
     // La trace réelle (orange) ne sert que lorsqu'on s'écarte du tracé.
@@ -16870,22 +17003,33 @@ let overviewSat = false;
       mapCredit()
     ].filter(Boolean).join(" · ");
   }
+  // Hôtel : carré ambre « H », distinct des pastilles rondes des étapes.
+  function jvHotelMarkerSvg(step, p, here) {
+    return `<rect class="jv-hotel-marker${here ? " is-here" : ""}" data-jv-step-marker="${jvH(step.id)}" x="${p[0] - 10.5}" y="${p[1] - 10.5}" width="21" height="21" rx="5"/><text class="jv-hotel-label" x="${p[0]}" y="${p[1] + 4.3}">H</text>`;
+  }
   // Pastille du mode au milieu de chaque tronçon.
   function jvBadgesSvg(d, xy) {
     if (d.lines.length < 2) return "";
-    return d.lines.map((l) => {
-      const pts = l.world.map(xy);
-      if (pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0) < 34) return "";
+    const marks = d.rides.flatMap((r) => r.points.map((q) => xy(q.p)));
+    const placed = [];
+    // La position et l'arrivée ne doivent pas cacher une pastille.
+    if (jvGpsFresh()) placed.push([...xy(jvWorld(gpsCurrentPos.lat, gpsCurrentPos.lng)), 34]);
+    else { const o = d.track && d.here.id === d.target.id ? d.steps.find((st) => st.id === d.track.fromStepId) : d.here; if (jvValid(o) && !d.atStep) placed.push([...xy(jvWorld(o.lat, o.lng)), 26]); }
+    if (jvValid(d.target)) { const e = xy(jvWorld(d.target.lat, d.target.lng)); placed.push([e[0], e[1] - 20, 30]); }
+    return d.lines.filter((l) => !l.done).map((l) => {
       const n = jvHasStops(l.leg) ? jvStopNames(l.leg).length - 1 : 1;
       const base = (Math.floor(n / 2) + 0.5) / n;
-      const marks = d.rides.flatMap((r) => r.points.map((q) => xy(q.p)));
-      const gap = (p) => marks.reduce((g, q) => Math.min(g, Math.hypot(p[0] - q[0], p[1] - q[1])), 1e9);
-      // Première position assez éloignée de tous les arrêts, sinon la plus dégagée.
-      const spots = [base, 0.5, 0.3, 0.7, 0.2, 0.8].map((t) => xy(jvCut(l.world, t).p));
-      const m = spots.find((p) => gap(p) >= 44) || spots.reduce((a, p) => (gap(p) > gap(a) ? p : a));
-      const text = l.mode === "walk" ? "" : getLegLineLabel(l.leg).replace(/^Ligne\s+/i, "");
+      const text = jvLineNumber(l.leg);
       const w = 26 + (text ? text.length * 8 + 6 : 0);
-      return `<g class="badge" data-mode="${l.mode}" transform="translate(${m[0] - w / 2} ${m[1] - 13})"><rect width="${w}" height="26" rx="13"/>${modeIconSvg(l.mode).replace("<svg", '<svg x="4" y="4" width="18" height="18"').replace(' width="16" height="16"', "")}${text ? `<text x="25" y="17.5">${jvH(text)}</text>` : ""}</g>`;
+      const free = (p) => placed.every((q) => Math.abs(p[0] - q[0]) >= (w + q[2]) / 2 + 2 || Math.abs(p[1] - q[1]) >= 28);
+      const gap = (p) => marks.reduce((g, q) => Math.min(g, Math.hypot(p[0] - q[0], p[1] - q[1])), 1e9);
+      const spots = [base, 0.5, 0.3, 0.7, 0.2, 0.8].map((t) => xy(jvCut(l.world, t).p));
+      let m = spots.find((p) => free(p) && gap(p) >= w / 2 + 10) || spots.find(free);
+      // Tronçon trop court : la pastille se décale à côté du tracé.
+      for (let k = 1; !m && k <= 4; k++) m = [[0, -30 * k], [0, 30 * k]].map((o) => [spots[1][0] + o[0], spots[1][1] + o[1]]).find(free);
+      m = m || spots[1];
+      placed.push([m[0], m[1], w]);
+      return `<g class="badge" data-mode="${l.mode}" transform="translate(${m[0] - w / 2} ${m[1] - 13})"><rect width="${w}" height="26" rx="13"/>${jvSvgIcon(l.leg.mode || "walk", 4, 4, 18)}${text ? `<text x="25" y="17.5">${jvH(text)}</text>` : ""}</g>`;
     }).join("");
   }
   // Arrêts : montée et descente toujours nommées, les autres à partir d'un certain zoom.
@@ -17092,7 +17236,7 @@ let overviewSat = false;
         ${subHasGpx(x) ? `<button type="button" class="hike-map-btn" data-jv="hike" data-id="${jvH(step.id)}" data-sub="${jvH(x.id)}" aria-label="Carte et profil de la randonnée"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 9 9l4 7 3-4 5 8Z"/><circle cx="17" cy="6" r="2"/></svg></button>` : ""}</div>
         ${details(x)}</div>`;
     }).join("");
-    return `<div class="jv-card jv-step"><div class="jv-kicker">${onRoad ? "En route vers" : "Sur place"}</div><h1>${jvH(step.title)}</h1>
+    return `<div class="jv-card jv-step${step.isHotel ? " is-hotel" : ""}"><div class="jv-kicker">${step.isHotel ? "🏨 Hôtel · " : ""}${onRoad ? "En route vers" : "Sur place"}</div><h1>${jvH(step.title)}</h1>
       ${step.subtitle ? `<div class="jv-muted">${jvH(step.subtitle)}</div>` : ""}
       ${jvWxAlertsHtml(step, at)}
       <div class="step-badges-row">${badges.join("")}</div>
@@ -17125,7 +17269,8 @@ let overviewSat = false;
       <div class="jv-row"><button data-jv="apply" data-id="${jvH(p.id)}" data-skip="${p.skip ? 1 : ""}" data-delta="${p.next - p.cur}" class="jv-dark">${p.skip ? "Sauter" : "Raccourcir"}</button><button data-jv="keep" data-id="${jvH(p.id)}">Garder</button></div></div>`;
 
     const track = onRoad ? entry.item : (ROADBOOK_CONFIG.tracks || []).find((t) => t.fromStepId === step.id);
-    if (track) {
+    // Sur place (avant « Je repars »), ni options ni tronçons : ils apparaissent avec le trajet.
+    if (track && jvIsNavigationActive()) {
       const opt = getActiveTrackOption(track);
       const leg = opt && opt.legs && opt.legs[0];
       const url = buildStepOrTrackGoogleMapsUrl(track.id);
@@ -17153,8 +17298,8 @@ let overviewSat = false;
       <div class="jv-muted">${jvH(ROADBOOK_CONFIG.dateLabel)} · ${jvClock(getNowMinutesInTimezone(tz))} là-bas, ${jvClock(getNowMinutesInTimezone("Europe/Paris"))} en France</div>`;
     const rows = ROADBOOK_CONFIG.steps.map((s) => {
       const done = state.trackingActive && isStepCompleted(s.id);
-      return `<li class="${s.id === hereId ? "is-here" : done ? "is-done" : ""}"><time>${map.has(s.id) ? jvClock(map.get(s.id)) : ""}</time>
-        <div><b>${jvH(s.title)}</b>${s.id === hereId ? (entry.type === "track" ? " (en route)" : " (sur place)") : ""}<br><span>${jvH(s.subtitle || "")}</span></div></li>`;
+      return `<li class="${s.id === hereId ? "is-here" : done ? "is-done" : ""}${s.isHotel ? " is-hotel" : ""}"><time>${map.has(s.id) ? jvClock(map.get(s.id)) : ""}</time>
+        <div><b>${s.isHotel ? "🏨 " : ""}${jvH(s.title)}</b>${s.id === hereId ? (entry.type === "track" ? " (en route)" : " (sur place)") : ""}<br><span>${jvH(s.subtitle || "")}</span></div></li>`;
     }).join("");
     return h + `<ol>${rows}</ol>`;
   }
@@ -17168,6 +17313,12 @@ let overviewSat = false;
         jvBar.innerHTML = [["jour", "Navigation"], ["famille", "Famille"], ["detail", "Détail"]].filter(([k]) => !(jvFamilyOnly && k === "jour"))
       .map(([k, l]) => `<button data-jv-view="${k}" aria-pressed="${k === view}">${l}</button>`).join("");
     if (view === "detail") return;
+    // Avant le démarrage : tous les trajets de la journée ; au démarrage : retour au trajet en cours.
+    if (view === "jour") {
+      if (!state.trackingActive) jvAll = true;
+      else if (jvWasIdle) { jvAll = false; jvSelectedStepId = null; }
+      jvWasIdle = !state.trackingActive;
+    }
     const map = computeDerivedStepMinutesMap(true);
     const scroll = jvRoot.scrollTop;
     const stopScroll = (jvRoot.querySelector(".jv-bus ol") || {}).scrollTop || 0;
@@ -17192,9 +17343,15 @@ let overviewSat = false;
   jvRoot.addEventListener("click", (e) => {
     const b = e.target.closest("[data-jv]"); if (!b) return;
     const a = b.dataset.jv, id = b.dataset.id;
-    if (a === "start") { document.getElementById("tracking-toggle-btn").click(); if (jvIsNavigationActive()) jvActivateNavigationMode(); }
+    if (a === "start") {
+      document.getElementById("tracking-toggle-btn").click();
+      // Démarrer vaut aussi « Je repars » du point de départ (pas à la reprise d'une journée en pause).
+      const first = getNextSequenceEntry();
+      if (state.trackingActive && !state.completedSeqCount && first && first.type === "step") validateNextSequenceEntry();
+      const next = getNextSequenceEntry();
+      if (jvIsNavigationActive() || (state.trackingActive && next && next.type === "track")) jvActivateNavigationMode();
+    }
     else if (a === "option") jvChooseOption(id, b.dataset.opt);
-    else if (a === "optopen") { jvOptOpen = true; jvRender(); }
     else if (a === "more") jvRoot.querySelector(".jv-screen").nextElementSibling.scrollIntoView({ behavior: "smooth" });
     else if (a === "navfull") { jvNavFull = !jvNavFull; jvRender(); }
     else if (a === "details") { jvDetailsOpen = !jvDetailsOpen; jvRender(); }
