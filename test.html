@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Meyzieu — Test piéton GPS</title>
+ <title>Perth — Jeudi 5 Septembre</title>
  <style>
  :root {
  --bg: #000000;
@@ -4066,10 +4066,6 @@
   #jv svg polyline{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
   #jv svg .plan{stroke:var(--text-muted);stroke-dasharray:6 4} #jv svg .done{stroke:#6c9cf5;stroke-width:4} #jv svg .ahead{stroke:#f5b23b}
   #jv svg .night{fill:#6c9cf5;opacity:.12} #jv svg .now{stroke:var(--text);stroke-width:1} #jv svg .me{fill:#6c9cf5;stroke:#fff;stroke-width:2} #jv svg .bad{fill:#ef4444}
-  #jv .jv-adaptive-chip,#jv .jv-context-alert{align-self:flex-start;max-width:calc(100% - 8px);padding:4px 9px;border-radius:999px;background:rgba(8,15,24,.78);border:1px solid rgba(255,255,255,.16);color:#eaf1fa;font-size:11px;font-weight:700;backdrop-filter:blur(10px)}
-  #jv .jv-adaptive-chip{color:#bdebdc} #jv .jv-context-alert{color:#f8d48a} #jv .jv-context-alert[hidden]{display:none}
-  #jv .jv-journal{margin:0 0 7px;font-size:11px;color:var(--text-secondary)} #jv .jv-journal summary{cursor:pointer;list-style:none;padding:5px 8px;border-radius:10px;background:rgba(127,140,160,.12);font-weight:700} #jv .jv-journal summary::-webkit-details-marker{display:none}
-  #jv .jv-journal-body{padding:7px 4px 2px} #jv .jv-journal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px} #jv .jv-journal-stats span{display:flex;flex-direction:column;padding:6px;border-radius:9px;background:rgba(127,140,160,.1)} #jv .jv-journal-stats b{font-size:13px;color:var(--text)} #jv .jv-journal-stats small{font-size:9px;color:var(--text-muted)} #jv .jv-journal ol{margin:7px 0 0;padding-left:18px} #jv .jv-journal li{padding:2px 0} #jv .jv-journal time{font-variant-numeric:tabular-nums;color:var(--text-muted);margin-right:5px}
   #jv .jv-next{padding:8px 12px;border-radius:14px} #jv .jv-next b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #jv .jv-next span{font-size:13px;color:var(--text-muted)}
   #jv button.jv-warn{flex:none;min-height:36px;padding:0 10px;font-size:13px;color:#f5b23b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #jv button.jv-warn.is-quiet{color:var(--text-muted)} #jv .jv-card button.jv-zoom{width:100%;margin-top:8px;min-height:44px}
@@ -4298,7 +4294,7 @@
   #jv .jv-tiles path.jv-ribbon{stroke:color-mix(in srgb,var(--mc) 70%,#5aa9ff);stroke-width:calc(9px * var(--rk,1))}
   #jv .jv-tiles path.jv-ribbon-done{stroke:#9aa3b2;stroke-width:calc(8px * var(--rk,1));opacity:.85}
   #jv .jv-tiles path.jv-dirarrow{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  #jv .jv-sheet.nav-compact>:not(.jv-compact):not(.jv-actions):not(.jv-warn):not(.jv-rainalert):not(.jv-optrow):not(.jv-optmini){display:none}
+  #jv .jv-sheet.nav-compact>:not(.jv-compact):not(.jv-actions):not(.jv-rainalert):not(.jv-optrow):not(.jv-optmini){display:none}
   #jv .jv-sheet button.jv-compact{display:block;width:100%;border:0;background:transparent;padding:0 0 6px;text-align:left;color:var(--text)}
   #jv .jv-compact small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
   #jv .jv-compact span{display:flex;align-items:baseline;gap:10px}
@@ -4342,73 +4338,8 @@
   html.theme-light #jv-newstep :is(input,textarea){background:#f4f6fb;border-color:#d5dbe8} html.theme-light #jv-newstep :is(input,textarea):focus{border-color:#0b46c4;background:#fff}
   html.theme-light #jv-newstep [data-ns=cancel]{border-color:#d5dbe8}
   @media (prefers-reduced-motion:reduce){#jv-newstep form{animation:none}}
-  /* Ligne d'horizon */
-  #jv .jv-hero button.jv-horizon{display:flex;gap:6px;align-items:stretch;flex:none;width:100%;height:52px;min-height:52px;margin:0;padding:0 8px;border-radius:14px;color:var(--text)}
-  #jv .hz-track{display:block;flex:1;position:relative;height:100%}
-  #jv .hz-count{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:28px;line-height:1.1;border-right:1px solid var(--border);padding-right:5px}
-  #jv .hz-count b{font-size:15px} #jv .hz-count small{font-size:10px;color:var(--text-muted);margin:0} #jv .hz-count em{font-size:10px;font-style:normal;font-weight:800}
-  #jv .hz-track>*{position:absolute;transform:translateX(-50%);font-style:normal}
-  #jv .hz-track>.hz-rain{transform:none;bottom:13px;background:#2f7bff;opacity:.55;border-radius:3px 3px 0 0}
-  #jv .hz-hour{bottom:0;font-size:9px;font-weight:700;color:var(--text-muted)}
-  #jv .hz-sun{top:1px;font-size:13px;line-height:1}
-  #jv .hz-close{top:2px;font-size:10px;line-height:1}
-  #jv .hz-close::after{content:"";position:absolute;left:50%;top:12px;height:25px;border-left:2px dashed var(--text-muted)}
-  #jv .hz-close.missed::after{border-color:#d92d20}
-  #jv .hz-step{top:18px;z-index:1;width:17px;height:17px;border-radius:50%;background:#0b46c4;color:#fff;font-size:9px;line-height:17px;text-align:center}
-  #jv .hz-step.small{top:23px;width:7px;height:7px}
-  #jv .hz-step.hotel{background:#f5b23b;color:#111;border-radius:4px}
-  #jv .hz-step.here{background:#0a8a4a;color:#fff;box-shadow:0 0 0 3px rgba(10,138,74,.35);z-index:2}
-  #jv .hz-step.bad{background:#d92d20;color:#fff}
-  #jv-voice-toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2000;padding:12px 14px;border-radius:14px;background:#0b46c4;color:#fff;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-  #jv-voice-toast[hidden]{display:none}
-  @media(max-height:900px){#jv .jv-hero .jv-zoomctl{display:grid;grid-template-columns:auto auto;gap:6px}}
-  @media(max-height:700px){#jv .jv-hero button.jv-horizon{height:40px;min-height:40px}#jv .hz-hour{display:none}#jv .hz-step{top:12px}#jv .hz-step.small{top:17px}#jv .hz-track>.hz-rain{bottom:2px}#jv .hz-close::after{height:20px}}
-  /* Que sacrifier ? */
-  #jv .jv-sacrifice{margin-top:auto;position:relative;z-index:3;color:var(--text)}
-  #jv .jv-sac-head{display:flex;justify-content:space-between;align-items:center;border-radius:18px;padding:8px 12px;margin-bottom:8px}
-  #jv .jv-sac-head b{display:block;font-size:17px} #jv .jv-sac-head small{margin:0;font-size:12px;color:var(--text-muted)}
-  #jv .jv-sac-head button{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text)}
-  #jv .jv-sac-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:none}
-  #jv .jv-sac-card{flex:0 0 84%;scroll-snap-align:center;display:flex;flex-direction:column;border-radius:20px;padding:12px 14px;background:var(--surface-elevated);border:2px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-  #jv .jv-sac-card.best{border-color:#0a8a4a}
-  #jv .jv-sac-card h3{display:flex;justify-content:space-between;gap:6px;margin:0;font-size:15px}
-  #jv .jv-sac-card em{font-style:normal;font-size:10px;font-weight:800;background:#0a8a4a;color:#fff;border-radius:99px;padding:3px 8px}
-  #jv .jv-sac-card p{margin:6px 0;font-size:13px}
-  #jv .jv-sac-card.none{opacity:.65}
-  #jv .jv-sac-back{display:flex;align-items:baseline;gap:8px;margin-top:auto} #jv .jv-sac-back strong{font-size:30px} #jv .jv-sac-back .gain{font-weight:800;color:#0a8a4a}
-  #jv .jv-sac-card small{margin:0 0 8px;font-size:12px;font-weight:800} #jv .jv-sac-card small.ok{color:#0a8a4a} #jv .jv-sac-card small.bad{color:#e08600}
-  #jv .jv-sac-card button{min-height:42px;border:0;border-radius:99px;background:#0b46c4;color:#fff;font-weight:800}
-  /* Voyage dans le temps */
-  #jv .jv-hero.time-mode .jv-sheet{display:none!important}
-  #jv .jv-hero.time-mode .jv-mid{margin-bottom:auto}
-  #jv .jv-timebar{margin-top:auto;position:relative;z-index:3;border-radius:22px;padding:10px 14px;color:var(--text)}
-  #jv .jv-time-head{display:flex;justify-content:space-between;align-items:center}
-  #jv .jv-time-head b{font-size:30px}
-  #jv .jv-time-head button{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text)}
-  #jv #jv-time-info strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #jv .jv-time-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-  #jv .jv-time-chips span{padding:3px 9px;border-radius:99px;border:1px solid var(--border);font-size:12px;font-weight:700}
-  #jv .jv-time-chips .is-closed{border-color:#d92d20;color:#d92d20} #jv .jv-time-chips .is-open{border-color:#0a8a4a;color:#0a8a4a}
-  #jv #jv-time-info small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted)}
-  #jv #jv-time-info i{width:9px;height:9px;border-radius:50%;background:#0a8a4a;margin-left:6px} #jv #jv-time-info i.closed{background:#d92d20}
-  #jv .jv-time-range{width:100%;height:44px;margin:4px 0 0;accent-color:#0b46c4;touch-action:none}
-  #jv .jv-time-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)}
-  #jv .jv-tiles .jv-time-ring{fill:none;stroke-width:4} #jv .jv-tiles .jv-time-ring.open{stroke:#0a8a4a} #jv .jv-tiles .jv-time-ring.closed{stroke:#d92d20}
-  #jv .jv-tiles .jv-time-halo{fill:rgba(255,140,0,.28)} #jv .jv-tiles .jv-time-me{fill:#ff8c00;stroke:#fff;stroke-width:3}
-  /* Jauge de marge autour de « Je repars » */
-  #jv .jv-slack{--c:#0a8a4a;flex:1;padding:4px;border-radius:99px;background:conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--text) 14%,transparent) 0)}
-  #jv .jv-slack.warn{--c:#e08600} #jv .jv-slack.bad{--c:#d92d20}
-  #jv .jv-slack .jv-slide{display:block;width:100%;background:var(--surface-elevated)}
-  #jv .jv-slack .jv-slide{--tone:var(--c);border-color:var(--c)}
-  #jv .jv-actions.has-slack{flex-wrap:wrap;gap:5px 10px;padding:4px 0}
-  @media(max-height:700px){#jv .jv-actions.has-slack{position:sticky;bottom:0;z-index:2;background:var(--surface-elevated)}}
-  @media(max-height:700px){#jv .jv-hero .jv-zoomctl{display:grid;grid-template-columns:36px 36px;gap:4px}#jv .jv-hero .jv-zoomctl button{width:36px;height:36px;min-height:36px}}
-  #jv .jv-slack-text{flex-basis:100%;text-align:center;font-size:12px;font-weight:800;color:#0a8a4a}
-  #jv .jv-slack-text.warn{color:#f5b23b} #jv .jv-slack-text.bad{color:#ff6b6b}
-  html.theme-light #jv .jv-slack-text.warn{color:#8a4300} html.theme-light #jv .jv-slack-text.bad{color:#b00020}
-  html:not(.theme-light) #jv .jv-slack-text.ok{color:#22d3a5}
   /* Journée pas démarrée : seul le bouton de démarrage */
-  #jv .jv-sheet.is-idle>:not(.jv-actions):not(.jv-preview):not(.jv-warn),#jv .jv-sheet.is-idle .jv-go{display:none!important}
+  #jv .jv-sheet.is-idle>:not(.jv-actions):not(.jv-preview),#jv .jv-sheet.is-idle .jv-go{display:none!important}
   /* Aperçu avant le démarrage : profil et rythme (le bouton reste toujours visible dessous) */
   #jv .jv-sheet.is-idle{display:flex;flex-direction:column;overflow:hidden;max-height:52%}
   #jv .jv-sheet.is-idle.pv-open{max-height:66%}
@@ -4987,169 +4918,871 @@
  <!-- ====================================================================== -->
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
 <script id="roadbook-config-json" type="application/json">
-
 {
-  "dayId": "meyzieu-test-pieton-2026-12-27",
-  "isoDate": "2026-12-27",
-  "dateLabel": "Dimanche 27 décembre",
-  "cityLabel": "Meyzieu",
-  "timezone": "Europe/Paris",
-  "hotelName": "Départ — 19 rue Maryse Hilsz",
-  "navigation": {
-    "app": ""
-  },
-  "map": {
-    "cartoKey": "",
-    "tileUrls": [
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
-    ],
-    "subdomains": [
-      "a",
-      "b",
-      "c"
-    ],
-    "lightStyle": true,
-    "zoomMin": 0.75,
-    "zoomMinOverview": 0.3,
-    "zoomMinHike": 0.3,
-    "zoomMax": 16,
-    "zoomStepFactor": 1.3,
-    "hideStepLinkInZoomMode": true,
-    "zoomDetailBgColor": "#0f172a",
-    "zoomDetailBorderColor": "#7dd3fc",
-    "zoomDetailTextColor": "#ffffff",
-    "trackingCompletedStepColor": "#64748b",
-    "trackingCompletedStepTextColor": "#f8fafc",
-    "trackingCompletedRouteColor": "#64748b",
-    "trackingHideRouteToCompletedStep": true
-  },
-  "transit": {
-    "waitFactor": 0.5
-  },
-  "steps": [
-    {
-      "id": "step-1",
-      "order": 1,
-      "title": "Départ — 19 rue Maryse Hilsz",
-      "subtitle": "Départ à pied",
-      "visitDurationMin": 0,
-      "isHotel": false,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Point de départ du test GPS, devant le 19 rue Maryse Hilsz à Meyzieu.",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Étape de test — accès extérieur"
-      }
-    },
-    {
-      "id": "step-2",
-      "order": 2,
-      "title": "Rue Jean Mermoz",
-      "subtitle": "Premier repère",
-      "visitDurationMin": 2,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.782602,
-      "lng": 4.999278,
-      "summary": "Premier point de passage du circuit piéton, dans le secteur de la rue Jean Mermoz.",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Étape de test — accès extérieur"
-      }
-    },
-    {
-      "id": "step-3",
-      "order": 3,
-      "title": "Rue Gabriel Voisin",
-      "subtitle": "Changement de direction",
-      "visitDurationMin": 3,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.784808,
-      "lng": 5.000421,
-      "summary": "Deuxième repère du test, dans le secteur de la rue Gabriel Voisin.",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Étape de test — accès extérieur"
-      }
-    },
-    {
-      "id": "step-4",
-      "order": 4,
-      "title": "Rue Alain Fournier",
-      "subtitle": "Dernier point intermédiaire",
-      "visitDurationMin": 3,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.786043,
-      "lng": 5.001653,
-      "summary": "Troisième repère du test, dans le secteur de la rue Alain Fournier.",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Étape de test — accès extérieur"
-      }
-    },
-    {
-      "id": "step-5",
-      "order": 5,
-      "title": "Retour — 19 rue Maryse Hilsz",
-      "subtitle": "Arrivée",
-      "visitDurationMin": 0,
-      "isHotel": false,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Fin de la boucle et retour au point de départ.",
-      "openingHours": {
-        "alwaysOpen": true,
-        "label": "Étape de test — accès extérieur"
-      }
-    }
-  ],
-  "tracks": [
-    {
-      "id": "track-1",
-      "fromStepId": "step-1",
-      "toStepId": "step-2",
-      "mode": "walk",
-      "distanceKm": 0.2,
-      "durationMin": 3,
-      "description": "Marche vers la rue Jean Mermoz."
-    },
-    {
-      "id": "track-2",
-      "fromStepId": "step-2",
-      "toStepId": "step-3",
-      "mode": "walk",
-      "distanceKm": 0.35,
-      "durationMin": 5,
-      "description": "Marche vers la rue Gabriel Voisin."
-    },
-    {
-      "id": "track-3",
-      "fromStepId": "step-3",
-      "toStepId": "step-4",
-      "mode": "walk",
-      "distanceKm": 0.25,
-      "durationMin": 4,
-      "description": "Marche vers la rue Alain Fournier."
-    },
-    {
-      "id": "track-4",
-      "fromStepId": "step-4",
-      "toStepId": "step-5",
-      "mode": "walk",
-      "distanceKm": 0.75,
-      "durationMin": 10,
-      "description": "Retour à pied au 19 rue Maryse Hilsz."
-    }
-  ]
+ "dayId": "perth-2026-09-05",
+ "isoDate": "2026-09-05",
+ "dateLabel": "Jeudi 5 septembre",
+ "cityLabel": "Perth",
+ "timezone": "Australia/Perth",
+ "hotelName": "Pensione Hotel Perth",
+ "navigation": {
+   "app": ""
+ },
+ "map": {
+ "cartoKey": "",
+ "tileUrls": [
+ "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+ "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+ "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+ ],
+ "subdomains": [
+ "a",
+ "b",
+ "c"
+ ],
+ "lightStyle": true,
+ "zoomMin": 0.75,
+ "zoomMinOverview": 0.3,
+ "zoomMinHike": 0.3,
+ "zoomMax": 16,
+ "zoomStepFactor": 1.3,
+ "hideStepLinkInZoomMode": true,
+ "zoomDetailBgColor": "#0f172a",
+ "zoomDetailBorderColor": "#7dd3fc",
+ "zoomDetailTextColor": "#ffffff",
+ "trackingCompletedStepColor": "#64748b",
+ "trackingCompletedStepTextColor": "#f8fafc",
+ "trackingCompletedRouteColor": "#64748b",
+ "trackingHideRouteToCompletedStep": true
+ },
+ "transit": {
+ "waitFactor": 0.5
+ },
+ "hotelServices": [
+ "Wi-Fi",
+ "Réception 8h–17h",
+ "Bagagerie",
+ "Climatisation",
+ "Cour intérieure"
+ ],
+ "airportCoords": {
+ "LYS": {
+ "code": "LYS",
+ "name": "Lyon-Saint-Exupéry",
+ "lat": 45.7256,
+ "lng": 5.0811
+ },
+ "DXB": {
+ "code": "DXB",
+ "name": "Dubaï International",
+ "lat": 25.2532,
+ "lng": 55.3657
+ },
+ "PER": {
+ "code": "PER",
+ "name": "Perth Airport",
+ "lat": -31.9403,
+ "lng": 115.9672
+ }
+ },
+ "flights": [
+ {
+ "id": "flight-lys-per-2026-12-12",
+ "title": "Lyon → Dubaï → Perth (12–13 déc. 2026)",
+ "legs": [
+ {
+ "airline": "Emirates",
+ "flightNumber": "EK 82",
+ "from": "Lyon (LYS)",
+ "depTerminal": "T1",
+ "to": "Dubaï (DXB)",
+ "arrTerminal": "T3",
+ "depDate": "2026-12-12",
+ "depTime": "13:55",
+ "depTz": "Europe/Paris",
+ "arrDate": "2026-12-13",
+ "arrTime": "00:15",
+ "arrTz": "Asia/Dubai",
+ "layoverInfo": "Escale de 2h46 à Dubaï (DXB) Terminal 3 : correspondance en zone internationale vers le vol long-courrier Emirates EK 420 à destination de Perth (PER).",
+ "documents": [
+ {
+ "label": "Billet électronique Emirates (PDF)",
+ "url": "docs/Billet_Emirates_EK82_EK420.pdf"
+ },
+ {
+ "label": "Plan Terminal 3 DXB",
+ "url": "https://www.dubaiairports.ae/before-you-fly/to-from-the-airport/terminal-3"
+ }
+ ]
+ },
+ {
+ "airline": "Emirates",
+ "flightNumber": "EK 420",
+ "from": "Dubaï (DXB)",
+ "depTerminal": "T3",
+ "to": "Perth (PER)",
+ "arrTerminal": "T1",
+ "depDate": "2026-12-13",
+ "depTime": "03:01",
+ "depTz": "Asia/Dubai",
+ "arrDate": "2026-12-13",
+ "arrTime": "17:45",
+ "arrTz": "Australia/Perth"
+ }
+ ]
+ }
+ ],
+ "steps": [
+ {
+ "id": "step-1",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Accès continu"
+ },
+ "order": 1,
+ "title": "Pensione Hotel Perth",
+ "subtitle": "Départ matinal — Northbridge",
+ "visitDurationMin": 0,
+ "isHotel": true,
+ "countsAsStep": false,
+ "lat": -31.9467,
+ "lng": 115.8602,
+ "summary": "Départ depuis Pensione Hotel Perth au nord de Northbridge pour rejoindre le cœur historique et les berges de la Swan River.",
+ "notes": "Cheminement matinal calme vers le sud-est.",
+ "documents": [
+ {
+ "label": "Réservation Pensione Hotel Perth",
+ "url": "docs/Reservation_Pensione_Hotel_Perth.pdf"
+ }
+ ]
+ },
+ {
+ "id": "step-2",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Jardins ouverts 24h/24"
+ },
+ "order": 2,
+ "title": "Stirling Gardens & Supreme Court Gardens",
+ "subtitle": "Jardins du centre et l'Old Court House",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9564,
+ "lng": 115.8628,
+ "summary": "Espaces verts historiques entre St Georges Terrace et la rivière, bordés par l'ancien palais de justice (1836).",
+ "info": "L'Old Court House (1836) est l'un des plus anciens bâtiments publics conservés d'Australie-Occidentale.",
+ "important": "Traverser prudemment St Georges Terrace et les abords de la rivière.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-3",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Esplanade & quais ouverts 24h/24"
+ },
+ "order": 3,
+ "title": "Elizabeth Quay & Barrack Street Jetty",
+ "subtitle": "Bassin fluvial et abords de l'embarcadère historique",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9587,
+ "lng": 115.8576,
+ "summary": "Aménagement riverain ouvrant le centre de Perth sur la Swan River.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-4",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Promenade ouverte 24h/24"
+ },
+ "order": 4,
+ "title": "Mounts Bay Road Riverfront",
+ "subtitle": "Promenade longeant la Swan River vers l'ouest",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9612,
+ "lng": 115.8458,
+ "summary": "Cheminement au bord de l'eau en contrebas des pentes calcaires de Kings Park.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-5",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Belvédère ouvert 24h/24"
+ },
+ "order": 5,
+ "title": "Kings Park — Fraser Avenue Lookout",
+ "subtitle": "Belvédère surplombant la Swan River et Perth",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9602,
+ "lng": 115.8387,
+ "summary": "Point de vue panoramique sur la ville, la Swan et la Canning River.",
+ "info": "Vue dégagée sur le front de Perth et la confluence avec la Canning River.",
+ "important": "Rester sur les chemins balisés et prévoir de l'eau.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-6",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Mémorial ouvert 24h/24"
+ },
+ "order": 6,
+ "title": "State War Memorial & Flame of Remembrance",
+ "subtitle": "Esplanade commémorative et panorama",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9616,
+ "lng": 115.8342,
+ "summary": "Monument extérieur solennel doté d'une flamme perpétuelle.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-7",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Jardin botanique ouvert 24h/24"
+ },
+ "order": 7,
+ "title": "Western Australian Botanic Garden",
+ "subtitle": "Collections végétales endémiques d'Australie-Occidentale",
+ "visitDurationMin": 30,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9619,
+ "lng": 115.8266,
+ "summary": "Jardin dédié à la flore locale : eucalyptus, banksias et espèces de bush.",
+ "subSteps": [
+ {
+ "id": "step-7-sub-1",
+ "title": "Boucle de la flore endémique (exemple)",
+ "distanceKm": 0.9,
+ "durationMin": 25,
+ "difficulty": "Facile",
+ "description": "Petite boucle sur sentier aménagé.",
+ "gpx": "<?xml version='1.0' encoding='UTF-8' standalone='no'?><gpx xmlns='http://www.topografix.com/GPX/1/1' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' creator='Sports Tracker' version='1.1' xsi:schemaLocation='http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd'><metadata><name>2101</name><author><name>franckrichoilley</name></author></metadata><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>Begin</name><desc>Auto-generated</desc><type>Begin</type></wpt><wpt lat='-31.963157' lon='115.829250'><ele>9.32</ele><name>Church</name><type>Building</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962304' lon='115.828010'><ele>9.12</ele><name>Grave</name><type>Emergency</type></wpt><wpt lat='-31.962421' lon='115.828150'><ele>9.17</ele><name>Waypoint 1</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962682' lon='115.828260'><ele>9.2</ele><name>Waypoint 2</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962792' lon='115.828660'><ele>9.77</ele><name>Waypoint 3</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.962922' lon='115.828900'><ele>9.75</ele><name>Waypoint 4</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963069' lon='115.829100'><ele>9.56</ele><name>Waypoint 5</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963157' lon='115.829240'><ele>9.32</ele><name>Waypoint 6</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.961982' lon='115.829860'><ele>9.5</ele><name>Cliffs</name><type>Cliff</type></wpt><wpt lat='-31.963155' lon='115.829240'><ele>9.32</ele><name>Waypoint 7</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963232' lon='115.829190'><ele>9.16</ele><name>Waypoint 8</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963322' lon='115.829040'><ele>8.9</ele><name>Waypoint 9</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963358' lon='115.828820'><ele>8.42</ele><name>Waypoint 10</name><desc>Auto-generated</desc><type>Waypoint</type></wpt><wpt lat='-31.963821' lon='115.828500'><ele>8.96</ele><name>End</name><desc>Auto-generated</desc><type>End</type></wpt><rte><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829250'><ele>9.32</ele></rtept><rtept lat='-31.963066' lon='115.829100'><ele>9.57</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962304' lon='115.828010'><ele>9.12</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962421' lon='115.828150'><ele>9.17</ele></rtept><rtept lat='-31.962504' lon='115.828200'><ele>8.99</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962682' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962683' lon='115.828260'><ele>9.2</ele></rtept><rtept lat='-31.962748' lon='115.828470'><ele>9.62</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962792' lon='115.828660'><ele>9.77</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.962922' lon='115.828900'><ele>9.75</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963069' lon='115.829100'><ele>9.56</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963157' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.961982' lon='115.829860'><ele>9.5</ele></rtept><rtept lat='-31.963155' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963156' lon='115.829240'><ele>9.32</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963232' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963231' lon='115.829190'><ele>9.16</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963322' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963323' lon='115.829040'><ele>8.9</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963358' lon='115.828820'><ele>8.42</ele></rtept><rtept lat='-31.963571' lon='115.828690'><ele>8.12</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept><rtept lat='-31.963821' lon='115.828500'><ele>8.96</ele></rtept></rte></gpx>"
+ },
+ {
+ "id": "step-7-sub-2",
+ "title": "Sentier du belvédère (exemple)",
+ "distanceKm": 2.8,
+ "durationMin": 55,
+ "difficulty": "Difficile",
+ "description": "Montée plus soutenue avec vue sur la rivière.",
+ "gpx": "<?xml version='1.0' encoding='UTF-8'?><gpx version='1.1' creator='exemple' xmlns='http://www.topografix.com/GPX/1/1'><trk><name>Sentier belvedere (exemple)</name><trkseg><trkpt lat='-31.961900' lon='115.832642'><ele>28.0</ele></trkpt><trkpt lat='-31.961658' lon='115.832618'><ele>28.2</ele></trkpt><trkpt lat='-31.961418' lon='115.832545'><ele>27.9</ele></trkpt><trkpt lat='-31.961182' lon='115.832425'><ele>28.7</ele></trkpt><trkpt lat='-31.960952' lon='115.832257'><ele>28.3</ele></trkpt><trkpt lat='-31.960729' lon='115.832044'><ele>29.2</ele></trkpt><trkpt lat='-31.960516' lon='115.831787'><ele>29.1</ele></trkpt><trkpt lat='-31.960314' lon='115.831488'><ele>29.5</ele></trkpt><trkpt lat='-31.960125' lon='115.831150'><ele>29.8</ele></trkpt><trkpt lat='-31.959950' lon='115.830776'><ele>29.7</ele></trkpt><trkpt lat='-31.959791' lon='115.830367'><ele>30.3</ele></trkpt><trkpt lat='-31.959648' lon='115.829929'><ele>29.7</ele></trkpt><trkpt lat='-31.959524' lon='115.829463'><ele>29.8</ele></trkpt><trkpt lat='-31.959419' lon='115.828975'><ele>28.8</ele></trkpt><trkpt lat='-31.959334' lon='115.828467'><ele>28.4</ele></trkpt><trkpt lat='-31.959270' lon='115.827945'><ele>28.1</ele></trkpt><trkpt lat='-31.959226' lon='115.827411'><ele>28.5</ele></trkpt><trkpt lat='-31.959205' lon='115.826871'><ele>32.8</ele></trkpt><trkpt lat='-31.959205' lon='115.826329'><ele>38.4</ele></trkpt><trkpt lat='-31.959226' lon='115.825789'><ele>45.5</ele></trkpt><trkpt lat='-31.959270' lon='115.825255'><ele>50.0</ele></trkpt><trkpt lat='-31.959334' lon='115.824733'><ele>52.0</ele></trkpt><trkpt lat='-31.959419' lon='115.824225'><ele>52.3</ele></trkpt><trkpt lat='-31.959524' lon='115.823737'><ele>52.5</ele></trkpt><trkpt lat='-31.959648' lon='115.823271'><ele>53.8</ele></trkpt><trkpt lat='-31.959791' lon='115.822833'><ele>54.2</ele></trkpt><trkpt lat='-31.959950' lon='115.822424'><ele>56.0</ele></trkpt><trkpt lat='-31.960125' lon='115.822050'><ele>56.7</ele></trkpt><trkpt lat='-31.960314' lon='115.821712'><ele>58.1</ele></trkpt><trkpt lat='-31.960516' lon='115.821413'><ele>59.0</ele></trkpt><trkpt lat='-31.960729' lon='115.821156'><ele>59.4</ele></trkpt><trkpt lat='-31.960952' lon='115.820943'><ele>60.2</ele></trkpt><trkpt lat='-31.961182' lon='115.820775'><ele>59.7</ele></trkpt><trkpt lat='-31.961418' lon='115.820655'><ele>60.5</ele></trkpt><trkpt lat='-31.961658' lon='115.820582'><ele>60.4</ele></trkpt><trkpt lat='-31.961900' lon='115.820558'><ele>61.1</ele></trkpt><trkpt lat='-31.962142' lon='115.820582'><ele>61.5</ele></trkpt><trkpt lat='-31.962382' lon='115.820655'><ele>61.6</ele></trkpt><trkpt lat='-31.962618' lon='115.820775'><ele>62.2</ele></trkpt><trkpt lat='-31.962848' lon='115.820943'><ele>61.5</ele></trkpt><trkpt lat='-31.963071' lon='115.821156'><ele>60.8</ele></trkpt><trkpt lat='-31.963284' lon='115.821413'><ele>57.8</ele></trkpt><trkpt lat='-31.963486' lon='115.821712'><ele>55.1</ele></trkpt><trkpt lat='-31.963675' lon='115.822050'><ele>52.0</ele></trkpt><trkpt lat='-31.963850' lon='115.822424'><ele>49.4</ele></trkpt><trkpt lat='-31.964009' lon='115.822833'><ele>48.4</ele></trkpt><trkpt lat='-31.964152' lon='115.823271'><ele>47.6</ele></trkpt><trkpt lat='-31.964276' lon='115.823737'><ele>47.6</ele></trkpt><trkpt lat='-31.964381' lon='115.824225'><ele>45.9</ele></trkpt><trkpt lat='-31.964466' lon='115.824733'><ele>44.6</ele></trkpt><trkpt lat='-31.964530' lon='115.825255'><ele>42.6</ele></trkpt><trkpt lat='-31.964574' lon='115.825789'><ele>40.3</ele></trkpt><trkpt lat='-31.964595' lon='115.826329'><ele>38.7</ele></trkpt><trkpt lat='-31.964595' lon='115.826871'><ele>36.3</ele></trkpt><trkpt lat='-31.964574' lon='115.827411'><ele>35.5</ele></trkpt><trkpt lat='-31.964530' lon='115.827945'><ele>34.1</ele></trkpt><trkpt lat='-31.964466' lon='115.828467'><ele>34.1</ele></trkpt><trkpt lat='-31.964381' lon='115.828975'><ele>33.9</ele></trkpt><trkpt lat='-31.964276' lon='115.829463'><ele>33.6</ele></trkpt><trkpt lat='-31.964152' lon='115.829929'><ele>33.6</ele></trkpt><trkpt lat='-31.964009' lon='115.830367'><ele>32.6</ele></trkpt><trkpt lat='-31.963850' lon='115.830776'><ele>32.6</ele></trkpt><trkpt lat='-31.963675' lon='115.831150'><ele>31.4</ele></trkpt><trkpt lat='-31.963486' lon='115.831488'><ele>31.1</ele></trkpt><trkpt lat='-31.963284' lon='115.831787'><ele>30.3</ele></trkpt><trkpt lat='-31.963071' lon='115.832044'><ele>29.6</ele></trkpt><trkpt lat='-31.962848' lon='115.832257'><ele>29.4</ele></trkpt><trkpt lat='-31.962618' lon='115.832425'><ele>28.4</ele></trkpt><trkpt lat='-31.962382' lon='115.832545'><ele>28.6</ele></trkpt><trkpt lat='-31.962142' lon='115.832618'><ele>27.8</ele></trkpt><trkpt lat='-31.961900' lon='115.832642'><ele>28.1</ele></trkpt></trkseg></trk></gpx>",
+ "info": "Prévoir de l'eau et des chaussures fermées (exemple).",
+ "documents": [
+ {
+ "label": "Carte du sentier (exemple)",
+ "url": "docs/Sentier_Belvedere.pdf"
+ }
+ ]
+ }
+ ],
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-8",
+ "openingHours": {
+ "alwaysOpen": false,
+ "openMin": 540,
+ "closeMin": 1020,
+ "label": "Passerelle 09h00–17h00"
+ },
+ "order": 8,
+ "title": "Lotterywest Federation Walkway",
+ "subtitle": "Passerelle suspendue au niveau de la canopée",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9609,
+ "lng": 115.8229,
+ "summary": "Passerelle légère permettant d'observer la canopée de Kings Park.",
+ "info": "Structure en verre et acier légère à hauteur des cimes.",
+ "important": "Accès soumis aux horaires de la passerelle (09h00–17h00) et à la météo.",
+ "fare": "Gratuit",
+ "documents": [
+ {
+ "label": "Carte des sentiers Kings Park (PDF)",
+ "url": "docs/Kings_Park_Walks_Map.pdf"
+ }
+ ]
+ },
+ {
+ "id": "step-9",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Extérieurs & rues ouverts"
+ },
+ "order": 9,
+ "title": "Subiaco — Rokeby Road & Architecture",
+ "subtitle": "Façades historiques et ruelles calmes",
+ "visitDurationMin": 25,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9469,
+ "lng": 115.8256,
+ "summary": "Quartier historique marqué par ses bâtiments fédération et victoriens.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-10",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 10,
+ "title": "Theatre Gardens & Subiaco Oval Legacy",
+ "subtitle": "Parc de quartier sur l'ancien site du stade",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9445,
+ "lng": 115.8299,
+ "summary": "Espace vert paysager aménagé sur l'ancienne emprise de Subiaco Oval.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-11",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Quartier & rues ouverts"
+ },
+ "order": 11,
+ "title": "West Leederville — Rues & Cottages",
+ "subtitle": "Quartier résidentiel paisible et arbres matures",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9412,
+ "lng": 115.8398,
+ "summary": "Transition calme entre Subiaco et West Perth.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-12",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Abords & rues ouverts"
+ },
+ "order": 12,
+ "title": "Harbour Town / West Perth Heritage Edge",
+ "subtitle": "Lisière ferroviaire et abords ouest du centre",
+ "visitDurationMin": 10,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9455,
+ "lng": 115.8476,
+ "summary": "Passage vers Northbridge le long des abords ouest.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-13",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Square ouvert 24h/24"
+ },
+ "order": 13,
+ "title": "Russell Square — Northbridge",
+ "subtitle": "Square historique et grands figuiers",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9452,
+ "lng": 115.8559,
+ "summary": "Place arborée traditionnelle de Northbridge.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-14",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 14,
+ "title": "Hyde Park — Rive Sud & Allées",
+ "subtitle": "Lacs urbains et grands arbres centenaires",
+ "visitDurationMin": 25,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9382,
+ "lng": 115.8612,
+ "summary": "Parc autour de deux plans d'eau bordés de grands arbres.",
+ "info": "Créé à la fin du XIXe siècle autour de deux bassins.",
+ "important": "Ne pas nourrir les oiseaux d'eau avec du pain.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-15",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 15,
+ "title": "Hyde Park — Boucle des Lacs",
+ "subtitle": "Promenade tranquille autour du bassin nord",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9356,
+ "lng": 115.8604,
+ "summary": "Tour des lacs dans un cadre naturel paisible.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-16",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Façades & rues ouverts"
+ },
+ "order": 16,
+ "title": "Beaufort Street — Façades & Ruelles",
+ "subtitle": "Patrimoine de quartier et rues transversales",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9368,
+ "lng": 115.8705,
+ "summary": "Façades anciennes et rues calmes adjacentes.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-17",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Parc ouvert 24h/24"
+ },
+ "order": 17,
+ "title": "Forrest Park & Highgate Heritage",
+ "subtitle": "Espace vert de quartier et maisons anciennes",
+ "visitDurationMin": 15,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9408,
+ "lng": 115.8722,
+ "summary": "Square calme entouré de maisons à véranda à Highgate.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-18",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Ruelles & façades ouverts"
+ },
+ "order": 18,
+ "title": "Lake Street & Brisbane Street Heritage",
+ "subtitle": "Ruelles historiques et maisons à véranda de Northbridge",
+ "visitDurationMin": 20,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9438,
+ "lng": 115.8606,
+ "summary": "Ruelles anciennes de Northbridge.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-19",
+ "openingHours": {
+ "alwaysOpen": true,
+ "label": "Rues ouvertes"
+ },
+ "order": 19,
+ "title": "Northbridge — Rues Calmes du Nord",
+ "subtitle": "Approche finale vers Pensione Hotel Perth",
+ "visitDurationMin": 10,
+ "isHotel": false,
+ "countsAsStep": true,
+ "lat": -31.9456,
+ "lng": 115.8598,
+ "summary": "Dernière courte transition à pied vers l'hôtel.",
+ "fare": "Gratuit"
+ },
+ {
+ "id": "step-20",
+ "order": 20,
+ "title": "Pensione Hotel Perth",
+ "subtitle": "Retour à l'hôtel — fin de journée à Northbridge",
+ "visitDurationMin": 0,
+ "isHotel": true,
+ "countsAsStep": false,
+ "lat": -31.9467,
+ "lng": 115.8602,
+ "summary": "Arrivée finale à Pensione Hotel Perth."
+ }
+ ],
+ "tracks": [
+ {
+ "id": "track-1",
+ "fromStepId": "step-1",
+ "toStepId": "step-2",
+ "mode": "walk",
+ "distanceKm": 1.6,
+ "durationMin": 23,
+ "description": "Marche vers Stirling Gardens.",
+ "navApp": "osmand",
+ "via": [
+   { "lat": -31.9487, "lng": 115.8583, "label": "William Street / James Street" },
+   { "lat": -31.9524, "lng": 115.8589, "label": "Forrest Place" }
+ ]
+ },
+ {
+ "id": "track-2",
+ "fromStepId": "step-2",
+ "toStepId": "step-3",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 24,
+ "description": "Marche vers Elizabeth Quay."
+ },
+ {
+ "id": "track-3",
+ "fromStepId": "step-3",
+ "toStepId": "step-4",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 26,
+ "description": "Promenade le long de Mounts Bay Road."
+ },
+ {
+ "id": "track-4",
+ "fromStepId": "step-4",
+ "toStepId": "step-5",
+ "mode": "bus",
+ "distanceKm": 2.2,
+ "durationMin": 32,
+ "busLine": "Ligne 935 / 27",
+ "description": "Liaison multimodale vers Kings Park.",
+ "documents": [
+ {
+ "label": "Timetable bus 935 / 27 (exemple)",
+ "url": "docs/Timetable_Bus_935_27.pdf"
+ }
+ ],
+ "options": [
+ {
+ "id": "t4-bus",
+ "label": "Option 1 • Marche + Bus 935/27",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche jusqu'à Mounts Bay Rd after Mill St",
+ "distanceKm": 0.3,
+ "durationMin": 4,
+ "coords": {
+ "lat": -31.9612,
+ "lng": 115.8458
+ }
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 935 / 27",
+ "frequency": [
+ { "from": "06:00", "to": "09:00", "headwayMin": 10 },
+ { "from": "09:00", "to": "15:30", "headwayMin": 15 },
+ { "from": "15:30", "to": "18:30", "headwayMin": 10 },
+ { "from": "18:30", "to": "23:00", "headwayMin": 30 }
+ ],
+ "direction": "vers Kings Park / Fraser Ave",
+ "distanceKm": 1.7,
+ "durationMin": 25,
+ "boardStop": "Mounts Bay Rd after Mill St",
+ "intermediateStops": [
+ "Malcolm St at Harvest Tce",
+ "Kings Park Rd at Bellevue Tce"
+ ],
+ "intermediateCoords": [
+   { "lat": -31.9535178, "lng": 115.8456906 },
+   null
+ ],
+ "alightStop": "Fraser Ave after Kings Park Rd",
+ "alightCoords": {
+ "lat": -31.9604,
+ "lng": 115.8394
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche jusqu'à Fraser Avenue Lookout",
+ "distanceKm": 0.2,
+ "durationMin": 3
+ }
+ ]
+ },
+ {
+ "id": "t4-walk-park",
+ "label": "Option 2 • 100 % Marche",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Montée à pied par les sentiers",
+ "distanceKm": 1.9,
+ "durationMin": 36
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-5",
+ "fromStepId": "step-5",
+ "toStepId": "step-6",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 18,
+ "description": "Marche jusqu'au State War Memorial."
+ },
+ {
+ "id": "track-6",
+ "fromStepId": "step-6",
+ "toStepId": "step-7",
+ "mode": "walk",
+ "distanceKm": 1.3,
+ "durationMin": 27,
+ "description": "Marche jusqu'au jardin botanique."
+ },
+ {
+ "id": "track-7",
+ "fromStepId": "step-7",
+ "toStepId": "step-8",
+ "mode": "walk",
+ "distanceKm": 0.8,
+ "durationMin": 20,
+ "description": "Marche vers la passerelle de la canopée."
+ },
+ {
+ "id": "track-8",
+ "fromStepId": "step-8",
+ "toStepId": "step-9",
+ "mode": "bus",
+ "distanceKm": 3.1,
+ "durationMin": 37,
+ "busLine": "Ligne 24 / 25",
+ "description": "Trajet vers Subiaco.",
+ "documents": [
+ {
+ "label": "Timetable bus 24 / 25 (exemple)",
+ "url": "docs/Timetable_Bus_24_25.pdf"
+ }
+ ],
+ "options": [
+ {
+ "id": "t8-bus",
+ "label": "Option 1 • Marche + Bus 24/25",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche vers Kings Park Rd",
+ "distanceKm": 0.4,
+ "durationMin": 6
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 24 / 25",
+ "frequency": [
+ { "from": "06:00", "to": "09:00", "headwayMin": 10 },
+ { "from": "09:00", "to": "15:30", "headwayMin": 15 },
+ { "from": "15:30", "to": "18:30", "headwayMin": 10 },
+ { "from": "18:30", "to": "23:00", "headwayMin": 30 }
+ ],
+ "direction": "vers Subiaco / Rokeby Rd",
+ "distanceKm": 2.3,
+ "durationMin": 26,
+ "boardStop": "Kings Park Rd before Thomas St",
+ "intermediateStops": [
+ "Thomas St at Nicholson Rd"
+ ],
+ "alightStop": "Rokeby Rd at Barker Rd",
+ "alightCoords": {
+ "lat": -31.9475,
+ "lng": 115.8258
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche vers Rokeby Rd",
+ "distanceKm": 0.4,
+ "durationMin": 5
+ }
+ ]
+ },
+ {
+ "id": "t8-walk",
+ "label": "Option 2 • Marche par Thomas St",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche par Thomas St",
+ "distanceKm": 2.8,
+ "durationMin": 42
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-9",
+ "fromStepId": "step-9",
+ "toStepId": "step-10",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 23,
+ "description": "Marche vers Theatre Gardens."
+ },
+ {
+ "id": "track-10",
+ "fromStepId": "step-10",
+ "toStepId": "step-11",
+ "mode": "walk",
+ "distanceKm": 1.4,
+ "durationMin": 30,
+ "description": "Marche vers West Leederville."
+ },
+ {
+ "id": "track-11",
+ "fromStepId": "step-11",
+ "toStepId": "step-12",
+ "mode": "walk",
+ "distanceKm": 1.2,
+ "durationMin": 27,
+ "description": "Marche vers West Perth."
+ },
+ {
+ "id": "track-12",
+ "fromStepId": "step-12",
+ "toStepId": "step-13",
+ "mode": "walk",
+ "distanceKm": 1.3,
+ "durationMin": 30,
+ "description": "Marche vers Russell Square."
+ },
+ {
+ "id": "track-13",
+ "fromStepId": "step-13",
+ "toStepId": "step-14",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 33,
+ "description": "Trajet vers Hyde Park.",
+ "options": [
+ {
+ "id": "t13-direct",
+ "label": "Option 1 • Marche directe",
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche directe vers Hyde Park",
+ "distanceKm": 1.5,
+ "durationMin": 33
+ }
+ ]
+ },
+ {
+ "id": "t13-bus",
+ "label": "Option 2 • Marche + Bus 960",
+ "waitMin": 6,
+ "legs": [
+ {
+ "mode": "walk",
+ "label": "Marche vers William St",
+ "distanceKm": 0.3,
+ "durationMin": 4
+ },
+ {
+ "mode": "bus",
+ "busLine": "Ligne 960",
+ "frequency": [
+ { "from": "06:00", "to": "19:00", "headwayMin": 8 },
+ { "from": "19:00", "to": "23:30", "headwayMin": 20 }
+ ],
+ "direction": "vers North Perth",
+ "distanceKm": 1.1,
+ "durationMin": 12,
+ "boardStop": "William St after Francis St",
+ "intermediateStops": [
+ "William St after Brisbane St"
+ ],
+ "alightStop": "William St before Glendower St",
+ "alightCoords": {
+ "lat": -31.939,
+ "lng": 115.8608
+ }
+ },
+ {
+ "mode": "walk",
+ "label": "Marche vers Hyde Park",
+ "distanceKm": 0.2,
+ "durationMin": 3
+ }
+ ]
+ }
+ ]
+ },
+ {
+ "id": "track-14",
+ "fromStepId": "step-14",
+ "toStepId": "step-15",
+ "mode": "walk",
+ "distanceKm": 0.9,
+ "durationMin": 23,
+ "description": "Boucle des lacs."
+ },
+ {
+ "id": "track-15",
+ "fromStepId": "step-15",
+ "toStepId": "step-16",
+ "mode": "walk",
+ "distanceKm": 1.4,
+ "durationMin": 30,
+ "description": "Marche vers Beaufort Street."
+ },
+ {
+ "id": "track-16",
+ "fromStepId": "step-16",
+ "toStepId": "step-17",
+ "mode": "walk",
+ "distanceKm": 1.0,
+ "durationMin": 24,
+ "description": "Marche vers Forrest Park."
+ },
+ {
+ "id": "track-17",
+ "fromStepId": "step-17",
+ "toStepId": "step-18",
+ "mode": "walk",
+ "distanceKm": 1.5,
+ "durationMin": 30,
+ "description": "Marche vers Lake Street & Brisbane Street."
+ },
+ {
+ "id": "track-18",
+ "fromStepId": "step-18",
+ "toStepId": "step-19",
+ "mode": "walk",
+ "distanceKm": 0.6,
+ "durationMin": 20,
+ "description": "Marche au nord de Northbridge."
+ },
+ {
+ "id": "track-19",
+ "fromStepId": "step-19",
+ "toStepId": "step-20",
+ "mode": "walk",
+ "distanceKm": 0.5,
+ "durationMin": 13,
+ "description": "Retour à Pensione Hotel Perth."
+ }
+ ]
 }
-
  </script>
  <script>
  // ==========================================================================
@@ -5215,7 +5848,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  trailWalkSamples: [],
  busAboardTrackIds: [],
  passageHistory: [],
- travelJournal: { startedAt: null, endedAt: null, distanceM: 0, points: [], events: [] },
  manualPauseMinutes: 0,
  activePauseStartMs: null,
  gpsEnabled: false,
@@ -5354,12 +5986,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  ? parsed.busAboardTrackIds.filter((id) => validTrackIds.has(id) || /^dyn-/.test(String(id)))
  : [],
  passageHistory: cleanHistory,
- travelJournal: (() => {
- const j = parsed.travelJournal && typeof parsed.travelJournal === "object" ? parsed.travelJournal : {};
- const points = Array.isArray(j.points) ? j.points.filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Number.isFinite(p.t)).slice(-2000) : [];
- const events = Array.isArray(j.events) ? j.events.filter((e) => e && typeof e.label === "string" && Number.isFinite(e.at)).slice(-100) : [];
- return { startedAt: Number.isFinite(j.startedAt) ? j.startedAt : null, endedAt: Number.isFinite(j.endedAt) ? j.endedAt : null, distanceM: Number.isFinite(j.distanceM) ? Math.max(0, j.distanceM) : 0, points, events };
- })(),
  manualPauseMinutes: typeof parsed.manualPauseMinutes === "number" && Number.isFinite(parsed.manualPauseMinutes)
  ? Math.max(0, parsed.manualPauseMinutes)
  : 0,
@@ -5421,32 +6047,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  }
 
  let state = loadCleanState();
- // Carnet de voyage automatique : données conservées localement pour le jour configuré.
- function ensureTravelJournal() {
-   if (!state.travelJournal || typeof state.travelJournal !== "object") state.travelJournal = { startedAt: null, endedAt: null, distanceM: 0, points: [], events: [] };
-   if (!Array.isArray(state.travelJournal.points)) state.travelJournal.points = [];
-   if (!Array.isArray(state.travelJournal.events)) state.travelJournal.events = [];
-   return state.travelJournal;
- }
- function recordTravelEvent(label, type = "info", at = Date.now()) {
-   const j = ensureTravelJournal(); j.events.push({ at, label: String(label || "Événement"), type }); j.events = j.events.slice(-100);
- }
- function recordTravelGpsPoint(pos) {
-   if (!state.trackingActive || !pos || !Number.isFinite(pos.lat) || !Number.isFinite(pos.lng) || (Number.isFinite(pos.accuracy) && pos.accuracy > 35)) return;
-   const j = ensureTravelJournal(), at = Number.isFinite(pos.timestamp) ? pos.timestamp : Date.now(), last = j.points[j.points.length - 1];
-   if (last) {
-     const distance = haversineDistanceMeters(last.lat, last.lng, pos.lat, pos.lng), elapsed = Math.max(0.5, (at - last.t) / 1000);
-     const maxPlausible = Math.max(45, elapsed * 25 + (Number(pos.accuracy) || 10) * 2);
-     if (distance < 8 || (distance > maxPlausible && elapsed < 60)) return;
-     j.distanceM += distance;
-   }
-   j.points.push({ lat: pos.lat, lng: pos.lng, t: at }); if (j.points.length > 2000) j.points = j.points.slice(-2000);
- }
- function travelJournalSummaryHtml() {
-   const j = ensureTravelJournal(), km = (j.distanceM / 1000).toFixed(1).replace(".", ","), lastEvents = j.events.slice(-4).reverse();
-   const duration = j.startedAt ? Math.max(0, Math.round(((j.endedAt || Date.now()) - j.startedAt) / 60000)) : 0;
-   return `<details class="jv-journal"><summary>📓 Carnet automatique · ${km} km · ${j.events.length} événements</summary><div class="jv-journal-body"><div class="jv-journal-stats"><span><b>${km} km</b><small>Distance GPS</small></span><span><b>${formatMinutes(duration)}</b><small>Durée suivie</small></span><span><b>${j.points.length}</b><small>Points GPS</small></span></div>${lastEvents.length ? `<ol>${lastEvents.map((e) => `<li><time>${new Date(e.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time> ${escapeHtml(e.label)}</li>`).join("")}</ol>` : `<p>Le carnet enregistrera automatiquement les déplacements et les passages pendant le suivi.</p>`}</div></details>`;
- }
  let gpsCurrentPos = null;
  let gpsWatchId = null;
  let gpsLastFixOk = false;
@@ -7316,7 +7916,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  actualClock: clockStr
  });
  state.passageHistory = state.passageHistory.slice(-40);
- recordTravelEvent(`${entry.type === "step" ? "Arrivée" : "Fin du trajet"} : ${label}`, entry.type, Date.now());
  }
 
  function validateNextSequenceEntry(sourceLabel = "", isGpsAlert = false) {
@@ -7436,7 +8035,6 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  speed: Number.isFinite(pos.coords.speed) ? pos.coords.speed : null,
  heading: Number.isFinite(pos.coords.heading) && pos.coords.heading >= 0 ? pos.coords.heading : null
  };
- recordTravelGpsPoint(gpsCurrentPos);
  if (typeof jvCheckMove === "function") jvCheckMove();
  if (typeof jvMap !== "undefined" && document.body.classList.contains("jv-on") && !jvMap.user) {
    if (typeof jvIsNavigationActive === "function" && jvIsNavigationActive()) jvUpdateNavigationCamera();
@@ -13741,8 +14339,6 @@ let overviewSat = false;
  const nowMinutes = getNowMinutesInTimezone(ROADBOOK_CONFIG.timezone);
 
  if (nextTracking) {
- const journal = ensureTravelJournal();
- if (!journal.startedAt || journal.endedAt) { journal.startedAt = nowMs; journal.endedAt = null; recordTravelEvent("Début du suivi de la journée", "start", nowMs); }
  state.hideCompletedInList = true;
  // Nouveau départ (aucune étape validée) : on repart de l'instant d'activation, pas de l'ouverture de la page.
  if (state.completedSeqCount === 0 || typeof state.trackingActivatedMinutes !== "number") {
@@ -13779,7 +14375,6 @@ let overviewSat = false;
  }
  syncGpsWatcher(false);
  } else {
- const journal = ensureTravelJournal(); journal.endedAt = nowMs; recordTravelEvent("Fin du suivi de la journée", "stop", nowMs);
  if (typeof state.activePauseStartMs === "number") {
  state.manualPauseMinutes = getTotalPauseMinutesNow(nowMs);
  state.activePauseStartMs = null;
@@ -13933,17 +14528,14 @@ let overviewSat = false;
  if (typeof state.activePauseStartMs === "number") {
  state.manualPauseMinutes = getTotalPauseMinutesNow(nowMs);
  state.activePauseStartMs = null;
- recordTravelEvent("Reprise après une pause", "resume", nowMs);
  showGpsToast("▶ Pause arrêtée — reprise du calcul", false);
  } else {
  state.activePauseStartMs = nowMs;
- recordTravelEvent("Début d'une pause", "pause", nowMs);
  showGpsToast("⏸ Chronomètre de pause démarré", false);
  }
  saveState();
  updateTelemetry();
  renderStream();
- if (document.body.classList.contains("jv-on") && typeof jvRender === "function") jvRender();
  });
  }
 
@@ -15089,16 +15681,15 @@ let overviewSat = false;
       <div class="jv-mid">
         ${jvTimer && !jvTimer.onRoad ? `<div class="jv-visit-badge jv-glass"><strong id="jv-count">-- min</strong></div>` : ""}
         <div class="jv-side"><b class="jv-pill">${pill}</b><span class="jv-glass">Retour ${map.has(last.id) ? jvClock(map.get(last.id)) : "--"}</span>
-          <div class="jv-zoomctl">${state.trackingActive ? `<button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button>` : ""}<button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button><button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
+          <div class="jv-zoomctl">${state.trackingActive ? `<button class="jv-glass" data-jv="mapmode" aria-label="${jvAll ? "Mon trajet" : "Toute la journée"}" title="${jvAll ? "Mon trajet" : "Toute la journée"}">${jvAll ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>'}</button>` : ""}<button class="jv-glass" data-jv="rain" aria-pressed="${jvRainOn}" aria-label="Calque des précipitations">🌧</button><button class="jv-glass" data-jv="fit" aria-label="Recentrer le trajet">⌖</button><button class="jv-glass" data-jv="heading" aria-pressed="${jvFollowHeading}" aria-label="Orienter la carte selon le cap" title="Orientation selon le cap">🧭</button><button class="jv-glass jv-rainplay" data-jv="rainplay" hidden></button></div></div>
       </div>
-      <div class="jv-pad"><span class="jv-routenote"></span><span class="jv-adaptive-chip" aria-live="polite">${!state.trackingActive ? "Préparation" : typeof state.activePauseStartMs === "number" ? "En pause" : onRoad ? "En déplacement" : "En visite"}</span><span id="jv-context-alert" class="jv-context-alert" role="status" aria-live="polite" ${(!gpsCurrentPos || !target || !Number.isFinite(target.lat) || !Number.isFinite(target.lng) || gpsCurrentPos.accuracy > 35 || haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, target.lat, target.lng) > 250) ? "hidden" : ""}>${gpsCurrentPos && target && Number.isFinite(target.lat) && Number.isFinite(target.lng) && gpsCurrentPos.accuracy <= 35 ? `Étape à proximité · ${Math.round(haversineDistanceMeters(gpsCurrentPos.lat, gpsCurrentPos.lng, target.lat, target.lng))} m` : ""}</span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
+      <div class="jv-pad"><span class="jv-routenote"></span><span id="jv-offroute-alert" class="jv-offroute-alert" role="status" aria-live="polite" hidden></span><span id="jv-gps-status" class="jv-gps-status" role="status" aria-live="polite" hidden></span></div>
       <section class="jv-sheet jv-glass${state.trackingActive ? "" : " is-idle"}${jvDetailsOpen ? " details-open" : ""}${onRoad && state.trackingActive && !jvNavFull && !(opt && opt.legs.some(jvHasStops)) ? " nav-compact" : ""}">
-        ${state.trackingActive || ensureTravelJournal().events.length ? travelJournalSummaryHtml() : ""}
         <div id="jv-rainalert" class="jv-rainalert" role="status" data-eta="${at != null ? Math.max(0, Math.round(at - now)) : 0}" hidden></div>
         ${onRoad && state.trackingActive && !(opt && opt.legs.some(jvHasStops)) ? (jvNavFull
           ? '<button type="button" class="jv-reduce" data-jv="navfull">Réduire ▾</button>'
           : `<button type="button" class="jv-compact" data-jv="navfull" aria-label="Afficher le détail"><small>${jvIsHotel(target) ? "🏨 " : ""}${jvH(target.title)}</small><span><b id="jv-remain">—</b><em>Arrivée ${at != null ? jvClock(at) : "--"}</em><em class="${delay > 0 ? "is-late" : ""}">${delay ? formatMinutes(Math.abs(delay)) + (delay > 0 ? " de retard" : " d’avance") : "À l’heure"}</em><i>▴</i></span></button>`) : ""}
-        ${bad.length || late || delay >= 5 ? `<button class="jv-warn" data-jv="sacrifice">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Que sacrifier ?"}</button>` : ""}
+        ${bad.length || late ? `<button class="jv-warn" data-jv="more">⚠️ ${bad.length ? jvH(bad[0].title) + " : horaire à vérifier" : "Rattraper le retard ?"}</button>` : ""}
         ${atStep ? jvHereCardHtml(here, map.get(here.id)) : `<div class="jv-next-card${jvIsHotel(target) ? " is-hotel" : ""}">
           <div class="jv-next-heading"><span>${jvIsHotel(target) ? "🏨 RETOUR À L’HÔTEL" : onRoad ? "PROCHAINE ÉTAPE" : "PROCHAIN ARRÊT"}</span><b>${jvIsHotel(target) ? "H" : onRoad ? "↗" : "●"}</b></div>
           <h2 data-jv="open-step" data-id="${jvH(target.id)}">${jvH(target.title)}</h2>
@@ -16006,7 +16597,7 @@ let overviewSat = false;
   function jvUpdateDestMark(d, remaining) {
     const slot = jvMap.node.parentElement;
     let el = slot.querySelector(".jv-destmark");
-    const sheet = document.querySelector("#jv .jv-sheet"), segs = document.querySelector("#jv .jv-horizon, #jv .jv-segs");
+    const sheet = document.querySelector("#jv .jv-sheet"), segs = document.querySelector("#jv .jv-segs");
     const hide = () => { if (el) el.hidden = true; };
     if (!jvIsNavigationActive() || jvAll || !jvValid(d.target) || !sheet) return hide();
     const box = slot.getBoundingClientRect(), s = jvScale(), w = jvWorld(d.target.lat, d.target.lng), f = jvFocusY();
@@ -16424,7 +17015,6 @@ let overviewSat = false;
     jvDeviationM = jvIsNavigationActive() ? jvMeasureDeviation(d, xy) : null;
     jvUpdateGpsStatus();
     jvUpdateOffRouteState(d);
-    if (jvTime !== null && jvAll) svg += jvTimeSvg(d, stepXY);
     // [V257] Tracés et position sont séparés : bouger la flèche ne relance plus les pointillés.
     const routeSvg = svg;
     svg = "";
@@ -16615,7 +17205,7 @@ let overviewSat = false;
   }, true);
   jvRoot.addEventListener("pointerdown", (e) => {
     const hero = e.target.closest(".jv-hero");
-    if (!hero || e.target.closest("button, a, input, .jv-orb, .jv-sheet, header, .jv-segs, .jv-step-popover, .jv-timebar, .jv-sacrifice")) return;
+    if (!hero || e.target.closest("button, a, input, .jv-orb, .jv-sheet, header, .jv-segs, .jv-step-popover")) return;
     // La carte (#jv-bg) est une couche d'arrière-plan : les événements remontent
     // en pratique depuis .jv-mid ou .jv-pad. Le test sur #jv-bg empêchait donc
     // systématiquement le démarrage de l'appui long.
@@ -16677,10 +17267,6 @@ let overviewSat = false;
     else if (jvSelectedStepId) { jvSelectedStepId = null; jvRender(); }
   };
   jvRoot.addEventListener("pointerup", jvEndPointer);
-  // Voyage dans le temps : pas de rafraîchissement pendant que le doigt est sur le curseur.
-  jvRoot.addEventListener("pointerdown", (e) => { if (e.target.classList.contains("jv-time-range")) jvTimeDragging = true; });
-  addEventListener("pointerup", () => { jvTimeDragging = false; });
-  addEventListener("pointercancel", () => { jvTimeDragging = false; });
   jvRoot.addEventListener("pointercancel", jvEndPointer);
   jvRoot.addEventListener("wheel", (e) => {
     if (!e.target.closest(".jv-mid, .jv-pad")) return;
@@ -16796,419 +17382,8 @@ let overviewSat = false;
     return h + `<ol>${rows}</ol>`;
   }
 
-  // ===== Voyage dans le temps : où serai-je à telle heure ? =====
-  let jvTime = null, jvTimeDragging = false, jvTimeAllBefore = false, jvTimePlan = null;
-
-  // Déroulé prévu à partir de maintenant (ou de l'heure de départ) : visites, attentes, trajets.
-  function jvTimeline() {
-    const nowMs = Date.now(), items = [];
-    let t = getScheduleBaseMinutes(nowMs);
-    const from = t;
-    ORDERED_SEQUENCE.forEach((entry, i) => {
-      if (isSeqEntryCompleted(i)) return;
-      if (entry.type === "step") {
-        const st = entry.item;
-        if (!st.isHotel) {
-          const open = getOpeningWaitTargetMinutes(st, t);
-          if (open > t) items.push({ type: "wait", t0: t, t1: open, step: st });
-          t = open;
-        }
-        const work = getStepRemainingWorkMin(st, i, nowMs);
-        if (work > 0) items.push({ type: "visit", t0: t, t1: t + work, step: st });
-        t += work;
-      } else {
-        const min = getEffectiveTrackDurationAndDistance(entry.item, i, t).totalMin;
-        const step = ROADBOOK_CONFIG.steps.find((s) => s.id === entry.item.toStepId);
-        if (min > 0 && step) items.push({ type: "move", t0: t, t1: t + min, step, track: entry.item });
-        t += min;
-      }
-    });
-    return { from: Math.floor(from), to: Math.ceil(t), items };
-  }
-  const jvTimeItem = () => jvTimePlan.items.find((x) => jvTime < x.t1) || jvTimePlan.items[jvTimePlan.items.length - 1];
-
-  // Position estimée : sur le tracé du trajet, au prorata du temps écoulé.
-  function jvTimePos(item) {
-    if (item.type !== "move") return item.step;
-    const id = getActiveTrackOption(item.track).id;
-    const line = jvSegments(item.track, (item.track.options || []).find((o) => o.id === id) || item.track).flatMap((seg) => jvGeometry(seg).line);
-    if (line.length < 2) return item.step;
-    const len = line.slice(1).map((p, i) => haversineDistanceMeters(line[i][0], line[i][1], p[0], p[1]));
-    let left = Math.max(0, Math.min(1, (jvTime - item.t0) / (item.t1 - item.t0))) * len.reduce((a, b) => a + b, 0);
-    let i = 0;
-    while (i < len.length - 1 && left > len[i]) left -= len[i++];
-    const k = len[i] ? Math.min(1, left / len[i]) : 0;
-    return { lat: line[i][0] + (line[i + 1][0] - line[i][0]) * k, lng: line[i][1] + (line[i + 1][1] - line[i][1]) * k };
-  }
-  const jvTimeOpenState = (step, at) => {
-    const sch = getStepOpeningSchedule(step);
-    if (step.isHotel || !sch.timed) return null;
-    return ["open", "closing-soon"].includes(evaluateOpeningStatus(sch, at, 0).state);
-  };
-  function jvTimeSvg(d, stepXY) {
-    if (!jvTimePlan || !jvTimePlan.items.length) return "";
-    let out = d.steps.filter(jvValid).map((st) => {
-      const open = jvTimeOpenState(st, jvTime);
-      if (open === null) return "";
-      const p = stepXY(st);
-      return `<circle class="jv-time-ring ${open ? "open" : "closed"}" cx="${p[0]}" cy="${p[1]}" r="16"/>`;
-    }).join("");
-    const pos = jvTimePos(jvTimeItem());
-    if (jvValid(pos)) { const p = stepXY(pos); out += `<circle class="jv-time-halo" cx="${p[0]}" cy="${p[1]}" r="22"/><circle class="jv-time-me" cx="${p[0]}" cy="${p[1]}" r="10"/>`; }
-    return out;
-  }
-  function jvTimeUpdate() {
-    const info = document.getElementById("jv-time-info");
-    if (!info || !jvTimePlan || !jvTimePlan.items.length) return;
-    const item = jvTimeItem(), st = item.step;
-    document.getElementById("jv-time-clock").textContent = jvClock(jvTime % 1440);
-    const what = jvTime >= jvTimePlan.to ? "🏁 Journée terminée"
-      : item.type === "move" ? `➜ En route vers ${jvH(st.title)}`
-      : item.type === "wait" ? `⏳ Attente : ${jvH(st.title)}` : `📍 ${jvH(st.title)}`;
-    const target = getStepWeatherTarget(st), cache = target && readStepWeather(target);
-    const w = cache && cache.hours.find((x) => x.hour === Math.floor((jvTime % 1440) / 60));
-    const at = item.type === "move" ? item.t1 : jvTime;
-    const status = st.isHotel ? null : getVenueStatusMeta(getStepOpeningSchedule(st), at, 0);
-    const states = ROADBOOK_CONFIG.steps.map((s) => jvTimeOpenState(s, jvTime)).filter((v) => v !== null);
-    info.innerHTML = `<strong>${what}</strong>
-      <div class="jv-time-chips"><span>${w ? `${w.tempC}° · ☂ ${w.precipProb}%` : "Météo non disponible"}</span>
-      ${status ? `<span class="${status.cls}">${item.type === "move" ? "À l’arrivée : " : ""}${jvH(status.text)}</span>` : ""}</div>
-      ${states.length ? `<small><i class="open"></i>${states.filter(Boolean).length} ouvert(s) <i class="closed"></i>${states.filter((v) => !v).length} fermé(s)</small>` : ""}`;
-  }
-  function jvTimeToggle() {
-    if (jvTime === null) {
-      jvTimePlan = jvTimeline();
-      if (!jvTimePlan.items.length) return;
-      jvTimeAllBefore = jvAll; jvAll = true; jvMap.user = false;
-      jvTime = jvTimePlan.from;
-    } else {
-      jvTime = null; jvAll = jvTimeAllBefore; jvMap.user = false;
-    }
-    jvRender();
-  }
-  function jvMountTime(view) {
-    const hero = jvRoot.querySelector(".jv-hero"), ctl = jvRoot.querySelector(".jv-zoomctl");
-    if (view !== "jour" || !hero || !ctl) { jvTime = null; return; }
-    ctl.insertAdjacentHTML("beforeend", `<button type="button" class="jv-glass" data-jv="time" aria-label="Voyager dans la journée" title="Voyager dans la journée" aria-pressed="${jvTime !== null}">🕒</button>`);
-    if (jvTime === null) return;
-    jvTimePlan = jvTimeline();
-    if (!jvTimePlan.items.length) { jvTime = null; return; }
-    jvTime = Math.max(jvTimePlan.from, Math.min(jvTimePlan.to, jvTime));
-    hero.classList.add("time-mode");
-    hero.insertAdjacentHTML("beforeend", `<div class="jv-timebar jv-glass">
-      <div class="jv-time-head"><b id="jv-time-clock"></b><button type="button" data-jv="time" aria-label="Fermer">✕</button></div>
-      <div id="jv-time-info"></div>
-      <input type="range" class="jv-time-range" min="${jvTimePlan.from}" max="${jvTimePlan.to}" step="5" value="${jvTime}" aria-label="Heure à visualiser">
-      <div class="jv-time-ends"><span>${jvClock(jvTimePlan.from % 1440)}</span><span>${jvClock(jvTimePlan.to % 1440)}</span></div>
-    </div>`);
-    // La valeur maximale n'est pas forcément un multiple du pas.
-    hero.querySelector(".jv-time-range").value = jvTime;
-    jvTimeUpdate();
-  }
-
-  // ===== Jauge de marge : combien de temps puis-je encore rester ? =====
-  // Contraintes qui ne seraient plus tenues en repartant à l'heure donnée.
-  function jvLateKeys(leaveAt) {
-    const keys = [], nowMs = Date.now();
-    let t = leaveAt;
-    for (let i = state.completedSeqCount + 1; i < ORDERED_SEQUENCE.length; i++) {
-      const entry = ORDERED_SEQUENCE[i];
-      if (isSeqEntryCompleted(i)) continue;
-      if (entry.type === "track") { t += getEffectiveTrackDurationAndDistance(entry.item, i, t).totalMin; continue; }
-      const st = entry.item;
-      if (st.isHotel) {
-        const m = String(ROADBOOK_CONFIG.latestHotelArrival || "").match(/^(\d{1,2}):(\d{2})$/);
-        if (m && t > Number(m[1]) * 60 + Number(m[2])) keys.push({ id: st.id, why: `retour à l’hôtel avant ${jvClock(Number(m[1]) * 60 + Number(m[2]))}` });
-        continue;
-      }
-      const ev = evaluateOpeningStatus(getStepOpeningSchedule(st), t, getStepVisitDurationMin(st));
-      if (["closed-day", "after-close", "closing-visit"].includes(ev.state))
-        keys.push({ id: st.id, why: `${st.title}${ev.closeAt != null ? " ferme à " + jvClock(ev.closeAt % 1440) : " sera fermé"}` });
-      t = getOpeningWaitTargetMinutes(st, t) + getStepRemainingWorkMin(st, i, nowMs);
-    }
-    return keys;
-  }
-  function jvSlack() {
-    const now = getNowMinutesInTimezone(ROADBOOK_CONFIG.timezone);
-    const already = new Set(jvLateKeys(now).map((k) => k.id));
-    for (let d = 1; d <= 240; d++) {
-      const hit = jvLateKeys(now + d).find((k) => !already.has(k.id));
-      if (hit) return { min: d - 1, why: hit.why, tight: already.size > 0 };
-    }
-    return { min: null, why: "", tight: already.size > 0 };
-  }
-  function jvMountSlack(view) {
-    const slide = jvRoot.querySelector(".jv-actions .jv-slide");
-    const entry = getNextSequenceEntry();
-    if (view !== "jour" || !slide || !state.trackingActive || !entry || entry.type !== "step" || !state.completedSeqCount || entry.item.isHotel) return;
-    const slack = jvSlack();
-    // Sans contrainte d'horaire, la marge est le temps de visite prévu restant.
-    const start = typeof state.activeVisitStartMs === "number" ? state.activeVisitStartMs : Date.now();
-    const elapsed = Math.max(0, (Date.now() - start) / 60000);
-    const planned = Math.round(getStepVisitDurationMin(entry.item) - elapsed);
-    const min = slack.min === null ? Math.max(0, planned) : slack.min;
-    const level = min <= 5 ? "bad" : min <= 20 || slack.tight ? "warn" : "ok";
-    const frac = Math.max(0, Math.min(1, min / Math.max(1, min + elapsed)));
-    const text = slack.min === null
-      ? (planned >= 0 ? `Encore ${formatMinutes(planned)} de visite prévue` : `Visite dépassée de ${formatMinutes(-planned)}`)
-      : min === 0 ? `Repartez maintenant : ${slack.why}` : `Vous pouvez rester ${formatMinutes(min)} · ${slack.why}`;
-    const wrap = document.createElement("div");
-    wrap.className = "jv-slack " + level;
-    wrap.style.setProperty("--p", (frac * 100).toFixed(1) + "%");
-    slide.replaceWith(wrap);
-    wrap.appendChild(slide);
-    wrap.parentElement.classList.add("has-slack");
-    wrap.parentElement.insertAdjacentHTML("afterbegin", `<div class="jv-slack-text ${level}">${slack.tight ? "⚠️ Déjà serré plus loin. " : ""}${jvH(text)}</div>`);
-  }
-
-  // ===== Annonces vocales (la page doit rester ouverte) =====
-  const JV_VOICE_KEY = "roadbook-jv-voice";
-  const jvCanSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
-  let jvVoiceOn = false, jvVoiceRainAt = 0;
-  try { jvVoiceOn = localStorage.getItem(JV_VOICE_KEY) === "1"; } catch (e) {}
-  const jvSaid = new Set();
-  function jvSay(text) {
-    if (!jvCanSpeak) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "fr-FR";
-    speechSynthesis.speak(u);
-    if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
-    if (typeof jvToastVoice === "function") jvToastVoice(text);
-  }
-  // Le texte annoncé reste aussi affiché quelques secondes (téléphone en silencieux).
-  function jvToastVoice(text) {
-    let el = document.getElementById("jv-voice-toast");
-    if (!el) { el = document.createElement("div"); el.id = "jv-voice-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-    el.textContent = "🔊 " + text;
-    el.hidden = false;
-    clearTimeout(el.hideTimer);
-    el.hideTimer = setTimeout(() => { el.hidden = true; }, 8000);
-  }
-  const jvMinutesText = (n) => n <= 1 ? "1 minute" : n + " minutes";
-  function jvVoiceCheck() {
-    if (!jvVoiceOn || !jvCanSpeak || !state.trackingActive) return;
-    const entry = getNextSequenceEntry();
-    if (!entry) return;
-    const step = entry.type === "step" ? entry.item : ROADBOOK_CONFIG.steps.find((s) => s.id === entry.item.toStepId);
-    // 1. Départ : fin de visite prévue, ou plus tôt si une fermeture l'impose.
-    if (entry.type === "step" && state.completedSeqCount && !step.isHotel && typeof state.activeVisitStartMs === "number") {
-      const planned = Math.ceil((state.activeVisitStartMs + getStepVisitDurationMin(step) * 60000 - Date.now()) / 60000);
-      const slack = jvSlack();
-      const forced = slack.min !== null && slack.min < planned;
-      const left = forced ? slack.min : planned;
-      const why = forced ? " Attention : " + slack.why + "." : "";
-      if (left <= 0 && !jvSaid.has(step.id + ":go")) {
-        jvSaid.add(step.id + ":go"); jvSaid.add(step.id + ":soon");
-        jvSay("Il est temps de repartir." + why);
-      } else if (left > 0 && left <= 10 && !jvSaid.has(step.id + ":soon")) {
-        jvSaid.add(step.id + ":soon");
-        jvSay("Dans " + jvMinutesText(left) + ", il faut repartir." + why);
-      }
-    }
-    // 2. Pluie dans la demi-heure (prévision au quart d'heure), au plus une annonce par heure.
-    const p = jvGpsFresh() ? gpsCurrentPos : jvValid(step) ? step : null;
-    if (!p) return;
-    jvLoadRain15(p);
-    const rain = /Pluie dans (\d+) min/.exec(jvRainMessage(p, null));
-    if (rain && Date.now() - jvVoiceRainAt > 3600000) {
-      jvVoiceRainAt = Date.now();
-      jvSay("Pluie dans " + jvMinutesText(Number(rain[1])) + ".");
-    }
-  }
-  setInterval(jvVoiceCheck, 20000);
-  function jvVoiceToggle() {
-    jvVoiceOn = !jvVoiceOn;
-    try { localStorage.setItem(JV_VOICE_KEY, jvVoiceOn ? "1" : "0"); } catch (e) {}
-    jvSaid.clear(); jvVoiceRainAt = 0;
-    if (jvCanSpeak) speechSynthesis.cancel();
-    if (jvVoiceOn) { jvSay("Annonces vocales activées."); jvVoiceCheck(); }
-    jvRender();
-  }
-  // Après un rechargement, iOS n'autorise la voix qu'après un premier toucher.
-  addEventListener("pointerdown", () => {
-    if (jvVoiceOn && jvCanSpeak) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
-  }, { once: true });
-  function jvMountVoice(view) {
-    const ctl = jvRoot.querySelector(".jv-zoomctl");
-    if (view !== "jour" || !ctl || !jvCanSpeak) return;
-    ctl.insertAdjacentHTML("beforeend", `<button type="button" class="jv-glass" data-jv="voice" aria-label="Annonces vocales" title="Annonces vocales" aria-pressed="${jvVoiceOn}">${jvVoiceOn ? "🔊" : "🔇"}</button>`);
-  }
-
-  // ===== Ligne d'horizon : les 6 prochaines heures sur un seul axe =====
-  const JV_HZ_MIN = 360;
-  function jvMountHorizon(view) {
-    const segs = jvRoot.querySelector(".jv-hero .jv-segs");
-    if (view !== "jour" || !segs) return;
-    // Voyage dans le temps : le curseur suffit, ni horizon ni ancienne barre des étapes.
-    if (jvTime !== null) { segs.remove(); return; }
-    const from = Math.floor(getScheduleBaseMinutes(Date.now())), to = from + JV_HZ_MIN;
-    const x = (m) => ((m - from) / JV_HZ_MIN * 100).toFixed(2) + "%";
-    const inside = (m) => m >= from && m <= to;
-    const map = computeDerivedStepMinutesMap(true);
-    const left = ROADBOOK_CONFIG.steps.filter((s) => !isStepCompleted(s.id));
-    let out = "";
-    for (let h = Math.ceil(from / 60) * 60; h <= to; h += 60) out += `<span class="hz-hour" style="left:${x(h)}">${Math.floor(h / 60) % 24}h</span>`;
-    // Pluie : prévision horaire de la prochaine étape.
-    const next = left[0], target = next && getStepWeatherTarget(next), cache = target && readStepWeather(target);
-    if (cache) for (let h = Math.floor(from / 60) * 60; h < to; h += 60) {
-      const w = cache.hours.find((v) => v.hour === Math.floor((h % 1440) / 60));
-      if (!w || w.precipProb < 20) continue;
-      const a = Math.max(from, h), b = Math.min(to, h + 60);
-      out += `<i class="hz-rain" style="left:${x(a)};width:${((b - a) / JV_HZ_MIN * 100).toFixed(2)}%;height:${Math.round(4 + w.precipProb * 0.16)}px" title="Pluie ${w.precipProb} %"></i>`;
-    }
-    // Coucher du soleil.
-    const sun = /(\d{1,2})h(\d{2})/.exec((document.getElementById("solar-label-sunset") || {}).textContent || "");
-    const set = sun ? Number(sun[1]) * 60 + Number(sun[2]) : null;
-    if (set !== null && inside(set)) out += `<span class="hz-sun" style="left:${x(set)}" title="Coucher du soleil ${jvClock(set)}">🌇</span>`;
-    // Fermetures des lieux pas encore visités.
-    left.forEach((s) => {
-      const sch = getStepOpeningSchedule(s);
-      if (s.isHotel || !sch.timed || sch.closedToday || !sch.ranges.length) return;
-      const close = sch.ranges[sch.ranges.length - 1].close;
-      if (!inside(close)) return;
-      const missed = map.has(s.id) && map.get(s.id) + getStepVisitDurationMin(s) > close;
-      out += `<i class="hz-close${missed ? " missed" : ""}" style="left:${x(close)}" title="${jvH(s.title)} ferme à ${jvClock(close % 1440)}">🔒</i>`;
-    });
-    // Repères repris de l'ancienne barre des étapes : prochaine étape, horaires à vérifier, rang.
-    const bad = new Set(computeScheduleConflicts().map((v) => v.stepId));
-    const entry = getNextSequenceEntry();
-    const hereId = entry && (entry.type === "step" ? entry.id : entry.item.toStepId);
-    const rank = ROADBOOK_CONFIG.steps.findIndex((s) => s.id === hereId) + 1;
-    // Mes arrivées.
-    let lastPct = -10;
-    left.forEach((s) => {
-      const at = map.get(s.id);
-      if (at == null || !inside(at)) return;
-      const pct = (at - from) / JV_HZ_MIN * 100;
-      const room = pct - lastPct >= 5.5;
-      if (room) lastPct = pct;
-      out += `<b class="hz-step${room ? "" : " small"}${s.isHotel ? " hotel" : ""}${s.id === hereId ? " here" : ""}${bad.has(s.id) ? " bad" : ""}" style="left:${x(at)}" title="${jvH(s.title)} : ${jvClock(at % 1440)}">${room ? (s.isHotel ? "H" : jvStepNumber(ROADBOOK_CONFIG.steps, s)) : ""}</b>`;
-    });
-    const count = `<span class="hz-count" aria-label="Étape ${rank} sur ${ROADBOOK_CONFIG.steps.length}"><b>${rank || "✓"}</b><small>/${ROADBOOK_CONFIG.steps.length}</small>${bad.size ? `<em title="Horaires à vérifier">⚠️${bad.size}</em>` : ""}</span>`;
-    segs.insertAdjacentHTML("afterend", `<button type="button" class="jv-horizon jv-glass" data-jv="horizon" data-from="${from}" aria-label="Les 6 prochaines heures : pluie, coucher du soleil, fermetures et arrivées. Toucher pour voyager à cette heure.">${count}<span class="hz-track">${out}</span></button>`);
-    segs.remove();
-  }
-
-  // ===== « Que sacrifier ? » : trois scénarios chiffrés pour rattraper le retard =====
-  let jvSacOpen = false, jvSacList = [];
-  const JV_TRANSIT = ["bus", "tram", "metro", "train"];
-
-  // Heure de retour et horaires encore en défaut, pour le plan en cours.
-  function jvSacOutcome() {
-    const last = ROADBOOK_CONFIG.steps[ROADBOOK_CONFIG.steps.length - 1];
-    return { back: computeDerivedStepMinutesMap(true).get(last.id), issues: computeScheduleConflicts().length };
-  }
-  // Applique un changement à blanc, mesure, puis remet tout en l'état (rien n'est enregistré).
-  function jvSacTry(change) {
-    const keep = {
-      steps: ROADBOOK_CONFIG.steps, tracks: ROADBOOK_CONFIG.tracks, seq: ORDERED_SEQUENCE, sel: selectedMapStepId,
-      order: state.stepOrder, skipped: state.skippedStepIds, count: state.completedSeqCount, last: state.lastStepId,
-      extra: state.visitExtraMinutesByStep, options: state.selectedTrackOptions
-    };
-    state.visitExtraMinutesByStep = { ...(keep.extra || {}) };
-    state.selectedTrackOptions = { ...(keep.options || {}) };
-    try { change(); return jvSacOutcome(); }
-    finally {
-      ROADBOOK_CONFIG.steps = keep.steps; ROADBOOK_CONFIG.tracks = keep.tracks; ORDERED_SEQUENCE = keep.seq; selectedMapStepId = keep.sel;
-      state.stepOrder = keep.order; state.skippedStepIds = keep.skipped; state.completedSeqCount = keep.count; state.lastStepId = keep.last;
-      state.visitExtraMinutesByStep = keep.extra; state.selectedTrackOptions = keep.options;
-    }
-  }
-  const jvSacBetter = (a, b) => !b || a.out.issues < b.out.issues || (a.out.issues === b.out.issues && a.out.back < b.out.back);
-
-  function jvSacScenarios(base) {
-    const editable = new Set(getEditableVisitIds());
-    const visits = ORDERED_SEQUENCE.map((e, i) => ({ e, i }))
-      .filter(({ e, i }) => e.type === "step" && !isSeqEntryCompleted(i) && !e.item.isHotel && e.item.priorite !== "incontournable")
-      .map(({ e }) => e.item);
-    const pick = (list, make) => list.reduce((best, item) => {
-      const c = make(item);
-      if (!c) return best;
-      c.out = jvSacTry(c.change);
-      return base.back - c.out.back >= 1 && jvSacBetter(c, best) ? c : best;
-    }, null);
-
-    // 1. Raccourcir : jusqu'à la durée minimale de l'étape, sinon 60 % de la durée prévue.
-    const short = pick(visits, (st) => {
-      const cur = getStepVisitDurationMin(st);
-      const min = Number.isFinite(st.dureeMin) ? st.dureeMin : Math.ceil(cur * 0.6 / 5) * 5;
-      if (cur - min <= 0) return null;
-      return { id: st.id, title: st.title, detail: `${min} min sur place au lieu de ${cur}`, delta: min - cur,
-        change: () => { state.visitExtraMinutesByStep[st.id] = (state.visitExtraMinutesByStep[st.id] || 0) + min - cur; } };
-    });
-
-    // 2. Transports : l'option en bus, tram, métro ou train qui fait le plus gagner ; sinon une autre option plus rapide.
-    const options = [];
-    ORDERED_SEQUENCE.forEach((e, i) => {
-      if (e.type !== "track" || isSeqEntryCompleted(i) || !Array.isArray(e.item.options)) return;
-      if (i === state.completedSeqCount && typeof state.activeTrackStartMs === "number") return; // trajet déjà commencé
-      const active = getActiveTrackOption(e.item).id;
-      e.item.options.forEach((o) => {
-        if (o.id === active) return;
-        const modes = summarizeTrackOption(o, e.item.frequency).legs.map((l) => normalizeTransportMode(l.mode));
-        options.push({ track: e.item, o, modes, transit: modes.some((m) => JV_TRANSIT.includes(m)) });
-      });
-    });
-    const byOption = (c) => {
-      const to = ROADBOOK_CONFIG.steps.find((s) => s.id === c.track.toStepId);
-      const mode = c.modes.find((m) => m !== "walk") || c.modes[0] || "walk";
-      return { id: c.track.id, opt: c.o.id, mode, title: to ? to.title : "", detail: `${c.o.label || TRANSPORT_MODE_LABELS[mode]} pour y aller`,
-        change: () => { state.selectedTrackOptions[c.track.id] = c.o.id; } };
-    };
-    const ride = pick(options.filter((c) => c.transit), byOption) || pick(options, byOption);
-
-    // 3. Sauter : les « bonus » d'abord, puis les visites les plus longues (5 essais au plus).
-    const skippable = visits.filter((st) => editable.has(st.id))
-      .sort((a, b) => Number(b.priorite === "bonus") - Number(a.priorite === "bonus") || getStepVisitDurationMin(b) - getStepVisitDurationMin(a));
-    const bonus = skippable.filter((st) => st.priorite === "bonus");
-    const skip = pick((bonus.length ? bonus : skippable).slice(0, 5), (st) => ({ id: st.id, title: st.title,
-      detail: `${st.priorite === "bonus" ? "Étape bonus · " : ""}visite de ${getStepVisitDurationMin(st)} min${getStepSubSteps(st).length ? " et sa randonnée retirées" : " retirée"}`,
-      change: () => { state.stepOrder = getPlanOrder(); state.skippedStepIds = [...sanitizeSkippedIds(state.skippedStepIds), st.id]; applyPlanToConfig(); } }));
-    computeDerivedStepMinutesMap(true); // remet à jour les heures de départ mémorisées
-
-    const rideName = ride && JV_TRANSIT.includes(ride.mode) ? `Prendre le ${TRANSPORT_MODE_LABELS[ride.mode].toLowerCase()}` : "Changer de transport";
-    return [
-      { kind: "short", icon: "⏱", name: "Raccourcir une visite", pick: short, none: "Aucune visite ne peut être raccourcie." },
-      { kind: "ride", icon: "🚌", name: ride ? rideName : "Prendre le bus", pick: ride, none: "Aucun trajet restant n’a d’option plus rapide." },
-      { kind: "skip", icon: "⏭", name: "Sauter une étape", pick: skip, none: "Aucune étape à venir ne peut être sautée." }
-    ];
-  }
-  function jvSacApply(index) {
-    const card = jvSacList[index];
-    if (!card || !card.pick) return;
-    const p = card.pick;
-    jvSacOpen = false;
-    if (card.kind === "short") addVisitExtraMinutes(p.id, p.delta);
-    else if (card.kind === "ride") jvChooseOption(p.id, p.opt);
-    else skipPlanStep(p.id);
-    jvRender();
-  }
-  function jvMountSacrifice(view) {
-    const hero = jvRoot.querySelector(".jv-hero");
-    if (view !== "jour" || !hero) { jvSacOpen = false; return; }
-    const idle = hero.querySelector(".jv-sheet.is-idle");
-    if (idle && computeScheduleConflicts().length && !idle.querySelector(".jv-warn"))
-      idle.insertAdjacentHTML("afterbegin", '<button class="jv-warn" data-jv="sacrifice">⚠️ Horaires à vérifier · Que sacrifier ?</button>');
-    if (!jvSacOpen) return;
-    const base = jvSacOutcome();
-    jvSacList = jvSacScenarios(base);
-    const best = jvSacList.reduce((b, c, i) => c.pick && (b < 0 || jvSacBetter(c.pick, jvSacList[b].pick)) ? i : b, -1);
-    const issues = (n) => n ? `⚠️ ${n} horaire${n > 1 ? "s" : ""} à vérifier` : "✓ Plus d’horaire en défaut";
-    const cards = jvSacList.map((c, i) => `<article class="jv-sac-card${i === best ? " best" : ""}${c.pick ? "" : " none"}">
-      <h3>${c.icon} ${jvH(c.name)}${i === best ? "<em>Le mieux</em>" : ""}</h3>
-      ${c.pick ? `<p><b>${jvH(c.pick.title)}</b><br>${jvH(c.pick.detail)}</p>
-        <div class="jv-sac-back"><span>Retour</span><strong>${jvClock(c.pick.out.back % 1440)}</strong><span class="gain">−${formatMinutes(base.back - c.pick.out.back)}</span></div>
-        <small class="${c.pick.out.issues ? "bad" : "ok"}">${issues(c.pick.out.issues)}</small>
-        <button type="button" data-jv="sacapply" data-index="${i}">Appliquer</button>` : `<p>${c.none}</p>`}
-    </article>`).join("");
-    hero.classList.add("time-mode");
-    hero.insertAdjacentHTML("beforeend", `<div class="jv-sacrifice">
-      <div class="jv-sac-head jv-glass"><div><b>Que sacrifier ?</b><small>Retour actuel ${jvClock(base.back % 1440)}${base.issues ? " · " + issues(base.issues) : ""}</small></div><button type="button" data-jv="sacrifice" aria-label="Fermer">✕</button></div>
-      <div class="jv-sac-cards">${cards}</div></div>`);
-  }
-
   // Avant le démarrage : profil et rythme de l'onglet Détail, repliés par défaut pour laisser la carte visible.
-  let jvPvOpen = false, jvPvDetail = true;
+  let jvPvOpen = false, jvPvDetail = false;
   function jvMountPreview() {
     const actions = jvRoot.querySelector(".jv-sheet.is-idle .jv-actions");
     if (!actions) return;
@@ -17226,7 +17401,7 @@ let overviewSat = false;
         ${view}
         <div class="rhythm-legend">${html("#rhythm-legend")}</div>
         ${jvPvDetail ? copy("rhythm-detail") : ""}
-        <div class="jv-pv-dots">${dot(true, "Vue détaillée")}${dot(false, "Vue simplifiée")}</div></div>`;
+        <div class="jv-pv-dots">${dot(false, "Vue simplifiée")}${dot(true, "Vue détaillée")}</div></div>`;
     }
     if (shown("tdf-elevation-box")) {
       out += `<button type="button" class="jv-details-toggle" data-jv="preview" aria-expanded="${jvPvOpen}"><span>${jvPvOpen ? "Masquer le dénivelé" : "Profil dénivelé / km"}</span><b>${jvPvOpen ? "−" : "+"}</b></button>`;
@@ -17253,7 +17428,6 @@ let overviewSat = false;
   });
 
   function jvRender() {
-    if (jvTimeDragging) return;
     jvUpdateGpsDistance();
     if (jvView === "cockpit") jvView = "jour";
     const view = jvFamilyOnly && jvView === "jour" ? "famille" : jvView;
@@ -17271,23 +17445,15 @@ let overviewSat = false;
     const map = computeDerivedStepMinutesMap(true);
     const scroll = jvRoot.scrollTop;
     const stopScroll = (jvRoot.querySelector(".jv-bus ol") || {}).scrollTop || 0;
-    const sacScroll = (jvRoot.querySelector(".jv-sac-cards") || {}).scrollLeft || 0;
     const previewScroll = (jvRoot.querySelector(".jv-preview") || {}).scrollTop || 0;
     jvRoot.innerHTML = view === "famille" ? jvFamilyHtml(map) : getNextSequenceEntry() ? `<div class="jv-screen">${jvCockpitHtml(map)}</div>` + jvDayHtml(map) : jvDayHtml(map);
     jvMountPreview();
-    jvMountTime(view);
-    jvMountSlack(view);
-    jvMountHorizon(view);
-    jvMountVoice(view);
-    jvMountSacrifice(view);
     jvMountRain();
     jvRoot.scrollTop = scroll;
     const stopList = jvRoot.querySelector(".jv-bus ol");
     if (stopList) stopList.scrollTop = stopScroll;
     const preview = jvRoot.querySelector(".jv-preview");
     if (preview) preview.scrollTop = previewScroll;
-    const sacCards = jvRoot.querySelector(".jv-sac-cards");
-    if (sacCards) sacCards.scrollLeft = sacScroll;
     jvMountMap();
     if (view === "jour" && !jvIsNavigationActive()) jvShowPosition();
     jvTick();
@@ -17316,17 +17482,6 @@ let overviewSat = false;
     }
     const b = e.target.closest("[data-jv]"); if (!b) return;
     const a = b.dataset.jv, id = b.dataset.id;
-    if (a === "time") { jvSacOpen = false; jvTimeToggle(); return; }
-    if (a === "sacrifice") { jvSacOpen = !jvSacOpen; jvTime = null; jvRender(); return; }
-    if (a === "sacapply") { jvSacApply(Number(b.dataset.index)); return; }
-    if (a === "voice") { jvVoiceToggle(); return; }
-    if (a === "horizon") {
-      const box = b.querySelector(".hz-track").getBoundingClientRect(), from = Number(b.dataset.from);
-      const at = from + Math.max(0, Math.min(1, (e.clientX - box.left) / Math.max(1, box.width))) * JV_HZ_MIN;
-      jvTimeToggle();
-      if (jvTime !== null) { jvTime = Math.round(at / 5) * 5; jvRender(); }
-      return;
-    }
     if (a === "preview") { jvPvOpen = !jvPvOpen; jvRender(); return; }
     if (a === "pvview") { jvPvDetail = id === "1"; jvRender(); return; }
     if (a === "start") {
@@ -17369,12 +17524,9 @@ let overviewSat = false;
   addEventListener("resize", () => { if (document.body.classList.contains("jv-on")) jvRender(); });
 
   // Curseur « glisser pour valider » : évite les validations involontaires.
-  jvRoot.addEventListener("input", (e) => {
-    if (e.target.classList.contains("jv-time-range")) { jvTime = Number(e.target.value); jvTimeUpdate(); jvSchedule(); return; }
-    if (e.target.type === "range") jvDragging = true;
-  });
+  jvRoot.addEventListener("input", (e) => { if (e.target.type === "range") jvDragging = true; });
   jvRoot.addEventListener("change", (e) => {
-    if (e.target.type !== "range" || e.target.classList.contains("jv-time-range")) return;
+    if (e.target.type !== "range") return;
     jvDragging = false;
     if (Number(e.target.value) < 85) { e.target.value = 0; return; }
     if (navigator.vibrate) navigator.vibrate(40);
@@ -17384,20 +17536,6 @@ let overviewSat = false;
       if (state.trackingActive && next && next.type === "track") jvActivateNavigationMode();
     }
   });
-
- // [V261] GPS activé automatiquement au lancement, sauf désactivation explicite par l'utilisateur.
- try {
-   const gpsExplicitlyOff = localStorage.getItem("roadbook-jv-gps-off") === "1";
-   if (!gpsExplicitlyOff && !state.gpsBlocked) {
-     state.gpsEnabled = true;
-     saveState();
-   }
- } catch (_) {
-   if (!state.gpsBlocked) {
-     state.gpsEnabled = true;
-     saveState();
-   }
- }
 
  renderAll();
  refreshDynamicRoutes();
