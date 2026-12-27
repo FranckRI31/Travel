@@ -18041,20 +18041,6 @@ let overviewSat = false;
     }
   });
 
- // [V261] GPS activé automatiquement au lancement, sauf désactivation explicite par l'utilisateur.
- try {
-   const gpsExplicitlyOff = localStorage.getItem("roadbook-jv-gps-off") === "1";
-   if (!gpsExplicitlyOff && !state.gpsBlocked) {
-     state.gpsEnabled = true;
-     saveState();
-   }
- } catch (_) {
-   if (!state.gpsBlocked) {
-     state.gpsEnabled = true;
-     saveState();
-   }
- }
-
  renderAll();
  refreshDynamicRoutes();
  syncGpsWatcher(false);
