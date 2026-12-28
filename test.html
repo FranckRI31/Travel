@@ -4362,6 +4362,13 @@
 
   /* [V270] Le suivi se lance depuis Navigation : interrupteur masqué (le bouton reste utilisé par le code). */
   #tracking-toggle-btn{display:none !important}
+  /* [V278] Ma position sur la carte des étapes */
+  .ov-me{pointer-events:none}
+  .ov-me-accuracy{fill:#2f7bff;fill-opacity:.09;stroke:#2f7bff;stroke-opacity:.42;stroke-width:1.5;stroke-dasharray:5 4}
+  .ov-me-halo{fill:#2f7bff;opacity:.18;stroke:#2f7bff;stroke-width:1.5}
+  .ov-me-arrow{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+  .ov-me-dir circle{fill:#fff;stroke:#1769ff;stroke-width:2}
+  .ov-me-dir.is-waiting .ov-me-arrow{opacity:.55}
 </style>
 </head>
 <body>
@@ -5038,7 +5045,7 @@
     }
   ]
 }
- </script>
+</script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -7503,7 +7510,19 @@ Confirmer l’arrivée et passer à l’étape suivante ?`);
  return getTrackingBaseMinutes();
  }
 
- function getPlannedStartMinutes() {
+ // [V276] Navigation seulement, avant le démarrage et le jour du roadbook : heure courante au lieu de l'heure prévue.
+let navPreviewMinutes = null;
+function withNavPreviewClock(fn) {
+ const previous = navPreviewMinutes;
+ const tz = ROADBOOK_CONFIG.timezone;
+ let today = "";
+ try { today = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) {}
+ navPreviewMinutes = (!state.trackingActive && today === ROADBOOK_CONFIG.isoDate) ? getNowMinutesInTimezone(tz) : null;
+ try { return fn(); } finally { navPreviewMinutes = previous; }
+}
+
+function getPlannedStartMinutes() {
+ if (navPreviewMinutes !== null) return navPreviewMinutes;
  const v = state.plannedStartMinutes;
  return (typeof v === "number" && Number.isFinite(v)) ? Math.max(0, Math.min(1439, Math.round(v))) : 510;
  }
@@ -12257,17 +12276,23 @@ const b = points[midIdx + 1];
  `;
  }).join("");
 
+ // [V278] Ma position : précision réelle, halo et flèche de direction (point simple sans boussole).
  let gpsMarkerSvg = "";
  if (!state.gpsBlocked && state.gpsEnabled && gpsCurrentPos) {
  const gpt = project(gpsCurrentPos.lat, gpsCurrentPos.lng);
+ const mPerPx = 156543.03392 * Math.cos((gpsCurrentPos.lat * Math.PI) / 180) / Math.pow(2, effectiveZoom);
+ const accPx = Number.isFinite(gpsCurrentPos.accuracy) ? Math.min(90, gpsCurrentPos.accuracy / Math.max(mPerPx, 0.01)) : 0;
+ const heading = window.jvGetHeading ? window.jvGetHeading() : null;
+ const known = Number.isFinite(heading);
+ if (window.jvOvCompass) window.jvOvCompass();
  gpsMarkerSvg = `
- <g>
- <circle class="gps-pulse-ring" cx="${gpt.x.toFixed(1)}" cy="${gpt.y.toFixed(1)}" r="8" fill="#38bdf8" fill-opacity="0.35" />
- <circle cx="${gpt.x.toFixed(1)}" cy="${gpt.y.toFixed(1)}" r="6.5" fill="#38bdf8" stroke="#000000" stroke-width="2" />
+ <g class="ov-me" transform="translate(${gpt.x.toFixed(1)} ${gpt.y.toFixed(1)})">
+ ${accPx > 0 ? `<circle class="ov-me-accuracy" r="${Math.max(7, accPx).toFixed(1)}"/>` : ""}
+ <circle class="ov-me-halo" r="17"/>
+ <g class="ov-me-dir${known ? "" : " is-waiting"}" transform="rotate(${known ? heading.toFixed(1) : 0}) scale(1.25)"><path class="ov-me-arrow" d="M0 -15 L-10 13 L0 8 L10 13 Z"/></g>
  </g>
  `;
  }
-
 
  let gpsTrailSvg = "";
  if (Array.isArray(state.gpsTrailPoints) && state.gpsTrailPoints.length >= 2) {
@@ -15161,12 +15186,21 @@ const b = points[midIdx + 1];
   let jvCourseAnchor = null, jvLastGpsHeadingAt = 0, jvLastCompassHeadingAt = 0;
   let jvStartZoomHoldUntil = 0;
   let jvHeadingSource = "none";
+  window.jvGetHeading = () => jvHeading;
+  // [V278] La flèche de la carte Détail tourne sans redessiner la carte.
+  function jvTurnOverviewMarker() {
+    const me = document.querySelector("#steps-overview-map-svg .ov-me");
+    if (!me || !Number.isFinite(jvHeading)) return;
+    const dir = me.querySelector(".ov-me-dir");
+    dir.classList.remove("is-waiting");
+    dir.setAttribute("transform", `rotate(${jvHeading.toFixed(1)}) scale(1.25)`);
+  }
   function jvNormalizeHeading(value) { return ((value % 360) + 360) % 360; }
   function jvSetHeading(target, source) {
     if (!Number.isFinite(target)) return;
     target = jvNormalizeHeading(target);
     if (!Number.isFinite(jvHeading)) {
-      jvHeading = target; jvHeadingUnwrapped = target; jvHeadingSource = source; return;
+      jvHeading = target; jvHeadingUnwrapped = target; jvHeadingSource = source; jvTurnOverviewMarker(); return;
     }
     // Toujours choisir le plus petit écart angulaire, y compris au passage 359° → 0°.
     // L'angle non normalisé évite aussi que la rotation CSS reparte dans l'autre sens.
@@ -15177,6 +15211,7 @@ const b = points[midIdx + 1];
     jvHeadingUnwrapped = (Number.isFinite(jvHeadingUnwrapped) ? jvHeadingUnwrapped : jvHeading) + step;
     jvHeading = jvNormalizeHeading(jvHeading + step);
     jvHeadingSource = source;
+    jvTurnOverviewMarker();
   }
   function jvBearingBetween(a, b) {
     const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lng - a.lng) * r;
@@ -15350,10 +15385,12 @@ const b = points[midIdx + 1];
     for (let i = 1; i < pts.length; i++) total += haversineDistanceMeters(pts[i-1].lat, pts[i-1].lng, pts[i].lat, pts[i].lng);
     jvGpsDistanceM = total;
   }
-  function jvStartHeading(forceOn = false) {
-    if (jvOrientationListening) { jvFollowHeading = forceOn ? true : !jvFollowHeading; jvSchedule(); jvRender(); return; }
-    const begin = () => {
-      jvOrientationListening = true;
+  // [V277] L'écoute de la boussole est posée dès l'affichage ; l'autorisation (liée à un toucher)
+  // est redemandée tant qu'aucune mesure n'est arrivée.
+  let jvCompassSeen = false;
+  function jvListenCompass() {
+    if (jvOrientationListening) return;
+    jvOrientationListening = true;
       const readCompass = (e) => {
         const speed = jvNavSpeed;
         // La boussole ne remplace pas un cap GPS récent et fiable à vitesse élevée.
@@ -15364,6 +15401,7 @@ const b = points[midIdx + 1];
         let h = Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading
           : (Number.isFinite(e.alpha) ? (360 - e.alpha + screenAngle + 720) % 360 : null);
         if (h !== null && Number.isFinite(h)) {
+          jvCompassSeen = true;
           jvLastCompassHeadingAt = Date.now();
           // À pied ou à l'arrêt, le compas aide à conserver une orientation stable
           // pendant que le GPS calcule un nouveau cap sur plusieurs mètres.
@@ -15373,13 +15411,18 @@ const b = points[midIdx + 1];
       };
       addEventListener("deviceorientation", readCompass, true);
       addEventListener("deviceorientationabsolute", readCompass, true);
-      jvFollowHeading = true; jvRender();
-    };
-    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-      DeviceOrientationEvent.requestPermission().then((v) => { if (v === "granted") begin(); else { jvFollowHeading = true; jvRender(); } }).catch(() => { jvFollowHeading = true; jvRender(); });
-    } else begin();
   }
-
+  window.jvOvCompass = () => jvListenCompass();
+  document.getElementById("steps-overview-map-card").addEventListener("click", () => jvAskCompass());
+  function jvAskCompass() {
+    jvListenCompass();
+    if (jvCompassSeen || typeof DeviceOrientationEvent === "undefined" || typeof DeviceOrientationEvent.requestPermission !== "function") return;
+    try { DeviceOrientationEvent.requestPermission().then(() => jvSchedule()).catch(() => {}); } catch (e) {}
+  }
+  function jvStartHeading(forceOn = false) {
+    jvFollowHeading = forceOn || !jvCompassSeen ? true : !jvFollowHeading;
+    jvAskCompass(); jvSchedule(); jvRender();
+  }
   function jvIsNavigationActive() {
     if (!state.trackingActive) return false;
     const entry = getNextSequenceEntry();
@@ -16368,8 +16411,14 @@ const b = points[midIdx + 1];
     if (posSvg !== jvMap.posSvg) { pos.innerHTML = posSvg; jvMap.posSvg = posSvg; }
   }
   // [V257] Hors navigation, la dernière position reste affichée 5 min (téléphone immobile).
+  function jvRefreshPosition() {
+    if (!state.gpsEnabled || state.gpsBlocked || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(handleGpsPositionUpdate, () => {}, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  }
   function jvPosVisible() {
     if (jvGpsFresh()) return true;
+    // [V277] Avant le démarrage, la dernière position connue reste affichée.
+    if (!state.trackingActive) return Boolean(state.gpsEnabled && gpsCurrentPos);
     return !jvIsNavigationActive() && Boolean(state.gpsEnabled && gpsCurrentPos) && Date.now() - gpsCurrentPos.timestamp < 300000;
   }
   // [V257] Active position et boussole dès que l'itinéraire est affiché.
@@ -16384,8 +16433,8 @@ const b = points[midIdx + 1];
         syncGpsWatcher(false);
       }
     }
-    // iOS exige un toucher pour la boussole (voir l'écouteur « click » plus bas).
-    if (!jvOrientationListening && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function") setTimeout(() => { if (!jvOrientationListening) jvStartHeading(true); }, 0);
+    // [V277] L'autorisation éventuelle est demandée au toucher (voir les écouteurs « click »).
+    jvListenCompass();
   }
   // Hôtel : carré ambre « H », distinct des pastilles rondes des étapes.
   function jvHotelMarkerSvg(step, p, here) {
@@ -16682,7 +16731,7 @@ const b = points[midIdx + 1];
   }
   function jvTimeToggle() {
     if (jvTime === null) {
-      jvTimePlan = jvTimeline();
+      jvTimePlan = withNavPreviewClock(jvTimeline);
       if (!jvTimePlan.items.length) return;
       jvTimeAllBefore = jvAll; jvAll = true; jvMap.user = false;
       jvTime = jvTimePlan.from;
@@ -17296,7 +17345,12 @@ const b = points[midIdx + 1];
   // Glisser à gauche ou à droite sur le rythme : bascule vue simplifiée / détaillée.
   onHorizontalSwipe(jvRoot, (e) => e.target.closest(".jv-pv-rhythm"), () => { jvPvDetail = !jvPvDetail; jvRender(); });
 
+  // [V276] Le rendu de Navigation utilise son horloge d'aperçu ; Détail garde l'heure théorique.
   function jvRender() {
+    if (jvView === "detail") return jvRenderView();
+    return withNavPreviewClock(jvRenderView);
+  }
+  function jvRenderView() {
     if (jvTimeDragging) return;
     jvUpdateGpsDistance();
     if (jvView !== "detail") jvView = "jour"; // anciennes vues mémorisées (cockpit, famille)
@@ -17341,14 +17395,13 @@ const b = points[midIdx + 1];
   jvBar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-jv-view]"); if (!b) return;
     jvView = b.dataset.jvView;
+    // [V277] Ce toucher sert aussi à la boussole, et la position est rafraîchie au retour.
+    if (jvView === "jour") { jvAskCompass(); jvRefreshPosition(); }
     jvSelectedStepId = null;
     try { localStorage.setItem(JV_KEY, jvView); } catch (err) {}
     renderAll(); jvRoot.scrollTop = 0;
   });
-  jvRoot.addEventListener("click", () => {
-    if (!jvOrientationListening && !jvIsNavigationActive() && jvView === "jour"
-      && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") jvStartHeading(true);
-  }, { once: true });
+  jvRoot.addEventListener("click", () => { if (jvView === "jour") jvAskCompass(); });
   jvRoot.addEventListener("click", (e) => {
     const seg = e.target.closest(".jv-preview .rhythm-seg");
     if (seg) {
