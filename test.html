@@ -5022,6 +5022,19 @@
       "lat": 45.751356,
       "lng": 4.757116,
       "summary": "Destination finale : emplacement indiqué pour récupérer la voiture."
+    },
+    {
+      "id": "step-domicile",
+      "order": 4,
+      "title": "Arrivée à domicile",
+      "subtitle": "19 rue Maryse Hilsz — Meyzieu",
+      "visitDurationMin": 0,
+      "isHotel": true,
+      "countsAsStep": false,
+      "lat": 45.78219,
+      "lng": 4.99986,
+      "summary": "Destination finale après récupération de la voiture.",
+      "notes": "Arrivée par itinéraire routier depuis le point de récupération de la voiture."
     }
   ],
   "tracks": [
@@ -5042,6 +5055,15 @@
       "distanceKm": 0.077,
       "durationMin": 1,
       "description": "Marche jusqu’à la voiture."
+    },
+    {
+      "id": "track-voiture-domicile",
+      "fromStepId": "step-voiture",
+      "toStepId": "step-domicile",
+      "mode": "car",
+      "distanceKm": 27.78,
+      "durationMin": 34.3,
+      "description": "Trajet routier jusqu’au domicile — 19 rue Maryse Hilsz, Meyzieu."
     }
   ]
 }
