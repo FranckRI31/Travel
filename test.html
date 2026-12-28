@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  <meta name="theme-color" content="#000000" />
- <title>Meyzieu — Lundi 28 décembre</title>
+ <title>Boucle piétonne — Meyzieu</title>
  <style>
  :root {
  --bg: #000000;
@@ -4369,7 +4369,17 @@
   .ov-me-arrow{fill:#1769ff;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
   .ov-me-dir circle{fill:#fff;stroke:#1769ff;stroke-width:2}
   .ov-me-dir.is-waiting .ov-me-arrow{opacity:.55}
-</style>
+/* [V283] Recherche et coordonnées dans « Nouvelle étape » */
+
+ #jv-newstep .jv-ns-search { display: flex; gap: 8px; }
+ #jv-newstep .jv-ns-search input { flex: 1; min-width: 0; }
+ #jv-newstep .jv-ns-search button, #jv-newstep .jv-ns-results button { border: 1px solid rgba(128,128,128,.45); border-radius: 12px; background: transparent; color: inherit; font: inherit; padding: 8px 12px; }
+ #jv-newstep .jv-ns-search button { flex: 0 0 auto; }
+ #jv-newstep .jv-ns-search button:disabled { opacity: .45; }
+ #jv-newstep .jv-ns-results { display: grid; gap: 6px; font-size: 13px; }
+ #jv-newstep .jv-ns-results button { text-align: left; }
+ #jv-newstep .jv-ns-results small { display: block; opacity: .7; }
+ </style>
 </head>
 <body>
  <header class="sticky-header" aria-label="Navigation et suivi">
@@ -4870,204 +4880,118 @@
  <!-- ====================================================================== -->
  <!-- V071 : une sous-étape de randonnée peut contenir "gpx" (texte GPX dans une chaîne JSON : préférer les attributs entre apostrophes, sinon échapper les guillemets \" et retours à la ligne \n) ou "gpxPoints" ([[lat,lng,alt],...]). Un bouton icône « Carte & profil » (montagne) apparaît alors. -->
 <script id="roadbook-config-json" type="application/json">
+
 {
-  "dayId": "meyzieu-recuperation-voiture-test-2026-12-28",
-  "isoDate": "2026-12-28",
-  "dateLabel": "Lundi 28 décembre",
-  "cityLabel": "Meyzieu",
-  "timezone": "Europe/Paris",
-  "hotelName": "Point de départ",
-  "navigation": {
-    "app": ""
-  },
-  "map": {
-    "cartoKey": "",
-    "tileUrls": [
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
-    ],
-    "subdomains": [
-      "a",
-      "b",
-      "c"
-    ],
-    "lightStyle": true,
-    "zoomMin": 0.75,
-    "zoomMinOverview": 0.3,
-    "zoomMinHike": 0.3,
-    "zoomMax": 16,
-    "zoomStepFactor": 1.3,
-    "hideStepLinkInZoomMode": true,
-    "zoomDetailBgColor": "#0f172a",
-    "zoomDetailBorderColor": "#7dd3fc",
-    "zoomDetailTextColor": "#ffffff",
-    "trackingCompletedStepColor": "#64748b",
-    "trackingCompletedStepTextColor": "#f8fafc",
-    "trackingCompletedRouteColor": "#64748b",
-    "trackingHideRouteToCompletedStep": true
-  },
-  "transit": {
-    "waitFactor": 0.5
-  },
-  "hotelServices": [
-    "Wi-Fi",
-    "Réception 8h–17h",
-    "Bagagerie",
-    "Climatisation",
-    "Cour intérieure"
+ "dayId": "meyzieu-boucle-2026-12-28",
+ "isoDate": "2026-12-28",
+ "dateLabel": "Lundi 28 décembre 2026",
+ "cityLabel": "Meyzieu",
+ "timezone": "Europe/Paris",
+ "hotelName": "Point de départ / retour",
+ "navigation": {
+  "app": ""
+ },
+ "map": {
+  "cartoKey": "",
+  "tileUrls": [
+   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+   "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
   ],
-  "airportCoords": {
-    "LYS": {
-      "code": "LYS",
-      "name": "Lyon-Saint-Exupéry",
-      "lat": 45.7256,
-      "lng": 5.0811
-    },
-    "DXB": {
-      "code": "DXB",
-      "name": "Dubaï International",
-      "lat": 25.2532,
-      "lng": 55.3657
-    },
-    "PER": {
-      "code": "PER",
-      "name": "Perth Airport",
-      "lat": -31.9403,
-      "lng": 115.9672
-    }
+  "subdomains": [
+   "a",
+   "b",
+   "c"
+  ],
+  "lightStyle": true,
+  "zoomMin": 0.75,
+  "zoomMinOverview": 0.3,
+  "zoomMinHike": 0.3,
+  "zoomMax": 16,
+  "zoomStepFactor": 1.3,
+  "hideStepLinkInZoomMode": true,
+  "zoomDetailBgColor": "#0f172a",
+  "zoomDetailBorderColor": "#7dd3fc",
+  "zoomDetailTextColor": "#ffffff",
+  "trackingCompletedStepColor": "#64748b",
+  "trackingCompletedStepTextColor": "#f8fafc",
+  "trackingCompletedRouteColor": "#64748b",
+  "trackingHideRouteToCompletedStep": true
+ },
+ "transit": {
+  "waitFactor": 0.5
+ },
+ "hotelServices": [],
+ "steps": [
+  {
+   "id": "step-1",
+   "openingHours": {
+    "alwaysOpen": true,
+    "label": "Départ libre"
+   },
+   "order": 1,
+   "title": "Départ — point de départ",
+   "subtitle": "Départ de la boucle pédestre",
+   "visitDurationMin": 0,
+   "isHotel": true,
+   "countsAsStep": false,
+   "lat": 45.7516202,
+   "lng": 4.7585399,
+   "summary": "Point de départ de la boucle. Le parcours revient à cette même position.",
+   "notes": "Départ et arrivée au même endroit."
   },
-  "flights": [
-    {
-      "id": "flight-lys-per-2026-12-12",
-      "title": "Lyon → Dubaï → Perth (12–13 déc. 2026)",
-      "legs": [
-        {
-          "airline": "Emirates",
-          "flightNumber": "EK 82",
-          "from": "Lyon (LYS)",
-          "depTerminal": "T1",
-          "to": "Dubaï (DXB)",
-          "arrTerminal": "T3",
-          "depDate": "2026-12-12",
-          "depTime": "13:55",
-          "depTz": "Europe/Paris",
-          "arrDate": "2026-12-13",
-          "arrTime": "00:15",
-          "arrTz": "Asia/Dubai",
-          "layoverInfo": "Escale de 2h46 à Dubaï (DXB) Terminal 3 : correspondance en zone internationale vers le vol long-courrier Emirates EK 420 à destination de Perth (PER).",
-          "documents": [
-            {
-              "label": "Billet électronique Emirates (PDF)",
-              "url": "docs/Billet_Emirates_EK82_EK420.pdf"
-            },
-            {
-              "label": "Plan Terminal 3 DXB",
-              "url": "https://www.dubaiairports.ae/before-you-fly/to-from-the-airport/terminal-3"
-            }
-          ]
-        },
-        {
-          "airline": "Emirates",
-          "flightNumber": "EK 420",
-          "from": "Dubaï (DXB)",
-          "depTerminal": "T3",
-          "to": "Perth (PER)",
-          "arrTerminal": "T1",
-          "depDate": "2026-12-13",
-          "depTime": "03:01",
-          "depTz": "Asia/Dubai",
-          "arrDate": "2026-12-13",
-          "arrTime": "17:45",
-          "arrTz": "Australia/Perth"
-        }
-      ]
-    }
-  ],
-  "steps": [
-    {
-      "id": "step-depart",
-      "order": 1,
-      "title": "Départ à pied",
-      "subtitle": "Départ du test de navigation",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.751722,
-      "lng": 4.758529,
-      "summary": "Point de départ du parcours piéton de test.",
-      "notes": "Activer le GPS puis démarrer la journée pour tester le suivi de position."
-    },
-    {
-      "id": "step-intermediaire",
-      "order": 2,
-      "title": "Étape intermédiaire",
-      "subtitle": "Point de passage du parcours à pied",
-      "visitDurationMin": 0,
-      "isHotel": false,
-      "countsAsStep": true,
-      "lat": 45.75154,
-      "lng": 4.75782,
-      "summary": "Étape intermédiaire destinée à vérifier le passage d’une étape à la suivante.",
-      "notes": "Étape de test : aucun arrêt prolongé nécessaire."
-    },
-    {
-      "id": "step-voiture",
-      "order": 3,
-      "title": "Récupération de la voiture",
-      "subtitle": "Arrivée — voiture stationnée ici",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.751356,
-      "lng": 4.757116,
-      "summary": "Destination finale : emplacement indiqué pour récupérer la voiture."
-    },
-    {
-      "id": "step-domicile",
-      "order": 4,
-      "title": "Arrivée à domicile",
-      "subtitle": "19 rue Maryse Hilsz — Meyzieu",
-      "visitDurationMin": 0,
-      "isHotel": true,
-      "countsAsStep": false,
-      "lat": 45.78219,
-      "lng": 4.99986,
-      "summary": "Destination finale après récupération de la voiture.",
-      "notes": "Arrivée par itinéraire routier depuis le point de récupération de la voiture."
-    }
-  ],
-  "tracks": [
-    {
-      "id": "track-depart-intermediaire",
-      "fromStepId": "step-depart",
-      "toStepId": "step-intermediaire",
-      "mode": "walk",
-      "distanceKm": 0.067,
-      "durationMin": 1,
-      "description": "Marche jusqu’à l’étape intermédiaire."
-    },
-    {
-      "id": "track-intermediaire-voiture",
-      "fromStepId": "step-intermediaire",
-      "toStepId": "step-voiture",
-      "mode": "walk",
-      "distanceKm": 0.077,
-      "durationMin": 1,
-      "description": "Marche jusqu’à la voiture."
-    },
-    {
-      "id": "track-voiture-domicile",
-      "fromStepId": "step-voiture",
-      "toStepId": "step-domicile",
-      "mode": "car",
-      "distanceKm": 27.78,
-      "durationMin": 34.3,
-      "description": "Trajet routier jusqu’au domicile — 19 rue Maryse Hilsz, Meyzieu."
-    }
-  ]
+  {
+   "id": "step-2",
+   "openingHours": {
+    "alwaysOpen": true,
+    "label": "Passage libre"
+   },
+   "order": 2,
+   "title": "Étape intermédiaire",
+   "subtitle": "Point de passage de la boucle",
+   "visitDurationMin": 0,
+   "isHotel": false,
+   "countsAsStep": true,
+   "lat": 45.7474317,
+   "lng": 4.7559961,
+   "summary": "Point intermédiaire à atteindre avant de revenir au point de départ.",
+   "info": "Étape de passage sans durée de visite prévue."
+  },
+  {
+   "id": "step-3",
+   "order": 3,
+   "title": "Retour — point de départ",
+   "subtitle": "Fin de la boucle pédestre",
+   "visitDurationMin": 0,
+   "isHotel": true,
+   "countsAsStep": false,
+   "lat": 45.7516202,
+   "lng": 4.7585399,
+   "summary": "Fin de la boucle : retour au point de départ."
+  }
+ ],
+ "tracks": [
+  {
+   "id": "track-1",
+   "fromStepId": "step-1",
+   "toStepId": "step-2",
+   "mode": "walk",
+   "distanceKm": 0.864,
+   "durationMin": 11,
+   "description": "Marche du point de départ vers le point intermédiaire."
+  },
+  {
+   "id": "track-2",
+   "fromStepId": "step-2",
+   "toStepId": "step-3",
+   "mode": "walk",
+   "distanceKm": 0.864,
+   "durationMin": 11,
+   "description": "Marche de retour vers le point de départ."
+  }
+ ]
 }
-</script>
+ </script>
  <script>
  // ==========================================================================
  // [2/2] MOTEUR DU ROADBOOK, SUIVI HAUTE PRÉCISION, PAUSES, GPS & CARTES
@@ -6311,6 +6235,12 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  ? Math.max(-base, Math.round(state.visitExtraMinutesByStep[step.id]))
  : 0;
  return Math.max(0, base + extra);
+ }
+
+ // [V282] Temps total sur place : visite + sous-étapes (affichages de Navigation).
+ function getStepTotalDurationMin(step) {
+ const subs = step && !step.isHotel ? getStepSubSteps(step) : [];
+ return getStepVisitDurationMin(step) + subs.reduce((acc, x) => acc + x.durationMin, 0);
  }
 
  function computeUnpacedRemainingTotalMin() {
@@ -14793,7 +14723,7 @@ const b = points[midIdx + 1];
     const start = onRoad ? state.activeTrackStartMs : state.activeVisitStartMs;
     const total = onRoad
       ? getEffectiveTrackDurationAndDistance(entry.item, state.completedSeqCount).totalMin
-      : getStepVisitDurationMin(entry.item);
+      : getStepTotalDurationMin(entry.item);
     if (typeof start !== "number" || (!onRoad && entry.item.isHotel)) return null;
     // En trajet, le moteur renvoie déjà le temps restant : on fige l'heure de fin prévue.
     const end = onRoad ? Date.now() + total * 60000 : start + total * 60000;
@@ -15620,10 +15550,14 @@ const b = points[midIdx + 1];
   function jvAddCustomStop(lat, lng) {
     if (!jvAll || jvView !== "jour") return;
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85.05112878 || Math.abs(lng) > 180) { alert("Position de l’étape indisponible."); return; }
+    // [V283] La position peut être modifiée dans la fenêtre : la place est calculée d'après elle.
+    const whereFor = (la, ln) => {
+      const prevId = getPlanOrder()[jvFindNaturalInsertionIndex(la, ln) - 1];
+      const prev = BASE_STEPS.find((x) => x.id === prevId);
+      return prev ? "Placée après « " + prev.title + " »" : "Placée en début de journée";
+    };
+    jvOpenStepDialog({ lat, lng }, whereFor, (title, description, lat, lng) => {
     const insertionIndex = jvFindNaturalInsertionIndex(lat, lng);
-    const prevId = getPlanOrder()[insertionIndex - 1];
-    const prev = BASE_STEPS.find((x) => x.id === prevId);
-    jvOpenStepDialog(prev ? "Placée après « " + prev.title + " »" : "Placée en début de journée", (title, description) => {
     const id = "jv-custom-" + Date.now().toString(36);
     const step = { id, title, subtitle: "Étape ajoutée depuis Navigation", lat, lng, visitDurationMin: 30, category: "custom", info: description || "Étape ajoutée depuis la carte Navigation." };
     mutatePlan(() => {
@@ -15638,26 +15572,90 @@ const b = points[midIdx + 1];
     });
   }
   // Fenêtre de saisie d'une étape ajoutée (nom + description).
-  function jvOpenStepDialog(where, onOk) {
+  // [V283] « lat, lng » (virgule, point-virgule ou espace ; décimales avec point ou virgule).
+  function jvParseCoords(text) {
+    const t = String(text || "").trim();
+    const m = /^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/.exec(t) || /^(-?\d+(?:,\d+)?)(?:\s*;\s*|,?\s+)(-?\d+(?:,\d+)?)$/.exec(t);
+    if (!m) return null;
+    const lat = Number(m[1].replace(",", ".")), lng = Number(m[2].replace(",", "."));
+    return Math.abs(lat) <= 85.05112878 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+  }
+  // [V283] Recherche d'un lieu ou d'une adresse (Photon, données OpenStreetMap), priorité aux environs.
+  async function jvSearchPlace(q, near) {
+    const res = await fetch("https://photon.komoot.io/api/?limit=5&lang=fr&q=" + encodeURIComponent(q) + "&lat=" + near.lat + "&lon=" + near.lng, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return ((await res.json()).features || []).map((f) => {
+      const p = f.properties || {}, c = f.geometry.coordinates;
+      const street = [p.housenumber, p.street].filter(Boolean).join(" ");
+      const name = p.name || street || p.city || q;
+      return { name, detail: [p.name ? street : "", p.postcode, p.city, p.country].filter((x) => x && x !== name).join(" "), lat: c[1], lng: c[0] };
+    });
+  }
+  function jvOpenStepDialog(start, whereFor, onOk) {
     if (document.getElementById("jv-newstep")) return;
     const box = document.createElement("div");
     box.id = "jv-newstep";
     box.innerHTML = `<form role="dialog" aria-modal="true" aria-labelledby="jv-ns-title" autocomplete="off">
-      <header><i aria-hidden="true">${mapsFramedIconSvg()}</i><div><h2 id="jv-ns-title">Nouvelle étape</h2><p>${jvH(where)}</p></div></header>
+      <header><i aria-hidden="true">${mapsFramedIconSvg()}</i><div><h2 id="jv-ns-title">Nouvelle étape</h2><p data-ns="where">${jvH(whereFor(start.lat, start.lng))}</p></div></header>
+      <label for="jv-ns-q">Rechercher un lieu ou une adresse</label>
+      <div class="jv-ns-search"><input id="jv-ns-q" type="search" placeholder="Ex. : 12 rue de la Gare" enterkeyhint="search"><button type="button" data-ns="search">Chercher</button></div>
+      <div class="jv-ns-results" aria-live="polite"></div>
+      <label for="jv-ns-gps">Coordonnées GPS <small>latitude, longitude</small></label>
+      <input id="jv-ns-gps" value="${start.lat.toFixed(6)}, ${start.lng.toFixed(6)}">
       <label for="jv-ns-name">Nom de l’étape</label>
       <input id="jv-ns-name" maxlength="80" placeholder="Ex. : Café sur le port" enterkeyhint="next">
       <label for="jv-ns-desc">Description <small>facultative</small></label>
       <textarea id="jv-ns-desc" rows="4" maxlength="500" placeholder="Ce qu’il y a à voir ou à faire, une adresse, un conseil…"></textarea>
       <footer><button type="button" data-ns="cancel">Annuler</button><button type="submit" disabled>Ajouter</button></footer>
     </form>`;
-    const form = box.firstElementChild, name = form.querySelector("input"), desc = form.querySelector("textarea"), ok = form.querySelector("[type=submit]");
+    const form = box.firstElementChild, name = form.querySelector("#jv-ns-name"), desc = form.querySelector("textarea"), ok = form.querySelector("[type=submit]");
     const opened = Date.now(), close = () => box.remove();
-    name.addEventListener("input", () => { ok.disabled = !name.value.trim(); });
+    const gps = form.querySelector("#jv-ns-gps"), q = form.querySelector("#jv-ns-q"), find = form.querySelector("[data-ns=search]"),
+      results = form.querySelector(".jv-ns-results"), where = form.querySelector("[data-ns=where]");
+    const update = () => {
+      const p = jvParseCoords(gps.value);
+      where.textContent = p ? whereFor(p.lat, p.lng) : "Coordonnées non reconnues";
+      ok.disabled = !p || !name.value.trim();
+    };
+    name.addEventListener("input", update);
+    gps.addEventListener("input", update);
+    const say = (text) => { results.textContent = text; };
+    const net = () => {
+      find.disabled = !navigator.onLine;
+      say(navigator.onLine ? "" : "Hors ligne : recherche indisponible, saisissez les coordonnées.");
+    };
+    let autoName = "";
+    const search = async () => {
+      const text = q.value.trim();
+      if (!text || find.disabled) return;
+      find.disabled = true; say("Recherche…");
+      try {
+        const list = await jvSearchPlace(text, jvParseCoords(gps.value) || start);
+        say(list.length ? "" : "Aucun résultat : précisez la ville.");
+        list.forEach((r) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = `<strong>${jvH(r.name)}</strong><small>${jvH(r.detail)}</small>`;
+          b.addEventListener("click", () => {
+            gps.value = r.lat.toFixed(6) + ", " + r.lng.toFixed(6);
+            if (!name.value.trim() || name.value === autoName) name.value = autoName = r.name.slice(0, 80);
+            results.textContent = "";
+            update();
+          });
+          results.appendChild(b);
+        });
+      } catch (_) { say("Recherche impossible pour le moment."); }
+      find.disabled = !navigator.onLine;
+    };
+    find.addEventListener("click", search);
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); search(); } });
+    gps.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); name.focus(); } });
+    net();
     name.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); desc.focus(); } });
     // Le relâchement de l'appui long ne doit pas refermer la fenêtre.
     box.addEventListener("click", (e) => { if (e.target.closest("[data-ns=cancel]") || (e.target === box && Date.now() - opened > 600 && !name.value && !desc.value)) close(); });
     box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-    form.addEventListener("submit", (e) => { e.preventDefault(); const t = name.value.trim(); if (!t) return; close(); onOk(t, desc.value.trim()); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); const t = name.value.trim(); const p = jvParseCoords(gps.value); if (!t || !p) return; close(); onOk(t, desc.value.trim(), p.lat, p.lng); });
     document.body.appendChild(box);
     name.focus();
   }
@@ -16048,7 +16046,9 @@ const b = points[midIdx + 1];
     const chips = [];
     if (!step.isHotel && sch.closedToday) chips.push("⛔ Fermé aujourd’hui");
     else if (!step.isHotel && sch.label) chips.push((sch.alwaysOpen ? "" : "🕒 ") + sch.label);
-    if (visit > 0) chips.push("⏱ Visite " + formatMinutes(visit));
+    const total = getStepTotalDurationMin(step);
+    if (total > visit) chips.push("⏱ Total " + formatMinutes(total) + " · dont sous-étapes " + formatMinutes(total - visit));
+    else if (visit > 0) chips.push("⏱ Visite " + formatMinutes(visit));
     if (step.fare) chips.push(/^gratuit$/i.test(step.fare.trim()) ? "Gratuit" : "Tarif : " + step.fare);
     return `<div class="jv-next-card${step.isHotel ? " is-hotel" : ""}">
       <div class="jv-next-heading"><span>${step.isHotel ? "🏨 VOUS ÊTES À L’HÔTEL" : "VOUS ÊTES ICI"}</span><b>${step.isHotel ? "H" : "●"}</b></div>
@@ -16671,7 +16671,7 @@ const b = points[midIdx + 1];
   // Alertes météo de l'étape : mêmes règles et même créneau que l'onglet Détail.
   function jvWxAlertsHtml(step, atMin) {
     if (!step || atMin == null || isStepCompleted(step.id)) return "";
-    const list = getStepWeatherAlerts(step, atMin, getStepVisitDurationMin(step));
+    const list = getStepWeatherAlerts(step, atMin, getStepTotalDurationMin(step));
     return list.length ? `<div class="jv-wxalerts" role="alert">${list.map((a) => `<span class="step-compact-badge is-weather-alert">${a.icon} ${jvH(a.label + (a.detail ? " " + a.detail : "") + " • " + a.window)}</span>`).join("")}</div>` : "";
   }
 
@@ -16824,12 +16824,12 @@ const b = points[midIdx + 1];
     // Sans contrainte d'horaire, la marge est le temps de visite prévu restant.
     const start = typeof state.activeVisitStartMs === "number" ? state.activeVisitStartMs : Date.now();
     const elapsed = Math.max(0, (Date.now() - start) / 60000);
-    const planned = Math.round(getStepVisitDurationMin(entry.item) - elapsed);
+    const planned = Math.round(getStepTotalDurationMin(entry.item) - elapsed);
     const min = slack.min === null ? Math.max(0, planned) : slack.min;
     const level = min <= 5 ? "bad" : min <= 20 || slack.tight ? "warn" : "ok";
     const frac = Math.max(0, Math.min(1, min / Math.max(1, min + elapsed)));
     const text = slack.min === null
-      ? (planned >= 0 ? `Encore ${formatMinutes(planned)} de visite prévue` : `Visite dépassée de ${formatMinutes(-planned)}`)
+      ? (planned >= 0 ? `Encore ${formatMinutes(planned)} sur place prévues` : `Temps sur place dépassé de ${formatMinutes(-planned)}`)
       : min === 0 ? `Repartez maintenant : ${slack.why}` : `Vous pouvez rester ${formatMinutes(min)} · ${slack.why}`;
     const wrap = document.createElement("div");
     wrap.className = "jv-slack " + level;
@@ -16871,7 +16871,7 @@ const b = points[midIdx + 1];
     const step = entry.type === "step" ? entry.item : ROADBOOK_CONFIG.steps.find((s) => s.id === entry.item.toStepId);
     // 1. Départ : fin de visite prévue, ou plus tôt si une fermeture l'impose.
     if (entry.type === "step" && state.completedSeqCount && !step.isHotel && typeof state.activeVisitStartMs === "number") {
-      const planned = Math.ceil((state.activeVisitStartMs + getStepVisitDurationMin(step) * 60000 - Date.now()) / 60000);
+      const planned = Math.ceil((state.activeVisitStartMs + getStepTotalDurationMin(step) * 60000 - Date.now()) / 60000);
       const slack = jvSlack();
       const forced = slack.min !== null && slack.min < planned;
       const left = forced ? slack.min : planned;
@@ -17103,7 +17103,7 @@ const b = points[midIdx + 1];
     // Heure de départ pour le prochain passage (estimé d'après les fréquences).
     const i = opt.legs.findIndex(jvHasStops);
     if (onStep && i >= 0 && typeof state.activeVisitStartMs === "number") {
-      const stay = (state.activeVisitStartMs + getStepVisitDurationMin(entry.item) * 60000 - Date.now()) / 60000;
+      const stay = (state.activeVisitStartMs + getStepTotalDurationMin(entry.item) * 60000 - Date.now()) / 60000;
       const walk = opt.legs.slice(0, i).reduce((t, l) => t + (l.durationMin || 0), 0);
       const r = resolveLegWait(opt.legs[i], now + walk);
       if (stay <= 15 && r && r.waitMin !== null && r.status !== "ended") {
