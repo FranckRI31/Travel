@@ -7339,7 +7339,7 @@ const ROADBOOK_CONFIG = JSON.parse(JSON.stringify(RAW_CONFIG));
  }
  if (!Array.isArray(state.gpsTrailPoints)) state.gpsTrailPoints = [];
  const lastPt = state.gpsTrailPoints[state.gpsTrailPoints.length - 1];
- if (!lastPt || haversineDistanceMeters(lastPt.lat, lastPt.lng, gpsCurrentPos.lat, gpsCurrentPos.lng) >= 8) {
+ if (state.trackingActive && (!lastPt || haversineDistanceMeters(lastPt.lat, lastPt.lng, gpsCurrentPos.lat, gpsCurrentPos.lng) >= 8)) {
  state.gpsTrailPoints.push({ lat: gpsCurrentPos.lat, lng: gpsCurrentPos.lng, t: gpsCurrentPos.timestamp });
  state.gpsTrailPoints = state.gpsTrailPoints.slice(-400);
  saveState();
@@ -12288,8 +12288,8 @@ const b = points[midIdx + 1];
  gpsMarkerSvg = `
  <g class="ov-me" transform="translate(${gpt.x.toFixed(1)} ${gpt.y.toFixed(1)})">
  ${accPx > 0 ? `<circle class="ov-me-accuracy" r="${Math.max(7, accPx).toFixed(1)}"/>` : ""}
- <circle class="ov-me-halo" r="17"/>
- <g class="ov-me-dir${known ? "" : " is-waiting"}" transform="rotate(${known ? heading.toFixed(1) : 0}) scale(1.25)"><path class="ov-me-arrow" d="M0 -15 L-10 13 L0 8 L10 13 Z"/></g>
+ <circle class="ov-me-halo" r="11"/>
+ <g class="ov-me-dir${known ? "" : " is-waiting"}" transform="rotate(${known ? heading.toFixed(1) : 0}) scale(0.75)"><path class="ov-me-arrow" d="M0 -15 L-10 13 L0 8 L10 13 Z"/></g>
  </g>
  `;
  }
@@ -13619,6 +13619,7 @@ const b = points[midIdx + 1];
  state.trackingActivatedMinutes = nowMinutes;
  }
  if (state.completedSeqCount === 0) {
+ state.gpsTrailPoints = []; // [V280] la trace commence au démarrage
  state.sessionStartMinutes = nowMinutes;
  state.trackingStartMinutes = null;
  state.plannedRemainingAtStartMin = null;
@@ -15193,7 +15194,7 @@ const b = points[midIdx + 1];
     if (!me || !Number.isFinite(jvHeading)) return;
     const dir = me.querySelector(".ov-me-dir");
     dir.classList.remove("is-waiting");
-    dir.setAttribute("transform", `rotate(${jvHeading.toFixed(1)}) scale(1.25)`);
+    dir.setAttribute("transform", `rotate(${jvHeading.toFixed(1)}) scale(0.75)`);
   }
   function jvNormalizeHeading(value) { return ((value % 360) + 360) % 360; }
   function jvSetHeading(target, source) {
@@ -17494,7 +17495,9 @@ const b = points[midIdx + 1];
 
  renderAll();
  refreshDynamicRoutes();
- syncGpsWatcher(false);
+ // [V280] Journée non démarrée : une trace enregistrée auparavant est effacée.
+if (!state.trackingActive && !state.completedSeqCount && state.gpsTrailPoints && state.gpsTrailPoints.length) { state.gpsTrailPoints = []; saveState(); renderAll(); }
+syncGpsWatcher(false);
  refreshWeatherTab("origin", false);
  refreshWeatherTab("destination", false);
  fetchRealElevations();
