@@ -62,19 +62,30 @@ $('#zoomIn').addEventListener('click',()=>zoomMap(1.25));$('#zoomOut').addEventL
 $('#recenter').addEventListener('click',()=>{followMode=true;resetMap();showScreen('');if(lastPosition)placeUser(lastPosition);toast('Suivi de position réactivé.');});
 const mapEl=$('#map');
 // Suivi GPS et orientation réels (nécessitent HTTPS et les autorisations du téléphone).
-let watchId=null,followMode=true,lastPosition=null,originPosition=null,heading=0,filteredHeading=null,sensorState='GPS en attente',lastAcceptedCoords=null,lastMapPoint=null;
+let watchId=null,followMode=true,lastPosition=null,originPosition=null,heading=0,filteredHeading=null,sensorState='GPS en attente',lastAcceptedCoords=null,lastMapPoint=null,smoothedMapPoint=null;
 function placeUser(pos){
   const lat=pos.coords.latitude,lon=pos.coords.longitude,accuracy=Number(pos.coords.accuracy)||0;
   if(!originPosition)originPosition={lat,lon};
   // Projection de démonstration plus sensible : environ 1 pixel pour 2 mètres.
   const north=(lat-originPosition.lat)*111320, east=(lon-originPosition.lon)*111320*Math.cos(lat*Math.PI/180);
   const x=Math.max(8,Math.min(382,195+east/2)), y=Math.max(8,Math.min(552,280-north/2));
-  lastMapPoint={x,y};
+  // Filtrage des petites variations GPS : évite que le curseur et la carte tremblent à l'arrêt.
+  if(!smoothedMapPoint){smoothedMapPoint={x,y};}
+  else{
+    const deltaPx=Math.hypot(x-smoothedMapPoint.x,y-smoothedMapPoint.y);
+    const deadbandPx=Math.max(1.5,Math.min(7,accuracy/2*0.28));
+    if(deltaPx>deadbandPx){
+      const smoothing=Number.isFinite(pos.coords.speed)&&pos.coords.speed>2?0.34:0.20;
+      smoothedMapPoint.x+=(x-smoothedMapPoint.x)*smoothing;
+      smoothedMapPoint.y+=(y-smoothedMapPoint.y)*smoothing;
+    }
+  }
+  lastMapPoint={...smoothedMapPoint};
   $('#userArrow').setAttribute('transform',`translate(${cursorAnchor.x} ${cursorAnchor.y}) rotate(${heading})`);
   const speed=Number(pos.coords.speed);
   $('#mapHint').textContent=`GPS reçu · ±${Math.round(accuracy)} m${Number.isFinite(speed)&&speed>=0?` · ${(speed*3.6).toFixed(1)} km/h`:''}`;
   $('#gpsLabel').textContent='GPS réel actif';
-  if(followMode){followMapTo(x,y);}
+  if(followMode){followMapTo(lastMapPoint.x,lastMapPoint.y);}
   lastPosition=pos;lastAcceptedCoords={lat,lon};
 }
 function onOrientation(e){
@@ -82,7 +93,7 @@ function onOrientation(e){
   if(h===null||!Number.isFinite(h))return;
   h=((h%360)+360)%360;
   if(filteredHeading===null)filteredHeading=h;
-  else{let delta=((h-filteredHeading+540)%360)-180;if(Math.abs(delta)<2)return;filteredHeading=(filteredHeading+delta*0.18+360)%360;}
+  else{let delta=((h-filteredHeading+540)%360)-180;if(Math.abs(delta)<2.5)return;filteredHeading=(filteredHeading+delta*0.12+360)%360;}
   heading=filteredHeading;mapHeading=heading;
   if(lastPosition){const a=lastPosition.coords.accuracy||0;$('#userArrow').setAttribute('transform',`translate(${cursorAnchor.x} ${cursorAnchor.y}) rotate(${heading})`);}
   // Recalcule le centrage après la rotation : le curseur reste ancré dans le tiers inférieur.
