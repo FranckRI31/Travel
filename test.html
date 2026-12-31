@@ -53,9 +53,28 @@ $('#closeEnd').onclick=()=>showScreen('');$('#continueDay').onclick=()=>{showScr
 $('#closeStart').onclick=()=>showScreen('');$('#gpsLabel').addEventListener('click',()=>toast(sensorState));
 // Carte schématique réellement manipulable : glisser pour déplacer, pincer pour zoomer.
 let mapScale=1,mapX=0,mapY=0,mapHeading=0,pointers=new Map(),gestureStart=null;
+let autoZoomTarget=1,filteredSpeedKmh=null,autoZoomFrame=null;
 function applyMap(){const g=$('#mapContent');g.setAttribute('transform',`translate(${mapX} ${mapY}) translate(195 280) rotate(${-mapHeading}) scale(${mapScale}) translate(-195 -280)`);}
 function zoomMap(factor,cx=195,cy=280){const next=Math.max(1,Math.min(3.2,mapScale*factor));const ratio=next/mapScale;mapX=cx+(mapX-cx)*ratio;mapY=cy+(mapY-cy)*ratio;mapScale=next;applyMap();}
 function resetMap(){mapScale=1;mapX=0;mapY=0;applyMap();}
+// Zoom automatique : rapproché à faible vitesse, plus large lorsque la vitesse augmente.
+function updateAdaptiveZoom(speedMps){
+  if(!followMode||!Number.isFinite(speedMps)||speedMps<0)return;
+  const kmh=speedMps*3.6;
+  filteredSpeedKmh=filteredSpeedKmh===null?kmh:filteredSpeedKmh+(kmh-filteredSpeedKmh)*0.18;
+  const nextTarget=Math.max(1.05,Math.min(1.85,1.85-filteredSpeedKmh*0.0133));
+  if(Math.abs(nextTarget-autoZoomTarget)<0.045)return;
+  autoZoomTarget=nextTarget;
+  if(autoZoomFrame!==null)return;
+  const animate=()=>{
+    const diff=autoZoomTarget-mapScale;
+    if(Math.abs(diff)<0.006){mapScale=autoZoomTarget;autoZoomFrame=null;if(lastMapPoint&&followMode)followMapTo(lastMapPoint.x,lastMapPoint.y);else applyMap();return;}
+    mapScale+=diff*0.16;
+    if(lastMapPoint&&followMode)followMapTo(lastMapPoint.x,lastMapPoint.y);else applyMap();
+    autoZoomFrame=requestAnimationFrame(animate);
+  };
+  autoZoomFrame=requestAnimationFrame(animate);
+}
 const cursorAnchor={x:195,y:490};
 function followMapTo(x,y){const a=-mapHeading*Math.PI/180,dx=(x-195)*mapScale,dy=(y-280)*mapScale;const rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);mapX=cursorAnchor.x-195-rx;mapY=cursorAnchor.y-280-ry;applyMap();}
 $('#zoomIn').addEventListener('click',()=>zoomMap(1.25));$('#zoomOut').addEventListener('click',()=>zoomMap(.8));
@@ -83,7 +102,8 @@ function placeUser(pos){
   lastMapPoint={...smoothedMapPoint};
   $('#userArrow').setAttribute('transform',`translate(${cursorAnchor.x} ${cursorAnchor.y}) rotate(${heading})`);
   const speed=Number(pos.coords.speed);
-  $('#mapHint').textContent=`GPS reçu · ±${Math.round(accuracy)} m${Number.isFinite(speed)&&speed>=0?` · ${(speed*3.6).toFixed(1)} km/h`:''}`;
+  if(Number.isFinite(speed)&&speed>=0)updateAdaptiveZoom(speed);
+  $('#mapHint').textContent=`GPS reçu · ±${Math.round(accuracy)} m${Number.isFinite(speed)&&speed>=0?` · ${(speed*3.6).toFixed(1)} km/h · zoom auto`:''}`;
   $('#gpsLabel').textContent='GPS réel actif';
   if(followMode){followMapTo(lastMapPoint.x,lastMapPoint.y);}
   lastPosition=pos;lastAcceptedCoords={lat,lon};
