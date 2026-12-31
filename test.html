@@ -52,33 +52,38 @@ $('#closeStart').onclick=()=>showScreen('');$('#startNav').onclick=()=>{showScre
 $('#closeEnd').onclick=()=>showScreen('');$('#continueDay').onclick=()=>{showScreen('');toast('Journée conservée ouverte.');};$('#finishDay').onclick=()=>{showScreen('nextDayScreen');toast('Bilan de la journée enregistré (simulation).');};$('#closeNextDay').onclick=()=>showScreen('');$('#openNextDay').onclick=()=>{showScreen('');resetMove();toast('Jour 5 ouvert · suivi GPS non démarré.');};
 $('#closeStart').onclick=()=>showScreen('');$('#gpsLabel').addEventListener('click',()=>toast(sensorState));
 // Carte schématique réellement manipulable : glisser pour déplacer, pincer pour zoomer.
-let mapScale=1,mapX=0,mapY=0,pointers=new Map(),gestureStart=null;
-function applyMap(){const g=$('#mapContent');g.setAttribute('transform',`translate(${mapX} ${mapY}) translate(195 280) scale(${mapScale}) translate(-195 -280)`);}
+let mapScale=1,mapX=0,mapY=0,mapHeading=0,pointers=new Map(),gestureStart=null;
+function applyMap(){const g=$('#mapContent');g.setAttribute('transform',`translate(${mapX} ${mapY}) translate(195 280) rotate(${-mapHeading}) scale(${mapScale}) translate(-195 -280)`);}
 function zoomMap(factor,cx=195,cy=280){const next=Math.max(1,Math.min(3.2,mapScale*factor));const ratio=next/mapScale;mapX=cx+(mapX-cx)*ratio;mapY=cy+(mapY-cy)*ratio;mapScale=next;applyMap();}
 function resetMap(){mapScale=1;mapX=0;mapY=0;applyMap();}
 $('#zoomIn').addEventListener('click',()=>zoomMap(1.25));$('#zoomOut').addEventListener('click',()=>zoomMap(.8));
 $('#recenter').addEventListener('click',()=>{followMode=true;resetMap();showScreen('');if(lastPosition)placeUser(lastPosition);toast('Suivi de position réactivé.');});
 const mapEl=$('#map');
 // Suivi GPS et orientation réels (nécessitent HTTPS et les autorisations du téléphone).
-let watchId=null,followMode=true,lastPosition=null,originPosition=null,heading=0,sensorState='GPS en attente';
+let watchId=null,followMode=true,lastPosition=null,originPosition=null,heading=0,filteredHeading=null,sensorState='GPS en attente',lastAcceptedCoords=null;
 function placeUser(pos){
-  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  const lat=pos.coords.latitude,lon=pos.coords.longitude,accuracy=Number(pos.coords.accuracy)||0;
   if(!originPosition)originPosition={lat,lon};
-  // Projection locale de démonstration autour du premier point GPS reçu.
+  // Projection de démonstration plus sensible : environ 1 pixel pour 2 mètres.
   const north=(lat-originPosition.lat)*111320, east=(lon-originPosition.lon)*111320*Math.cos(lat*Math.PI/180);
-  const x=Math.max(24,Math.min(366,195+east/5)), y=Math.max(35,Math.min(525,280-north/5));
+  const x=Math.max(8,Math.min(382,195+east/2)), y=Math.max(8,Math.min(552,280-north/2));
   $('#userArrow').setAttribute('transform',`translate(${x} ${y}) rotate(${heading})`);
-  $('#mapHint').textContent=`GPS réel · précision ±${Math.round(pos.coords.accuracy||0)} m`;
+  const speed=Number(pos.coords.speed);
+  $('#mapHint').textContent=`GPS reçu · ±${Math.round(accuracy)} m${Number.isFinite(speed)&&speed>=0?` · ${(speed*3.6).toFixed(1)} km/h`:''}`;
   $('#gpsLabel').textContent='GPS réel actif';
   if(followMode){mapX=195-x;mapY=280-y;applyMap();}
-  lastPosition=pos;
+  lastPosition=pos;lastAcceptedCoords={lat,lon};
 }
 function onOrientation(e){
   let h=typeof e.webkitCompassHeading==='number'?e.webkitCompassHeading:(typeof e.alpha==='number'?360-e.alpha:null);
-  if(h===null)return; heading=h;
-  if(lastPosition)placeUser(lastPosition);
-  if(followMode){const g=$('#mapContent');g.setAttribute('transform',`translate(${mapX} ${mapY}) translate(195 280) rotate(${-heading}) scale(${mapScale}) translate(-195 -280)`);}
-  $('#sensorNotice').textContent=`Orientation active · cap ${Math.round(heading)}° · Recentrer pour reprendre le suivi automatique.`;
+  if(h===null||!Number.isFinite(h))return;
+  h=((h%360)+360)%360;
+  if(filteredHeading===null)filteredHeading=h;
+  else{let delta=((h-filteredHeading+540)%360)-180;if(Math.abs(delta)<2)return;filteredHeading=(filteredHeading+delta*0.18+360)%360;}
+  heading=filteredHeading;mapHeading=heading;
+  if(lastPosition){const a=lastPosition.coords.accuracy||0;$('#userArrow').setAttribute('transform',$('#userArrow').getAttribute('transform').replace(/rotate\([^)]*\)/,`rotate(${heading})`));}
+  if(followMode)applyMap();
+  $('#sensorNotice').textContent=`Orientation active · cap filtré ${Math.round(heading)}° · Recentrer pour reprendre le suivi.`;
 }
 async function startRealSensors(){
   if(!('geolocation' in navigator)){sensorState='Géolocalisation indisponible dans ce navigateur';toast(sensorState);return;}
@@ -91,7 +96,7 @@ async function startRealSensors(){
       const permission=await DeviceOrientationEvent.requestPermission();
       if(permission==='granted'){window.addEventListener('deviceorientation',onOrientation,true);sensorState='GPS réel actif · orientation autorisée';}
       else toast('Autorisation de la boussole refusée.');
-    }else if('DeviceOrientationEvent' in window){window.addEventListener('deviceorientationabsolute',onOrientation,true);window.addEventListener('deviceorientation',onOrientation,true);sensorState='GPS réel actif · capteur orientation demandé';}
+    }else if('DeviceOrientationEvent' in window){const eventName=('ondeviceorientationabsolute' in window)?'deviceorientationabsolute':'deviceorientation';window.addEventListener(eventName,onOrientation,true);sensorState='GPS réel actif · capteur orientation demandé';}
     else toast('Capteur d’orientation non disponible sur ce navigateur.');
   }catch(e){toast('Orientation indisponible : '+e.message);}
 }
